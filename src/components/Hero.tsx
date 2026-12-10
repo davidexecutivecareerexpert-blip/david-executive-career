@@ -1,0 +1,190 @@
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { BadgeCheck, ArrowRight, ShieldCheck } from 'lucide-react'
+import { useBooking } from '../BookingContext'
+
+const cards = [
+  {
+    role: 'C-Suite CFO',
+    name: 'Chief Financial Officer',
+    score: 98,
+    lines: ['Led $2.4B capital restructuring across 14 markets', 'Cut cost of debt by 140 bps; lifted EBITDA 22%', 'Board-level reporting to Audit & Risk Committees'],
+  },
+  {
+    role: 'VP of Product',
+    name: 'VP, Product & Growth',
+    score: 97,
+    lines: ['Scaled platform from $8M to $64M ARR in 3 years', 'Owned roadmap for 9 squads, 120 engineers', 'Shipped AI features adopted by 71% of users'],
+  },
+  {
+    role: 'Global Director',
+    name: 'Director, Global Operations',
+    score: 96,
+    lines: ['Standardised supply chain across 4 continents', 'Delivered $14M annual savings in 18 months', 'Built a 300-person follow-the-sun operation'],
+  },
+]
+
+// Resting positions of the fanned stack (index = position in stack, 0 = front)
+const stackPose = (pos: number, spread: boolean, compact: boolean) => ({
+  x: spread ? (pos - 1) * (compact ? 52 : 100) : pos * (compact ? 8 : 14),
+  y: spread ? Math.abs(pos - 1) * 18 : pos * -14,
+  rotateZ: spread ? (pos - 1) * (compact ? 6 : 8) : pos * 2.5,
+  rotateY: spread ? (pos - 1) * -10 : 0,
+  scale: 1 - pos * 0.045,
+  zIndex: 10 - pos,
+})
+
+export default function Hero() {
+  const { openBooking } = useBooking()
+  const [order, setOrder] = useState([0, 1, 2]) // card indexes, front first
+  const [spread, setSpread] = useState(false)
+  const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const [compact, setCompact] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)')
+    const on = () => setCompact(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+
+  const bringToFront = (idx: number) =>
+    setOrder((o) => [idx, ...o.filter((i) => i !== idx)])
+
+  return (
+    <section id="top" className="relative overflow-hidden pt-28 sm:pt-32">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_75%_30%,rgba(17,24,39,0.06),transparent_70%)]" />
+      <div className="container-x grid items-center gap-14 pb-20 lg:grid-cols-2 lg:pb-28">
+        <div>
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal"
+          >
+            <BadgeCheck size={14} className="text-emerald-verify" />
+            Global Executive Resume &amp; Career Architect
+          </motion.span>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08, duration: 0.7 }}
+            className="mt-6 text-[2.6rem] font-semibold leading-[1.04] sm:text-6xl lg:text-[4.25rem]"
+          >
+            Executive Resumes Engineered to Command{' '}
+            <span className="italic text-charcoal/80">Boardroom</span> Offers.
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.16, duration: 0.7 }}
+            className="mt-6 max-w-xl text-base leading-relaxed text-charcoal/80 sm:text-lg"
+          >
+            We transform career histories for Directors, VPs, and C-Suite leaders into high-impact,
+            ATS-proof executive narratives that land interviews at top global firms.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.24, duration: 0.7 }}
+            className="mt-9 flex flex-col gap-3 sm:flex-row"
+          >
+            <button onClick={() => openBooking('Resume Audit')} className="btn-primary">
+              Book a 1-on-1 Resume Audit <ArrowRight size={16} />
+            </button>
+            <a href="#transformations" className="btn-outline">Explore Before &amp; After</a>
+          </motion.div>
+
+          <div className="mt-8 flex items-center gap-2 text-xs text-charcoal/70">
+            <ShieldCheck size={15} className="text-emerald-verify" />
+            Strictly confidential. NDA available on request.
+          </div>
+        </div>
+
+        {/* 3D interactive deck */}
+        <div
+          className="perspective relative mx-auto h-[470px] w-full max-w-[460px] sm:h-[540px]"
+          onMouseEnter={() => setSpread(true)}
+          onMouseLeave={() => { setSpread(false); setTilt({ x: 0, y: 0 }) }}
+          onMouseMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect()
+            setTilt({
+              x: ((e.clientY - r.top) / r.height - 0.5) * -10,
+              y: ((e.clientX - r.left) / r.width - 0.5) * 12,
+            })
+          }}
+          onClick={() => setSpread((s) => !s)}
+        >
+          <motion.div
+            className="preserve-3d absolute inset-0"
+            animate={{ rotateX: tilt.x, rotateY: tilt.y }}
+            transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+          >
+            {cards.map((c, idx) => {
+              const pos = order.indexOf(idx)
+              const pose = stackPose(pos, spread, compact)
+              return (
+                <div
+                  key={c.role}
+                  style={{ zIndex: pose.zIndex }}
+                  className="absolute left-1/2 top-[46%] h-[390px] w-[250px] -translate-x-1/2 -translate-y-1/2 sm:h-[430px] sm:w-[320px]"
+                >
+                <motion.article
+                  onClick={(e) => { e.stopPropagation(); if (pos !== 0) bringToFront(idx) }}
+                  animate={pose}
+                  whileHover={pos === 0 ? { y: pose.y - 6 } : undefined}
+                  transition={{ type: 'spring', stiffness: 170, damping: 20 }}
+                  className="h-full w-full cursor-pointer rounded-xl border border-hairline bg-white p-5 shadow-[0_30px_60px_-20px_rgba(10,10,10,0.25)] sm:h-[430px] sm:w-[320px] sm:p-6"
+                  aria-label={`${c.role} resume example`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="eyebrow">{c.role}</p>
+                      <h3 className="mt-2 text-xl font-semibold leading-tight">{c.name}</h3>
+                    </div>
+                    <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-verify/10 px-2 py-1 text-[10px] font-bold text-emerald-verify">
+                      <BadgeCheck size={12} /> {c.score}% ATS Match
+                    </span>
+                  </div>
+                  <div className="mt-5 h-px w-full bg-hairline" />
+                  <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Executive Summary</p>
+                  <div className="mt-2 space-y-1.5">
+                    <div className="h-1.5 w-full rounded bg-ink/10" />
+                    <div className="h-1.5 w-11/12 rounded bg-ink/10" />
+                    <div className="h-1.5 w-4/5 rounded bg-ink/10" />
+                  </div>
+                  <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Selected Impact</p>
+                  <ul className="mt-3 space-y-3">
+                    {c.lines.map((l) => (
+                      <li key={l} className="flex gap-2 text-[13px] leading-snug text-charcoal">
+                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ink" />
+                        {l}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="absolute inset-x-6 bottom-6">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
+                      <motion.div
+                        className="h-full rounded-full bg-emerald-verify"
+                        initial={{ width: 0 }}
+                        animate={{ width: `${c.score}%` }}
+                        transition={{ duration: 1.1, delay: 0.4 }}
+                      />
+                    </div>
+                  </div>
+                </motion.article>
+                </div>
+              )
+            })}
+          </motion.div>
+          <p className="absolute bottom-0 left-0 right-0 text-center text-[11px] uppercase tracking-[0.2em] text-charcoal/50">
+            Hover to fan out · Click a card to focus
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}

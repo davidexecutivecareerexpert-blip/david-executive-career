@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-alabaster text-ink font-sans antialiased overflow-x-clip;
+  }
+  h1, h2, h3, h4 { @apply font-serif tracking-tight; }
+  ::selection { background: #0A0A0A; color: #fff; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .hairline { @apply border border-hairline; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/70; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-charcoal active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-ink active:scale-[0.98];
+  }
+}
+
+.perspective { perspective: 1200px; }
+.preserve-3d { transform-style: preserve-3d; }

@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Lock, LogOut, ArrowLeft, Users, FileText, BarChart3, Sliders } from 'lucide-react'
+import { Lock, LogOut, ArrowLeft, Users, FileText, BarChart3, Sliders, Newspaper } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from '../lib/store'
 import { getSiteSettings } from '../lib/siteSettings'
 import LeadsTab from '../components/admin/LeadsTab'
 import ContentTab from '../components/admin/ContentTab'
 import MetricsTab from '../components/admin/MetricsTab'
 import SettingsTab from '../components/admin/SettingsTab'
+import ArticlesTab from '../components/admin/ArticlesTab'
 import Logo from '../components/Logo'
 
-type TabId = 'leads' | 'content' | 'metrics' | 'settings'
+type TabId = 'leads' | 'articles' | 'content' | 'metrics' | 'settings'
 
 const SESSION_KEY = 'dec_admin_authed'
 
@@ -138,6 +139,7 @@ export default function Admin() {
 
   const tabs: { id: TabId; label: string; icon: typeof Users }[] = [
     { id: 'leads', label: 'Leads & Resumes', icon: Users },
+    { id: 'articles', label: 'Articles Studio', icon: Newspaper },
     { id: 'content', label: 'Testimonials & FAQs', icon: FileText },
     { id: 'metrics', label: 'Impact Metrics', icon: BarChart3 },
     { id: 'settings', label: 'All Site Settings', icon: Sliders },
@@ -199,6 +201,7 @@ export default function Admin() {
         </div>
 
         {tab === 'leads' && <LeadsTab />}
+        {tab === 'articles' && <ArticlesTab />}
         {tab === 'content' && <ContentTab />}
         {tab === 'metrics' && <MetricsTab />}
         {tab === 'settings' && <SettingsTab />}

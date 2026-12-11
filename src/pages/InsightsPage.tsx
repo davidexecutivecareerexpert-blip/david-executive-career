@@ -1,63 +1,34 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, Clock, X, ArrowRight } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, ArrowUpRight, Clock3, X } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
+import { useArticles, type ExecutiveArticle } from '../lib/articlesStore'
 
-interface Article {
-  id: string
-  category: string
-  readTime: string
-  title: string
-  excerpt: string
-  body: string[]
-}
-
-const ARTICLES: Article[] = [
-  {
-    id: 'retained-search-filters',
-    category: 'Executive Search Strategy',
-    readTime: '4 min read',
-    title: 'Why 90% of Director & VP Resumes Fail Retained Executive Search Filters',
-    excerpt:
-      'Retained headhunters do not read resumes like traditional HR recruiters. Here is how executive search partners evaluate P&L ownership within the first 12 seconds.',
-    body: [
-      'When an organization retains an executive search firm to fill a Vice President or C-Suite mandate, the search partner is not looking for someone who can simply "manage operations." They are looking for a leader who has already solved the exact commercial bottleneck their board is facing.',
-      'The most common mistake senior professionals make is carrying forward a resume structure built early in their career—long bullet lists describing daily responsibilities, committee memberships, and routine oversight.',
-      'To pass retained search scrutiny, the top third of your first page must immediately establish your enterprise scope: budget authority, team size, geographic footprint, and 3 to 4 undeniable commercial transformations backed by hard numbers.',
-    ],
-  },
-  {
-    id: 'ats-for-executives',
-    category: 'ATS & Digital Architecture',
-    readTime: '5 min read',
-    title: 'Modern ATS Architecture for Senior Leaders: Balancing Design & Parseability',
-    excerpt:
-      'Over-designed two-column graphic templates frequently scramble executive data inside enterprise Applicant Tracking Systems. Learn how clean editorial typography wins.',
-    body: [
-      'Many executives assume that paying for a flashy, multi-column graphic resume template will make them stand out. In reality, modern enterprise ATS parsers often read columns out of sequence—merging job dates with company names and stripping critical leadership keywords.',
-      'True executive luxury relies on classic editorial restraint: crisp hierarchy, authoritative serif headings, generous whitespace, and a clean single-column flow that parses with 99%+ accuracy across Workday, Greenhouse, Taleo, and Lever.',
-      'When your document is structurally clean, both automated screening algorithms and human board members absorb your career trajectory effortlessly.',
-    ],
-  },
-  {
-    id: 'cross-border-positioning',
-    category: 'Global Career Mobility',
-    readTime: '4 min read',
-    title: 'Positioning Your Leadership Track Record for International & Remote Board Roles',
-    excerpt:
-      'Transitioning across borders—whether targeting North America, Europe, the Middle East, or global remote leadership—requires translating local wins into universal metrics.',
-    body: [
-      'A regional achievement that sounds impressive locally can lose impact abroad if international hiring committees lack context on company scale or market share.',
-      'The solution is universal commercial translation: anchoring your accomplishments in percentages, USD/EUR revenue equivalents, multi-market compliance standards, and cross-functional stakeholder alignment.',
-      'Pairing an internationally calibrated resume with a cohesive LinkedIn executive narrative ensures global recruiters find you organically when sourcing cross-border talent.',
-    ],
-  },
-]
+const FILTERS = ['All Briefings', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
+type Filter = typeof FILTERS[number]
 
 function InsightsContent() {
-  const [selected, setSelected] = useState<Article | null>(null)
+  const articles = useArticles()
+  const [filter, setFilter] = useState<Filter>('All Briefings')
+  const [selected, setSelected] = useState<ExecutiveArticle | null>(null)
   const { openBooking } = useBooking()
+
+  const filtered = useMemo(
+    () => filter === 'All Briefings' ? articles : articles.filter((article) => article.category === filter),
+    [articles, filter],
+  )
+
+  useEffect(() => {
+    if (!selected) return
+    const close = (event: KeyboardEvent) => event.key === 'Escape' && setSelected(null)
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', close)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', close)
+    }
+  }, [selected])
 
   return (
     <div className="pt-28 pb-24">
@@ -65,90 +36,114 @@ function InsightsContent() {
         <span className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
           Executive Briefings &amp; Insights
         </span>
-        <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold tracking-tight text-ink md:text-5xl">
-          Intelligence on Executive Positioning &amp; Global Search
+        <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+          Intelligence for executive positioning, search, and total-reward strategy.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/75 md:text-lg">
-          Strategic perspectives from David Executive Career on navigating boardroom hiring, ATS architecture, and career transitions.
+          Strategic perspectives on boardroom hiring, P&amp;L authority, executive search, and compensation architecture.
         </p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {ARTICLES.map((art, idx) => (
+        <div className="mt-10 flex flex-wrap gap-2" aria-label="Filter executive briefings">
+          {FILTERS.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setFilter(item)}
+              aria-pressed={filter === item}
+              className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                filter === item ? 'border-ink bg-ink text-white' : 'border-hairline bg-white text-charcoal/70 hover:border-ink'
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((article, index) => (
             <motion.article
-              key={art.id}
+              key={article.id}
+              layout
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.08 }}
-              onClick={() => setSelected(art)}
-              className="group flex cursor-pointer flex-col justify-between rounded-3xl border border-hairline bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-ink"
+              transition={{ delay: index * 0.05 }}
+              className="group flex min-h-[360px] flex-col justify-between rounded-3xl border border-hairline bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-ink"
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-charcoal/55">
-                  <span className="font-semibold uppercase tracking-wider text-emerald-800">
-                    {art.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock size={12} /> {art.readTime}
-                  </span>
+                <div className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.14em] text-charcoal/50">
+                  <span className="font-semibold text-emerald-verify">{article.category}</span>
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap"><Clock3 size={12} /> {article.readTime}</span>
                 </div>
-                <h2 className="mt-4 font-serif text-xl font-semibold leading-snug text-ink group-hover:underline">
-                  {art.title}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-charcoal/70">{art.excerpt}</p>
+                <h2 className="mt-5 font-serif text-xl font-semibold leading-snug text-ink group-hover:underline">{article.title}</h2>
+                <p className="mt-4 text-sm leading-relaxed text-charcoal/70">{article.summary}</p>
               </div>
-
-              <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink">
-                <span>Read Briefing</span>
-                <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
+              <button
+                type="button"
+                onClick={() => setSelected(article)}
+                className="mt-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink"
+              >
+                Read full briefing <ArrowUpRight size={15} />
+              </button>
             </motion.article>
           ))}
         </div>
+        {filtered.length === 0 && (
+          <p className="mt-10 rounded-2xl border border-hairline bg-white p-8 text-sm text-charcoal/60">
+            No briefings are currently published in this category.
+          </p>
+        )}
       </section>
 
       <AnimatePresence>
         {selected && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-hairline bg-white p-7 shadow-2xl md:p-10"
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="insights-dialog-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/75 p-4 backdrop-blur-sm"
+          >
+            <motion.article
+              initial={{ y: 24, opacity: 0, scale: 0.98 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 16, opacity: 0 }}
+              onClick={(event) => event.stopPropagation()}
+              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-7 shadow-2xl sm:p-10"
             >
+              <button type="button" onClick={() => setSelected(null)} aria-label="Close article" className="absolute right-5 top-5 rounded-full border border-hairline p-2">
+                <X size={17} />
+              </button>
+              <p className="pr-12 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">
+                {selected.category} · {selected.readTime}
+              </p>
+              <h2 id="insights-dialog-title" className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{selected.title}</h2>
+              <p className="mt-5 text-base leading-relaxed text-charcoal/70">{selected.summary}</p>
+              <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-charcoal/80">
+                {selected.body.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              </div>
+              <div className="mt-8 rounded-xl border border-emerald-verify/20 bg-emerald-verify/[0.045] p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-verify">Key takeaways</p>
+                <ul className="mt-4 space-y-3">
+                  {selected.takeaways.map((takeaway, index) => (
+                    <li key={index} className="flex gap-3 text-sm leading-relaxed"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-verify" />{takeaway}</li>
+                  ))}
+                </ul>
+              </div>
               <button
                 type="button"
-                onClick={() => setSelected(null)}
-                aria-label="Close article"
-                className="absolute right-5 top-5 rounded-full border border-hairline p-2 text-charcoal hover:border-ink hover:text-ink"
+                onClick={() => {
+                  setSelected(null)
+                  openBooking()
+                }}
+                className="btn-primary mt-8"
               >
-                <X size={18} />
+                Discuss Your Positioning <ArrowRight size={15} />
               </button>
-              <span className="text-xs font-semibold uppercase tracking-widest text-emerald-800">
-                {selected.category} • {selected.readTime}
-              </span>
-              <h2 className="mt-3 font-serif text-2xl font-semibold text-ink md:text-3xl">
-                {selected.title}
-              </h2>
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-charcoal/80">
-                {selected.body.map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
-              <div className="mt-8 border-t border-hairline pt-6">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelected(null)
-                    openBooking()
-                  }}
-                  className="btn-primary inline-flex items-center gap-2"
-                >
-                  <span>Discuss Your Positioning With David</span>
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-            </motion.div>
-          </div>
+            </motion.article>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
@@ -156,9 +151,5 @@ function InsightsContent() {
 }
 
 export default function InsightsPage() {
-  return (
-    <PageShell>
-      <InsightsContent />
-    </PageShell>
-  )
+  return <PageShell><InsightsContent /></PageShell>
 }

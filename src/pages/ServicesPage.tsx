@@ -1,6 +1,7 @@
 import PageShell from '../components/PageShell'
 import Process from '../components/Process'
 import CareerCapsule from '../components/CareerCapsule'
+import DeliverablesBlueprint from '../components/DeliverablesBlueprint'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import FAQ from '../components/FAQ'
 
@@ -24,6 +25,7 @@ export default function ServicesPage() {
         </section>
 
         <CareerCapsule />
+        <DeliverablesBlueprint />
         <Process />
         <FAQ />
       </div>

@@ -52,6 +52,29 @@ export default function BookingModal() {
         { name: val('name'), email: val('email'), currentRole: val('current'), targetRole: val('target'), linkedin: val('linkedin'), selectedPackage: pkg },
         file,
       )
+      void (async () => {
+        try {
+          const web3Form = new FormData()
+          web3Form.append('access_key', 'dc809c5d-24eb-4a0b-8f07-068a1bb45753')
+          web3Form.append('from_name', 'David Executive Career')
+          web3Form.append('subject', `Executive Audit Request from ${val('name')}`)
+          web3Form.append('replyto', val('email'))
+          web3Form.append('name', val('name'))
+          web3Form.append('email', val('email'))
+          web3Form.append('current_title', val('current'))
+          web3Form.append('target_title', val('target'))
+          web3Form.append('linkedin', val('linkedin'))
+          web3Form.append('selected_package', pkg)
+          web3Form.append('resume_name', file?.name ?? '')
+
+          await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: web3Form,
+          })
+        } catch (err) {
+          console.error('Failed to send consultation email notification.', err)
+        }
+      })()
       setDone(res)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')

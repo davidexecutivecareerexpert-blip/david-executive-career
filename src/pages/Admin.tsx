@@ -1,134 +1,208 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BarChart3, ExternalLink, Inbox, Lock, LogOut, MessageSquareQuote } from 'lucide-react'
-import Logo from '../components/Logo'
+import { Lock, LogOut, ArrowLeft, Users, FileText, BarChart3, Sliders } from 'lucide-react'
+import { isSupabaseConfigured, supabase } from '../lib/store'
+import { getSiteSettings } from '../lib/siteSettings'
 import LeadsTab from '../components/admin/LeadsTab'
 import ContentTab from '../components/admin/ContentTab'
 import MetricsTab from '../components/admin/MetricsTab'
-import {
-  passcodeSession, supabaseEnabled, supabaseHasSession, supabaseSignIn, supabaseSignOut,
-} from '../lib/store'
+import SettingsTab from '../components/admin/SettingsTab'
+import Logo from '../components/Logo'
 
-const input = 'w-full rounded-lg border border-hairline bg-white px-4 py-3 text-sm outline-none transition focus:border-ink'
+type TabId = 'leads' | 'content' | 'metrics' | 'settings'
 
-function Login({ onDone }: { onDone: () => void }) {
-  const [email, setEmail] = useState('')
-  const [secret, setSecret] = useState('')
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-
-  const submit = async (e: FormEvent) => {
-    e.preventDefault()
-    setBusy(true); setError('')
-    try {
-      if (supabaseEnabled) await supabaseSignIn(email, secret)
-      else if (!passcodeSession.login(secret)) throw new Error('Incorrect passcode.')
-      onDone()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Sign-in failed.')
-    } finally { setBusy(false) }
-  }
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-alabaster px-5">
-      <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-hairline bg-white p-8 shadow-[0_30px_60px_-30px_rgba(10,10,10,0.25)]">
-        <Logo className="h-12" />
-        <div className="mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal/70">
-          <Lock size={14} /> Admin Portal
-        </div>
-        <h1 className="mt-2 text-3xl font-semibold">Sign in</h1>
-
-        {supabaseEnabled && (
-          <label className="mt-6 block text-xs font-semibold">Email
-            <input type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className={`${input} mt-1.5`} />
-          </label>
-        )}
-        <label className="mt-4 block text-xs font-semibold">{supabaseEnabled ? 'Password' : 'Admin passcode'}
-          <input type="password" required autoFocus autoComplete="current-password" value={secret} onChange={(e) => setSecret(e.target.value)} className={`${input} mt-1.5`} />
-        </label>
-
-        {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-        <button disabled={busy} className="btn-primary mt-6 w-full disabled:opacity-60">{busy ? 'Signing in' : 'Sign in'}</button>
-
-        {!supabaseEnabled && (
-          <p className="mt-5 text-[11px] leading-relaxed text-charcoal/55">
-            Preview mode: a passcode gate with data stored in this browser only. Connect Supabase for real authentication and shared data.
-          </p>
-        )}
-        <Link to="/" className="mt-5 inline-block text-xs text-charcoal/60 underline">Back to site</Link>
-      </form>
-    </div>
-  )
-}
-
-const TABS = [
-  { id: 'leads', label: 'Consultation Leads & Resumes', icon: Inbox },
-  { id: 'content', label: 'Manage Testimonials & FAQs', icon: MessageSquareQuote },
-  { id: 'metrics', label: 'Site Metrics', icon: BarChart3 },
-] as const
-type TabId = (typeof TABS)[number]['id']
+const SESSION_KEY = 'dec_admin_authed'
 
 export default function Admin() {
-  const [authed, setAuthed] = useState<boolean | null>(null)
+  const [authed, setAuthed] = useState(() => sessionStorage.getItem(SESSION_KEY) === 'true')
+  const [passcode, setPasscode] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
   const [tab, setTab] = useState<TabId>('leads')
 
   useEffect(() => {
-    if (supabaseEnabled) supabaseHasSession().then(setAuthed)
-    else setAuthed(passcodeSession.active())
+    if (!isSupabaseConfigured || !supabase) return
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) setAuthed(true)
+    })
   }, [])
 
-  useEffect(() => { document.title = 'Admin | David Executive Career' }, [])
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError('')
 
-  const logout = async () => {
-    if (supabaseEnabled) await supabaseSignOut()
-    else passcodeSession.logout()
-    setAuthed(false)
+    if (isSupabaseConfigured && supabase) {
+      const { error: authErr } = await supabase.auth.signInWithPassword({ email, password })
+      if (authErr) {
+        setError(authErr.message)
+        return
+      }
+      setAuthed(true)
+      return
+    }
+
+    const expected = import.meta.env.VITE_ADMIN_PASSCODE || getSiteSettings().adminPasscode || 'david-admin-preview'
+    if (passcode.trim() === expected) {
+      sessionStorage.setItem(SESSION_KEY, 'true')
+      setAuthed(true)
+    } else {
+      setError('Invalid executive admin passcode.')
+    }
   }
 
-  if (authed === null) return <div className="p-10 text-sm text-charcoal/60">Loading</div>
-  if (!authed) return <Login onDone={() => setAuthed(true)} />
+  const handleLogout = async () => {
+    sessionStorage.removeItem(SESSION_KEY)
+    if (isSupabaseConfigured && supabase) {
+      await supabase.auth.signOut()
+    }
+    setAuthed(false)
+    setPasscode('')
+  }
+
+  if (!authed) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#EAE6DC] p-4">
+        <div className="w-full max-w-md rounded-3xl border border-hairline bg-white p-8 shadow-sm">
+          <Logo className="h-12" />
+          <div className="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
+            <Lock size={13} /> Private Command Center
+          </div>
+          <h1 className="mt-2 font-serif text-2xl font-semibold text-ink">
+            Executive Admin Sign In
+          </h1>
+
+          <form onSubmit={handleLogin} className="mt-6 space-y-4">
+            {isSupabaseConfigured ? (
+              <>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
+                    Admin Email
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-hairline bg-alabaster/50 px-4 py-2.5 text-sm focus:border-ink focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-hairline bg-alabaster/50 px-4 py-2.5 text-sm focus:border-ink focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </>
+            ) : (
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
+                  Admin Passcode
+                </label>
+                <input
+                  type="password"
+                  required
+                  placeholder="Enter admin passcode"
+                  value={passcode}
+                  onChange={(e) => setPasscode(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-hairline bg-alabaster/50 px-4 py-2.5 text-sm focus:border-ink focus:bg-white focus:outline-none"
+                />
+              </div>
+            )}
+
+            {error && <p className="text-xs font-medium text-red-600">{error}</p>}
+
+            <button type="submit" className="btn-primary w-full justify-center">
+              Access Command Center
+            </button>
+          </form>
+
+          <div className="mt-6 border-t border-hairline pt-4">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-charcoal/65 hover:text-ink"
+            >
+              <ArrowLeft size={13} /> Return to Public Website
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  const tabs: { id: TabId; label: string; icon: typeof Users }[] = [
+    { id: 'leads', label: 'Leads & Resumes', icon: Users },
+    { id: 'content', label: 'Testimonials & FAQs', icon: FileText },
+    { id: 'metrics', label: 'Impact Metrics', icon: BarChart3 },
+    { id: 'settings', label: 'All Site Settings', icon: Sliders },
+  ]
 
   return (
-    <div className="min-h-screen bg-alabaster">
-      <header className="border-b border-hairline bg-white">
-        <div className="container-x flex h-[68px] items-center justify-between">
+    <div className="min-h-screen bg-[#EAE6DC] text-ink">
+      <header className="border-b border-hairline bg-white/90 backdrop-blur-md">
+        <div className="container-x flex h-[72px] items-center justify-between">
           <div className="flex items-center gap-4">
-            <Logo className="h-10" />
-            <span className="hidden rounded-full border border-hairline px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] sm:inline">Admin</span>
+            <Link to="/">
+              <Logo className="h-11" />
+            </Link>
+            <span className="hidden rounded-full border border-hairline bg-alabaster px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-charcoal/70 sm:inline-block">
+              Admin Command Center
+            </span>
           </div>
-          <div className="flex items-center gap-2">
-            <Link to="/" className="btn-outline !px-4 !py-2"><ExternalLink size={14} /> View site</Link>
-            <button onClick={logout} className="btn-outline !px-4 !py-2"><LogOut size={14} /> Sign out</button>
+
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-3.5 py-2 text-xs font-medium text-charcoal hover:border-ink"
+            >
+              <ArrowLeft size={13} /> View Site
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-xs font-medium text-white hover:bg-black"
+            >
+              <LogOut size={13} /> Sign Out
+            </button>
           </div>
         </div>
       </header>
 
-      <div className="container-x py-8">
-        {!supabaseEnabled && (
-          <p className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            Preview mode: data is saved in this browser only, so submissions from visitors on other devices will not appear here. Connect Supabase to collect real leads.
-          </p>
-        )}
-        <div role="tablist" className="flex gap-1 overflow-x-auto rounded-xl border border-hairline bg-white p-1">
-          {TABS.map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              role="tab"
-              aria-selected={tab === id}
-              onClick={() => setTab(id)}
-              className={`flex shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition ${tab === id ? 'bg-ink text-white' : 'text-charcoal hover:bg-alabaster'}`}
-            >
-              <Icon size={15} /> {label}
-            </button>
-          ))}
+      <main className="container-x py-10">
+        {/* Tab Switcher */}
+        <div className="mb-8 flex flex-wrap gap-2 border-b border-hairline pb-4">
+          {tabs.map((t) => {
+            const Icon = t.icon
+            const active = tab === t.id
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTab(t.id)}
+                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition ${
+                  active
+                    ? 'bg-ink text-white shadow-sm'
+                    : 'border border-hairline bg-white text-charcoal/75 hover:border-ink hover:text-ink'
+                }`}
+              >
+                <Icon size={15} />
+                <span>{t.label}</span>
+              </button>
+            )
+          })}
         </div>
 
-        <div className="mt-6">
-          {tab === 'leads' && <LeadsTab />}
-          {tab === 'content' && <ContentTab />}
-          {tab === 'metrics' && <MetricsTab />}
-        </div>
-      </div>
+        {tab === 'leads' && <LeadsTab />}
+        {tab === 'content' && <ContentTab />}
+        {tab === 'metrics' && <MetricsTab />}
+        {tab === 'settings' && <SettingsTab />}
+      </main>
     </div>
   )
 }

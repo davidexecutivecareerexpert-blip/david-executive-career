@@ -1,4 +1,4 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import {
   DEFAULT_FAQS, DEFAULT_METRICS, DEFAULT_TESTIMONIALS,
   type Faq, type MetricItem, type Testimonial,
@@ -39,11 +39,15 @@ export const CONTENT_DEFAULTS: ContentMap = {
 const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 export const supabaseEnabled = Boolean(URL && KEY)
+export const isSupabaseConfigured = supabaseEnabled
+export const supabase = isSupabaseConfigured
+  ? createClient(URL!, KEY!)
+  : null
 
 let clientPromise: Promise<SupabaseClient> | null = null
 export function getSupabase(): Promise<SupabaseClient> | null {
   if (!supabaseEnabled) return null
-  clientPromise ??= import('@supabase/supabase-js').then((m) => m.createClient(URL!, KEY!))
+  clientPromise ??= Promise.resolve(supabase!)
   return clientPromise
 }
 

@@ -228,7 +228,7 @@ export default function BeforeAfterViewer() {
                 </>
               )}
             </div>
-            <p className="mt-4 text-xs text-charcoal/50">Client details anonymized in accordance with strict executive NDA confidentiality.</p>
+            <p className="mt-4 text-xs text-charcoal/50">Client identities anonymized in accordance with strict executive NDA confidentiality.</p>
           </div>
         </div>
       </div>

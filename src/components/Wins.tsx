@@ -11,7 +11,7 @@ export default function Wins() {
     <section id="wins" className="border-t border-hairline bg-alabaster py-24 sm:py-32">
       <div className="container-x">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow">Verified client wins</p>
+          <p className="eyebrow">NDA-protected client wins</p>
           <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">Leaders who moved up, and where they landed.</h2>
         </Reveal>
 
@@ -24,7 +24,7 @@ export default function Wins() {
                   <div className="flex items-center gap-2 text-sm font-semibold">
                     {w.name}
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-verify/10 px-2 py-0.5 text-[10px] font-bold text-emerald-verify">
-                      <BadgeCheck size={11} /> Verified role
+                      <BadgeCheck size={11} /> NDA-protected role
                     </span>
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-charcoal/75">

@@ -6,10 +6,10 @@ export type Faq = { id: string; q: string; a: string }
 export type MetricItem = { id: string; value: number; prefix: string; suffix: string; label: string }
 
 export const DEFAULT_TESTIMONIALS: Testimonial[] = [
-  { id: 't1', quote: 'Within three weeks of the new resume I had four director-level interviews. The positioning was the difference.', name: 'Executive Client A', from: 'Senior Manager, Retail', to: 'Director, Strategy', company: 'Global consultancy' },
-  { id: 't2', quote: 'I stopped getting auto-rejections. Every bullet now has a number and a reason a board would care.', name: 'Executive Client B', from: 'Director, Operations', to: 'VP, Supply Chain', company: 'Fortune 500 manufacturer' },
-  { id: 't3', quote: 'The interview strategy session changed how I negotiated. I closed my offer well above my initial ask.', name: 'Executive Client C', from: 'VP, Finance', to: 'CFO', company: 'Listed technology company' },
-  { id: 't4', quote: 'My resume, LinkedIn and bio finally told one consistent story. Recruiters started reaching out to me.', name: 'Executive Client D', from: 'Head of Product', to: 'Chief Product Officer', company: 'Scale-up, Series D' },
+  { id: 't1', quote: 'Within three weeks of the new resume I had four director-level interviews. The positioning was the difference.', name: 'Executive Client • Strategy Director', from: 'Senior Manager, Retail', to: 'Director, Strategy', company: 'Global consultancy' },
+  { id: 't2', quote: 'I stopped getting auto-rejections. Every bullet now has a number and a reason a board would care.', name: 'Executive Client • VP, Supply Chain', from: 'Director, Operations', to: 'VP, Supply Chain', company: 'Fortune 500 manufacturer' },
+  { id: 't3', quote: 'The interview strategy session changed how I negotiated. I closed my offer well above my initial ask.', name: 'Executive Client • Chief Financial Officer', from: 'VP, Finance', to: 'CFO', company: 'Listed technology company' },
+  { id: 't4', quote: 'My resume, LinkedIn and bio finally told one consistent story. Recruiters started reaching out to me.', name: 'Executive Client • Chief Product Officer', from: 'Head of Product', to: 'Chief Product Officer', company: 'Scale-up, Series D' },
 ]
 
 export const DEFAULT_FAQS: Faq[] = [

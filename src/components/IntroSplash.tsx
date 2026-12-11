@@ -21,7 +21,7 @@ export default function IntroSplash() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#FAFAFA]"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#EAE6DC]"
         >
           <Logo className="h-28 sm:h-36" />
         </motion.div>

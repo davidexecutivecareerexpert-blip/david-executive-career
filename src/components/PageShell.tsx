@@ -11,7 +11,7 @@ export default function PageShell({ children }: { children: ReactNode }) {
   return (
     <BookingProvider>
       <IntroSplash />
-      <div className="relative min-h-screen bg-alabaster text-ink">
+      <div className="relative min-h-screen bg-[#EAE6DC] text-ink">
         <ClassicBackground />
         <Navbar />
         <motion.main

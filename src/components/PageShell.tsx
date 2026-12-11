@@ -2,6 +2,7 @@ import { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { BookingProvider } from '../BookingContext'
 import ClassicBackground from './ClassicBackground'
+import IntroSplash from './IntroSplash'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import BookingModal from './BookingModal'
@@ -9,17 +10,21 @@ import BookingModal from './BookingModal'
 export default function PageShell({ children }: { children: ReactNode }) {
   return (
     <BookingProvider>
-      <div className="relative min-h-screen text-ink">
+      <IntroSplash />
+      <div className="relative min-h-screen bg-alabaster text-ink">
         <ClassicBackground />
         <Navbar />
         <motion.main
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
+          className="relative z-10"
         >
           {children}
         </motion.main>
-        <Footer />
+        <div className="relative z-10">
+          <Footer />
+        </div>
         <BookingModal />
       </div>
     </BookingProvider>

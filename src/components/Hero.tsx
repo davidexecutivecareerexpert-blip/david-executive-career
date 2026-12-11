@@ -6,6 +6,7 @@ import { caseStudies } from '../data/sampleResumes'
 
 const cards = caseStudies.map((c) => ({
   role: c.tier === 'Senior Manager' ? 'Senior Manager' : c.tier === 'VP / Director' ? 'VP / Director' : 'C-Suite',
+  template: c.tier === 'Senior Manager' ? 'Operations Director' : c.tier === 'VP / Director' ? 'Global Finance VP' : 'C-Suite Strategy',
   person: c.name,
   name: c.roleLabel,
   score: c.atsAfter,
@@ -80,7 +81,7 @@ export default function Hero() {
             transition={{ delay: 0.24, duration: 0.7 }}
             className="mt-9 flex flex-col gap-3 sm:flex-row"
           >
-            <button onClick={() => openBooking('Resume Audit')} className="btn-primary">
+            <button type="button" onClick={() => openBooking('Resume Audit')} className="btn-primary">
               Book a 1-on-1 Resume Audit <ArrowRight size={16} />
             </button>
             <a href="#transformations" className="btn-outline">Explore Before &amp; After</a>
@@ -92,96 +93,110 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* 3D interactive deck */}
-        <div
-          className="perspective relative z-20 mx-auto h-[470px] w-full max-w-[460px] pointer-events-auto sm:h-[540px]"
-          onMouseEnter={() => setSpread(true)}
-          onMouseLeave={() => { setSpread(false); setTilt({ x: 0, y: 0 }) }}
-          onMouseMove={(e) => {
-            const r = e.currentTarget.getBoundingClientRect()
-            setTilt({
-              x: ((e.clientY - r.top) / r.height - 0.5) * -10,
-              y: ((e.clientX - r.left) / r.width - 0.5) * 12,
-            })
-          }}
-          onClick={() => setSpread((s) => !s)}
-        >
-          <motion.div
-            className="preserve-3d absolute inset-0"
-            animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-            transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+        <div className="relative z-30 pointer-events-auto">
+          {/* 3D interactive deck */}
+          <div
+            className="perspective relative z-30 mx-auto h-[470px] w-full max-w-[460px] pointer-events-auto sm:h-[540px]"
+            onMouseEnter={() => setSpread(true)}
+            onMouseLeave={() => { setSpread(false); setTilt({ x: 0, y: 0 }) }}
+            onMouseMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect()
+              setTilt({
+                x: ((e.clientY - r.top) / r.height - 0.5) * -10,
+                y: ((e.clientX - r.left) / r.width - 0.5) * 12,
+              })
+            }}
+            onClick={() => setSpread((s) => !s)}
           >
-            {cards.map((c, idx) => {
-              const pos = order.indexOf(idx)
-              const pose = stackPose(pos, spread, compact)
-              return (
-                <div
-                  key={c.role}
-                  style={{ zIndex: pose.zIndex }}
-                  className="absolute left-1/2 top-[46%] h-[390px] w-[250px] -translate-x-1/2 -translate-y-1/2 sm:h-[430px] sm:w-[320px]"
-                >
-                <motion.article
-                  onClick={(e) => { e.stopPropagation(); if (pos !== 0) bringToFront(idx) }}
-                  onKeyDown={(event) => {
-                    if ((event.key === 'Enter' || event.key === ' ') && pos !== 0) {
-                      event.preventDefault()
-                      bringToFront(idx)
-                    }
-                  }}
-                  animate={pose}
-                  whileHover={pos === 0 ? { y: pose.y - 6 } : undefined}
-                  transition={{ type: 'spring', stiffness: 170, damping: 20 }}
-                  className="relative z-20 h-full w-full cursor-pointer pointer-events-auto rounded-xl border border-hairline bg-white p-5 shadow-[0_30px_60px_-20px_rgba(10,10,10,0.25)] outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:h-[430px] sm:w-[320px] sm:p-6"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Bring ${c.role} resume example to the front`}
-                  aria-pressed={pos === 0}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="eyebrow">{c.role}</p>
-                      <h3 className="mt-2 text-xl font-semibold leading-tight">{c.person}</h3>
-                      <p className="mt-0.5 text-xs text-charcoal/65">{c.name}</p>
-                    </div>
-                    <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-verify/10 px-2 py-1 text-[10px] font-bold text-emerald-verify">
-                      <BadgeCheck size={12} /> {c.score}% ATS Match
-                    </span>
+            <motion.div
+              className="preserve-3d absolute inset-0"
+              animate={{ rotateX: tilt.x, rotateY: tilt.y }}
+              transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+            >
+              {cards.map((c, idx) => {
+                const pos = order.indexOf(idx)
+                const pose = stackPose(pos, spread, compact)
+                return (
+                  <div
+                    key={c.template}
+                    style={{ zIndex: pose.zIndex }}
+                    className="absolute left-1/2 top-[46%] h-[390px] w-[250px] -translate-x-1/2 -translate-y-1/2 sm:h-[430px] sm:w-[320px]"
+                  >
+                    <motion.button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        bringToFront(idx)
+                      }}
+                      animate={pose}
+                      whileHover={pos === 0 ? { y: pose.y - 6 } : undefined}
+                      transition={{ type: 'spring', stiffness: 170, damping: 20 }}
+                      className="relative z-30 h-full w-full cursor-pointer pointer-events-auto rounded-xl border border-hairline bg-white p-5 text-left shadow-[0_30px_60px_-20px_rgba(10,10,10,0.25)] outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:h-[430px] sm:w-[320px] sm:p-6"
+                      aria-label={`Bring ${c.template} resume template to the front`}
+                      aria-pressed={pos === 0}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="eyebrow">{c.template}</p>
+                          <h3 className="mt-2 text-xl font-semibold leading-tight">{c.person}</h3>
+                          <p className="mt-0.5 text-xs text-charcoal/65">{c.name}</p>
+                        </div>
+                        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-verify/10 px-2 py-1 text-[10px] font-bold text-emerald-verify">
+                          <BadgeCheck size={12} /> {c.score}% ATS Match
+                        </span>
+                      </div>
+                      <div className="mt-5 h-px w-full bg-hairline" />
+                      <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Executive Summary</p>
+                      <div className="mt-2 space-y-1.5">
+                        <div className="h-1.5 w-full rounded bg-ink/10" />
+                        <div className="h-1.5 w-11/12 rounded bg-ink/10" />
+                        <div className="h-1.5 w-4/5 rounded bg-ink/10" />
+                      </div>
+                      <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Selected Impact</p>
+                      <ul className="mt-3 space-y-3">
+                        {c.lines.map((l) => (
+                          <li key={l} className="flex gap-2 text-[13px] leading-snug text-charcoal">
+                            <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ink" />
+                            {l}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="absolute inset-x-6 bottom-6">
+                        <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
+                          <motion.div
+                            className="h-full rounded-full bg-emerald-verify"
+                            initial={{ width: 0 }}
+                            animate={{ width: `${c.score}%` }}
+                            transition={{ duration: 1.1, delay: 0.4 }}
+                          />
+                        </div>
+                      </div>
+                    </motion.button>
                   </div>
-                  <div className="mt-5 h-px w-full bg-hairline" />
-                  <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Executive Summary</p>
-                  <div className="mt-2 space-y-1.5">
-                    <div className="h-1.5 w-full rounded bg-ink/10" />
-                    <div className="h-1.5 w-11/12 rounded bg-ink/10" />
-                    <div className="h-1.5 w-4/5 rounded bg-ink/10" />
-                  </div>
-                  <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Selected Impact</p>
-                  <ul className="mt-3 space-y-3">
-                    {c.lines.map((l) => (
-                      <li key={l} className="flex gap-2 text-[13px] leading-snug text-charcoal">
-                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ink" />
-                        {l}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="absolute inset-x-6 bottom-6">
-                    <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
-                      <motion.div
-                        className="h-full rounded-full bg-emerald-verify"
-                        initial={{ width: 0 }}
-                        animate={{ width: `${c.score}%` }}
-                        transition={{ duration: 1.1, delay: 0.4 }}
-                      />
-                    </div>
-                  </div>
-                </motion.article>
-                </div>
-              )
-            })}
-          </motion.div>
-          <p className="absolute bottom-0 left-0 right-0 text-center text-[11px] uppercase tracking-[0.2em] text-charcoal/50">
-            <span className="sm:hidden">Tap a card to bring it forward</span>
-            <span className="hidden sm:inline">Hover to fan out · Click or use Tab + Enter to focus</span>
-          </p>
+                )
+              })}
+            </motion.div>
+            <p className="absolute bottom-0 left-0 right-0 text-center text-[11px] uppercase tracking-[0.2em] text-charcoal/50">
+              <span className="sm:hidden">Tap a card to bring it forward</span>
+              <span className="hidden sm:inline">Hover to fan out · Click a card to bring it forward</span>
+            </p>
+          </div>
+
+          <div className="relative z-30 mt-3 flex flex-wrap justify-center gap-2 pointer-events-auto" aria-label="Resume template switcher">
+            {cards.map((card, idx) => (
+              <button
+                key={card.template}
+                type="button"
+                onClick={() => bringToFront(idx)}
+                aria-pressed={order[0] === idx}
+                className={`relative z-30 pointer-events-auto rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                  order[0] === idx ? 'border-ink bg-ink text-white' : 'border-hairline bg-white text-charcoal hover:border-ink'
+                }`}
+              >
+                {card.template}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

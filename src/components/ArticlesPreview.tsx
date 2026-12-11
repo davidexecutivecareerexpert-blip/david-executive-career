@@ -8,7 +8,15 @@ import { useArticles, type ExecutiveArticle } from '../lib/articlesStore'
 const FILTERS = ['All Briefings', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
 
-export default function ArticlesPreview() {
+type ArticlesPreviewProps = {
+  eyebrow?: string
+  title?: string
+}
+
+export default function ArticlesPreview({
+  eyebrow = 'Executive intelligence',
+  title = 'Strategy for the decisions that shape your next mandate.',
+}: ArticlesPreviewProps) {
   const articles = useArticles()
   const [filter, setFilter] = useState<Filter>('All Briefings')
   const [selected, setSelected] = useState<ExecutiveArticle | null>(null)
@@ -29,8 +37,8 @@ export default function ArticlesPreview() {
       <div className="container-x">
         <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-3xl">
-            <p className="eyebrow text-white/55">Executive intelligence</p>
-            <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">Strategy for the decisions that shape your next mandate.</h2>
+            <p className="eyebrow text-white/55">{eyebrow}</p>
+            <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">{title}</h2>
           </div>
           <Link to="/insights" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white/80 hover:text-white">
             Explore all insights <ArrowRight size={16} />

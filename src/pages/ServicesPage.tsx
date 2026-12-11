@@ -2,6 +2,7 @@ import PageShell from '../components/PageShell'
 import Process from '../components/Process'
 import CareerCapsule from '../components/CareerCapsule'
 import DeliverablesBlueprint from '../components/DeliverablesBlueprint'
+import ArticlesPreview from '../components/ArticlesPreview'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import FAQ from '../components/FAQ'
 
@@ -27,6 +28,10 @@ export default function ServicesPage() {
         <CareerCapsule />
         <DeliverablesBlueprint />
         <Process />
+        <ArticlesPreview
+          eyebrow="Executive insights & published briefings"
+          title="Read the strategic intelligence behind every advisory engagement."
+        />
         <FAQ />
       </div>
     </PageShell>

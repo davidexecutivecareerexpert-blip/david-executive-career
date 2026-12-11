@@ -25,8 +25,21 @@ export type Lead = {
   resumeName?: string
   resumeData?: string // data URL (local mode)
   resumePath?: string // storage path (Supabase mode)
+  seniority: string
+  targetRegion: string
+  transitionTimeline: string
+  executiveMandate: string
 }
 export type NewLead = Omit<Lead, 'id' | 'status' | 'createdAt' | 'resumeName' | 'resumeData' | 'resumePath'>
+
+const encodeExecutiveContext = (input: NewLead) =>
+  [
+    input.selectedPackage,
+    `Seniority: ${input.seniority}`,
+    `Region: ${input.targetRegion}`,
+    `Timeline: ${input.transitionTimeline}`,
+    `Mandate: ${input.executiveMandate}`,
+  ].join(' | ')
 
 export type ContentMap = { testimonials: Testimonial[]; faqs: Faq[]; metrics: MetricItem[] }
 export type ContentKey = keyof ContentMap
@@ -143,7 +156,7 @@ export async function addLead(input: NewLead, file: File | null): Promise<{ resu
   }
   const { error } = await client.from('leads').insert({
     id, name: input.name, email: input.email, current_title: input.currentRole, target_title: input.targetRole,
-    linkedin: input.linkedin, selected_package: input.selectedPackage, status: 'New',
+    linkedin: input.linkedin, selected_package: encodeExecutiveContext(input), status: 'New',
     resume_name: file?.name ?? null, resume_path: resumePath ?? null,
   })
   if (error) throw new Error(error.message)
@@ -159,6 +172,7 @@ export async function listLeads(): Promise<Lead[]> {
     id: r.id, name: r.name, email: r.email, currentRole: r.current_title ?? '', targetRole: r.target_title ?? '',
     linkedin: r.linkedin ?? '', selectedPackage: r.selected_package ?? '', status: r.status as LeadStatus,
     createdAt: r.created_at, resumeName: r.resume_name ?? undefined, resumePath: r.resume_path ?? undefined,
+    seniority: '', targetRegion: '', transitionTimeline: '', executiveMandate: '',
   }))
 }
 

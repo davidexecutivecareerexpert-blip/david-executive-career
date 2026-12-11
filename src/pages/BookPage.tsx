@@ -1,7 +1,8 @@
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ClipboardCheck, LockKeyhole, ShieldCheck } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
-import { useBooking } from '../BookingContext'
+import ExecutiveIntakeForm from '../components/ExecutiveIntakeForm'
+import { useSiteSettings } from '../lib/siteSettings'
 
 const STEPS = [
   'Submit your current resume or LinkedIn profile for confidential review.',
@@ -10,44 +11,64 @@ const STEPS = [
 ]
 
 function BookContent() {
-  const { openBooking } = useBooking()
+  const { settings } = useSiteSettings()
 
   return (
     <div className="pt-28 pb-24">
       <section className="container-x">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-hairline bg-white/95 p-8 shadow-sm backdrop-blur-sm md:p-12">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
-            Private Executive Consultation
-          </span>
-          <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink md:text-5xl">
-            Request Your Confidential Resume &amp; Career Audit
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-charcoal/75">
-            All engagements are bespoke and quoted strictly by private consultation following a review of your career trajectory and target leadership tier.
-          </p>
+        <div className="grid items-start gap-10 lg:grid-cols-[0.72fr_1.28fr]">
+          <aside className="lg:sticky lg:top-28">
+            <div className="rounded-2xl border border-hairline bg-ink p-7 text-white shadow-xl sm:p-9">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/55">Private executive consultation</p>
+              <h1 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
+                Your career dossier, reviewed with boardroom precision.
+              </h1>
+              <p className="mt-5 text-sm leading-relaxed text-white/65">
+                This intake establishes the commercial, regional, and leadership context required for a focused executive career audit.
+              </p>
 
-          <div className="mt-8 space-y-3 border-y border-hairline py-6">
-            {STEPS.map((step) => (
-              <div key={step} className="flex items-start gap-3 text-sm text-charcoal/85">
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-700" />
-                <span>{step}</span>
+              <div className="mt-8 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.045] p-4">
+                <span className={`h-2.5 w-2.5 rounded-full ${settings.availabilityStatus === 'accepting' ? 'bg-emerald-verify' : 'bg-amber-400'}`} />
+                <div>
+                  <p className="text-xs font-semibold">{settings.availabilityText}</p>
+                  <p className="mt-1 text-[11px] text-white/45">Live availability · updated from site settings</p>
+                </div>
               </div>
-            ))}
-          </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => openBooking()}
-              className="btn-primary inline-flex items-center gap-2"
-            >
-              <span>Open Consultation &amp; Resume Upload Form</span>
-              <ArrowRight size={16} />
-            </button>
-          </div>
+              <div className="mt-8 border-t border-white/10 pt-7">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/55">
+                  <ShieldCheck size={16} className="text-emerald-verify" /> NDA confidentiality protocol
+                </div>
+                <div className="mt-4 flex gap-3 text-sm leading-relaxed text-white/70">
+                  <LockKeyhole size={17} className="mt-0.5 shrink-0 text-white/45" />
+                  <p>Your dossier is treated as confidential material and used solely to assess fit, scope, and advisory strategy.</p>
+                </div>
+              </div>
 
-          <div className="mt-8">
-            <ConfidentialityBadge />
+              <div className="mt-8 border-t border-white/10 pt-7">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/55">
+                  <ClipboardCheck size={16} className="text-emerald-verify" /> 3-step audit agenda
+                </div>
+                <div className="mt-5 space-y-4">
+                  {STEPS.map((step, index) => (
+                    <div key={step} className="flex gap-3 text-sm leading-relaxed text-white/70">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 text-[11px] font-semibold text-white">
+                        {index + 1}
+                      </span>
+                      <span>{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <ConfidentialityBadge compact />
+              </div>
+            </div>
+          </aside>
+
+          <div className="rounded-2xl border border-hairline bg-white p-7 shadow-sm sm:p-10">
+            <ExecutiveIntakeForm />
           </div>
         </div>
       </section>

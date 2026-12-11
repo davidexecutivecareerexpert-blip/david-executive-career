@@ -6,27 +6,42 @@ interface LogoProps {
 
 export default function Logo({ className = 'h-12' }: LogoProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0.7, scale: 0.94, y: 4 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ delay: 1.5, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative inline-flex select-none items-center overflow-hidden ${className}`}
-    >
-      {/* Your Exact Original Logo Image */}
+    <div className={`relative inline-flex select-none items-center ${className}`}>
+      {/* Base Layer: Your Exact Original Logo */}
       <img
         src="/logo.png"
         alt="David Executive Career"
         className="h-full w-auto object-contain"
       />
 
-      {/* One-time upward light sweep across the arrow/globe on refresh, then disappears */}
-      <motion.span
+      {/* Animated Layer 1: Isolates the Earth Ball inside /logo.png, spins it once on refresh, then returns to 0deg */}
+      <motion.img
+        src="/logo.png"
+        alt=""
         aria-hidden="true"
-        initial={{ x: '-120%', y: '40%', opacity: 0.85 }}
-        animate={{ x: '140%', y: '-40%', opacity: 0 }}
-        transition={{ delay: 1.65, duration: 0.9, ease: 'easeOut' }}
-        className="pointer-events-none absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+        initial={{ rotate: -360 }}
+        animate={{ rotate: 0 }}
+        transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+        style={{
+          clipPath: 'circle(16% at 52% 33%)',
+          transformOrigin: '52% 33%',
+        }}
+        className="pointer-events-none absolute inset-0 h-full w-auto object-contain"
       />
-    </motion.div>
+
+      {/* Animated Layer 2: Isolates the Upward Arrow tip inside /logo.png, glides it upward on refresh, then locks in place */}
+      <motion.img
+        src="/logo.png"
+        alt=""
+        aria-hidden="true"
+        initial={{ x: -10, y: 10, opacity: 0.4 }}
+        animate={{ x: 0, y: 0, opacity: 1 }}
+        transition={{ delay: 0.25, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+        style={{
+          clipPath: 'polygon(45% 0%, 82% 0%, 82% 45%, 45% 45%)',
+        }}
+        className="pointer-events-none absolute inset-0 h-full w-auto object-contain"
+      />
+    </div>
   )
 }

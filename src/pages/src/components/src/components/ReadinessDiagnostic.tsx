@@ -183,7 +183,6 @@ export default function ReadinessDiagnostic() {
                 className="pt-8"
               >
                 <div className="grid items-center gap-8 md:grid-cols-[200px_1fr]">
-                  {/* Circular Readiness Gauge */}
                   <div className="mx-auto flex flex-col items-center">
                     <div className="relative flex h-40 w-40 items-center justify-center">
                       <svg className="h-full w-full -rotate-90" viewBox="0 0 120 120">
@@ -220,5 +219,5 @@ export default function ReadinessDiagnostic() {
                     </div>
                   </div>
 
-                  {/* Diagnostic Summary & CTA */}
                   <div>
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700/10 px-3 py-1 text-xs font-semibold text-emerald-800">

@@ -39,7 +39,7 @@ function AboutContent() {
               About David Executive Career
             </span>
             <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink md:text-5xl">
-              Architecting Career Narratives for Global Decision-Makers.
+              Clear, Credible Career Positioning for Senior Decision-Makers.
             </h1>
             <p className="mt-6 text-base leading-relaxed text-charcoal/80 md:text-lg">
               At senior leadership levels, career progression is rarely decided by who worked the hardest—it is decided by who communicates strategic value with the clearest authority.

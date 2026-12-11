@@ -113,7 +113,7 @@ export default function ExecutiveSuiteShowcase() {
                         VP of Finance &amp; Capital Strategy | Scaling Multi-Market SaaS &amp; FinTech ($20M to $110M ARR) | M&amp;A &amp; Board Governance
                       </h3>
                       <p className="mt-4 text-sm leading-relaxed text-charcoal/85">
-                        I partner with CEOs, Boards, and Private Equity sponsors to architect capital-efficient growth across EMEA and North America. Over the past decade, I have led $180M+ in institutional debt/equity raises, integrated 4 cross-border acquisitions, and expanded EBITDA margins by 1,100 bps.
+                        I partner with CEOs, Boards, and Private Equity sponsors to lead capital-efficient growth across EMEA and North America. Over the past decade, I have led $180M+ in institutional debt/equity raises, integrated 4 cross-border acquisitions, and expanded EBITDA margins by 1,100 bps.
                       </p>
                     </div>
 
@@ -168,7 +168,7 @@ export default function ExecutiveSuiteShowcase() {
                         Scaling enterprise logistics across 14 regional hubs while cutting unit fulfillment cost by 28% requires turning operational bottlenecks into predictive systems—the exact mandate I led at Meridian Logistics.
                       </p>
                       <p className="mt-3 text-sm leading-relaxed text-charcoal/85">
-                        Following your recent Series C expansion into European distribution corridors, your board faces the dual challenge of rapid throughput scaling and margin protection. Over the past 4 years, I architected a $42M supply-chain transformation that lifted on-time SLA performance to 99.4% while unlocking $6.8M in annual working capital.
+                        Following your recent Series C expansion into European distribution corridors, your board faces the dual challenge of rapid throughput scaling and margin protection. Over the past 4 years, I led a $42M supply-chain transformation that lifted on-time SLA performance to 99.4% while unlocking $6.8M in annual working capital.
                       </p>
                     </div>
 

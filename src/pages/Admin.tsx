@@ -32,7 +32,7 @@ function Login({ onDone }: { onDone: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-alabaster px-5">
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-hairline bg-white p-8 shadow-[0_30px_60px_-30px_rgba(10,10,10,0.25)]">
-        <Logo className="h-10" />
+        <Logo className="h-12" />
         <div className="mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal/70">
           <Lock size={14} /> Admin Portal
         </div>
@@ -93,7 +93,7 @@ export default function Admin() {
       <header className="border-b border-hairline bg-white">
         <div className="container-x flex h-[68px] items-center justify-between">
           <div className="flex items-center gap-4">
-            <Logo className="h-9" />
+            <Logo className="h-10" />
             <span className="hidden rounded-full border border-hairline px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] sm:inline">Admin</span>
           </div>
           <div className="flex items-center gap-2">

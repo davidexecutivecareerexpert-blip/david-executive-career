@@ -33,7 +33,7 @@ export default function Navbar() {
     >
       <div className="container-x flex h-[72px] items-center justify-between">
         <a href="#top" aria-label="David Executive Career home">
-          <Logo className="h-10 sm:h-12" />
+          <Logo className="h-11 sm:h-14" />
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">

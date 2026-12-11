@@ -34,7 +34,7 @@ With Supabase on, `/admin` uses email and password login, leads and resumes are 
 
 ## Before you launch
 
-- **Logo:** `public/logo.png` is a placeholder. Replace it with your real logo (same filename).
+- **Logo:** `public/logo.png` is your real logo (background removed) and `public/favicon.png` is the square tab icon cut from the DC mark.
 - **Testimonials:** the defaults in `src/data/defaults.ts` are samples with fictional people. Replace them in the admin, then set `SHOW_SAMPLE_NOTICE` to `false` in `src/components/Wins.tsx`.
 - **Metrics and company names:** only publish figures you can verify (`Metrics` tab in admin, `Ticker.tsx`).
 - **Sample resumes:** the case studies in `src/data/sampleResumes.ts` are fictional and labelled as illustrative.

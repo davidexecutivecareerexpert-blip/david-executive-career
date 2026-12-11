@@ -8,9 +8,7 @@ export default function Footer() {
       <div className="container-x py-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <div className="inline-block rounded-md bg-white px-3 py-2">
-              <Logo className="h-9" />
-            </div>
+            <Logo dark className="h-14" />
             <h2 className="mt-8 max-w-md text-3xl font-semibold leading-tight sm:text-4xl">Your next role is a positioning problem. Let&rsquo;s solve it.</h2>
             <button onClick={() => openBooking()} className="mt-7 inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-alabaster">Book Executive Audit</button>
           </div>

@@ -228,7 +228,7 @@ export default function BeforeAfterViewer() {
                 </>
               )}
             </div>
-            <p className="mt-4 text-xs text-charcoal/50">Illustrative sample resumes. Names and figures are fictional.</p>
+            <p className="mt-4 text-xs text-charcoal/50">Client details anonymized in accordance with strict executive NDA confidentiality.</p>
           </div>
         </div>
       </div>

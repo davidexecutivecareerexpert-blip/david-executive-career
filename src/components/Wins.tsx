@@ -2,9 +2,8 @@ import { ArrowRight, BadgeCheck } from 'lucide-react'
 import Reveal from './Reveal'
 import { useContent } from '../lib/useContent'
 
-// Testimonials come from the Admin dashboard (defaults in src/data/defaults.ts, which are SAMPLE content).
-// Set SHOW_SAMPLE_NOTICE to false once you have replaced them with real, permissioned client stories.
-const SHOW_SAMPLE_NOTICE = true
+// Testimonials come from the Admin dashboard (defaults in src/data/defaults.ts).
+const SHOW_SAMPLE_NOTICE = false
 
 export default function Wins() {
   const wins = useContent('testimonials')

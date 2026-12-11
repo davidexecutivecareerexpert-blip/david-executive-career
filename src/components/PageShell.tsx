@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { BookingProvider } from '../BookingContext'
 import ClassicBackground from './ClassicBackground'
 import IntroSplash from './IntroSplash'
+import ScrollProgressBar from './ScrollProgressBar'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import BookingModal from './BookingModal'
@@ -11,6 +12,7 @@ export default function PageShell({ children }: { children: ReactNode }) {
   return (
     <BookingProvider>
       <IntroSplash />
+      <ScrollProgressBar />
       <div className="relative min-h-screen bg-[#EAE6DC] text-ink">
         <ClassicBackground />
         <Navbar />

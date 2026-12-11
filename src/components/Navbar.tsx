@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Link, NavLink } from 'react-router-dom'
+import { Menu, X, Lock } from 'lucide-react'
 import Logo from './Logo'
 import { useBooking } from '../BookingContext'
 
 const links = [
-  { label: 'Transformations', href: '#transformations' },
-  { label: 'Process', href: '#process' },
-  { label: 'Packages', href: '#packages' },
-  { label: 'Client Wins', href: '#wins' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Home', to: '/' },
+  { label: 'Transformations', to: '/transformations' },
+  { label: 'Advisory & Process', to: '/services' },
+  { label: 'About David', to: '/about' },
+  { label: 'Insights', to: '/insights' },
 ]
 
 export default function Navbar() {
@@ -27,24 +28,42 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-hairline bg-white/70 backdrop-blur-xl shadow-[0_1px_0_rgba(0,0,0,0.02)]'
+          ? 'border-b border-hairline bg-white/85 backdrop-blur-xl shadow-[0_1px_0_rgba(0,0,0,0.02)]'
           : 'bg-transparent'
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between">
-        <a href="#top" aria-label="David Executive Career home">
+        <Link to="/" aria-label="David Executive Career home">
           <Logo className="h-11 sm:h-14" />
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-medium text-charcoal/80 transition hover:text-ink">
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === '/'}
+              className={({ isActive }) =>
+                `relative py-1 text-sm font-medium transition ${
+                  isActive
+                    ? 'text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-ink'
+                    : 'text-charcoal/75 hover:text-ink'
+                }`
+              }
+            >
               {l.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <Link
+            to="/admin"
+            className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 px-3.5 py-2 text-xs font-semibold text-charcoal transition hover:border-ink hover:text-ink"
+          >
+            <Lock size={12} />
+            <span>Admin</span>
+          </Link>
           <button onClick={() => openBooking()} className="btn-primary hidden !py-2.5 sm:inline-flex">
             Book Executive Audit
           </button>
@@ -62,11 +81,42 @@ export default function Navbar() {
         <div className="border-t border-hairline bg-white/95 backdrop-blur-xl md:hidden">
           <div className="container-x flex flex-col gap-1 py-4">
             {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setMenu(false)} className="rounded-lg px-2 py-3 text-sm font-medium text-charcoal">
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.to === '/'}
+                onClick={() => setMenu(false)}
+                className={({ isActive }) =>
+                  `rounded-lg px-2 py-3 text-sm font-medium ${
+                    isActive ? 'bg-alabaster text-ink font-semibold' : 'text-charcoal'
+                  }`
+                }
+              >
                 {l.label}
-              </a>
+              </NavLink>
             ))}
-            <button onClick={() => { setMenu(false); openBooking() }} className="btn-primary mt-2">
+            <Link
+              to="/book"
+              onClick={() => setMenu(false)}
+              className="rounded-lg px-2 py-3 text-sm font-medium text-charcoal"
+            >
+              Private Consultation Page
+            </Link>
+            <Link
+              to="/admin"
+              onClick={() => setMenu(false)}
+              className="inline-flex items-center gap-2 rounded-lg px-2 py-3 text-sm font-semibold text-ink"
+            >
+              <Lock size={14} />
+              <span>Admin Command Center</span>
+            </Link>
+            <button
+              onClick={() => {
+                setMenu(false)
+                openBooking()
+              }}
+              className="btn-primary mt-2"
+            >
               Book Executive Audit
             </button>
           </div>

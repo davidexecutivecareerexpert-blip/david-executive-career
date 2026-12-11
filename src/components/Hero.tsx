@@ -122,11 +122,20 @@ export default function Hero() {
                 >
                 <motion.article
                   onClick={(e) => { e.stopPropagation(); if (pos !== 0) bringToFront(idx) }}
+                  onKeyDown={(event) => {
+                    if ((event.key === 'Enter' || event.key === ' ') && pos !== 0) {
+                      event.preventDefault()
+                      bringToFront(idx)
+                    }
+                  }}
                   animate={pose}
                   whileHover={pos === 0 ? { y: pose.y - 6 } : undefined}
                   transition={{ type: 'spring', stiffness: 170, damping: 20 }}
-                  className="h-full w-full cursor-pointer rounded-xl border border-hairline bg-white p-5 shadow-[0_30px_60px_-20px_rgba(10,10,10,0.25)] sm:h-[430px] sm:w-[320px] sm:p-6"
-                  aria-label={`${c.role} resume example`}
+                  className="h-full w-full cursor-pointer rounded-xl border border-hairline bg-white p-5 shadow-[0_30px_60px_-20px_rgba(10,10,10,0.25)] outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:h-[430px] sm:w-[320px] sm:p-6"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Bring ${c.role} resume example to the front`}
+                  aria-pressed={pos === 0}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -170,7 +179,8 @@ export default function Hero() {
             })}
           </motion.div>
           <p className="absolute bottom-0 left-0 right-0 text-center text-[11px] uppercase tracking-[0.2em] text-charcoal/50">
-            Hover to fan out · Click a card to focus
+            <span className="sm:hidden">Tap a card to bring it forward</span>
+            <span className="hidden sm:inline">Hover to fan out · Click or use Tab + Enter to focus</span>
           </p>
         </div>
       </div>

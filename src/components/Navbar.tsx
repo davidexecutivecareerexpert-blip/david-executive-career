@@ -24,6 +24,17 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', on)
   }, [])
 
+  useEffect(() => {
+    if (!menu) return
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenu(false)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menu])
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
@@ -70,6 +81,8 @@ export default function Navbar() {
           <button
             className="rounded-full border border-hairline bg-white p-2.5 md:hidden"
             aria-label="Toggle menu"
+            aria-expanded={menu}
+            aria-controls="mobile-navigation"
             onClick={() => setMenu((m) => !m)}
           >
             {menu ? <X size={18} /> : <Menu size={18} />}
@@ -78,7 +91,7 @@ export default function Navbar() {
       </div>
 
       {menu && (
-        <div className="border-t border-hairline bg-white/95 backdrop-blur-xl md:hidden">
+        <div id="mobile-navigation" className="border-t border-hairline bg-white/95 backdrop-blur-xl md:hidden">
           <div className="container-x flex flex-col gap-1 py-4">
             {links.map((l) => (
               <NavLink

@@ -94,7 +94,7 @@ export default function Hero() {
 
         {/* 3D interactive deck */}
         <div
-          className="perspective relative mx-auto h-[470px] w-full max-w-[460px] sm:h-[540px]"
+          className="perspective relative z-20 mx-auto h-[470px] w-full max-w-[460px] pointer-events-auto sm:h-[540px]"
           onMouseEnter={() => setSpread(true)}
           onMouseLeave={() => { setSpread(false); setTilt({ x: 0, y: 0 }) }}
           onMouseMove={(e) => {
@@ -131,7 +131,7 @@ export default function Hero() {
                   animate={pose}
                   whileHover={pos === 0 ? { y: pose.y - 6 } : undefined}
                   transition={{ type: 'spring', stiffness: 170, damping: 20 }}
-                  className="h-full w-full cursor-pointer rounded-xl border border-hairline bg-white p-5 shadow-[0_30px_60px_-20px_rgba(10,10,10,0.25)] outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:h-[430px] sm:w-[320px] sm:p-6"
+                  className="relative z-20 h-full w-full cursor-pointer pointer-events-auto rounded-xl border border-hairline bg-white p-5 shadow-[0_30px_60px_-20px_rgba(10,10,10,0.25)] outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:h-[430px] sm:w-[320px] sm:p-6"
                   role="button"
                   tabIndex={0}
                   aria-label={`Bring ${c.role} resume example to the front`}

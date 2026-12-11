@@ -47,7 +47,7 @@ function Pinned({ target, pins, active, onPick, children }: {
             aria-label={`${KIND[p.kind].label} callout ${num}`}
             aria-pressed={isActive}
             style={{ top: i * 30 }}
-            className="absolute -right-6 -top-0.5 z-10 sm:-right-8"
+            className="absolute -right-6 -top-0.5 z-20 pointer-events-auto sm:-right-8"
           >
             <span className="relative flex h-7 w-7 items-center justify-center">
               {!isActive && <span className="absolute inset-0 animate-ping rounded-full bg-ink/25" />}
@@ -85,39 +85,39 @@ export default function BeforeAfterViewer() {
         </Reveal>
 
         <div className="mt-12 flex flex-col items-center gap-5">
-          <div role="tablist" aria-label="Career tier" className="inline-flex flex-wrap justify-center rounded-full border border-hairline bg-alabaster p-1">
+          <div role="tablist" aria-label="Career tier" className="relative z-20 pointer-events-auto inline-flex flex-wrap justify-center rounded-full border border-hairline bg-alabaster p-1">
             {caseStudies.map((c) => (
               <button
                 key={c.id}
                 role="tab"
                 aria-selected={caseId === c.id}
                 onClick={() => setCaseId(c.id)}
-                className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${caseId === c.id ? 'bg-ink text-white' : 'text-charcoal hover:text-ink'}`}
+                className={`relative z-20 pointer-events-auto rounded-full px-5 py-2.5 text-sm font-medium transition ${caseId === c.id ? 'bg-ink text-white' : 'text-charcoal hover:text-ink'}`}
               >
                 {c.tier}
               </button>
             ))}
           </div>
 
-          <div className="inline-flex flex-wrap justify-center rounded-full border border-hairline p-1" role="tablist" aria-label="Before or after">
+          <div className="relative z-20 pointer-events-auto inline-flex flex-wrap justify-center rounded-full border border-hairline p-1" role="tablist" aria-label="Before or after">
             {(['before', 'after'] as Mode[]).map((m) => (
               <button
                 key={m}
                 role="tab"
                 aria-selected={mode === m}
                 onClick={() => setMode(m)}
-                className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider transition ${
+                className={`relative z-20 pointer-events-auto rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider transition ${
                   mode === m ? (m === 'after' ? 'bg-emerald-verify text-white' : 'bg-charcoal text-white') : 'text-charcoal/70'
                 }`}
               >
-                {m === 'before' ? 'Before (Generic Resume)' : 'After (David Executive Edition)'}
+                {m === 'before' ? 'Before (Generic CV)' : 'After (Executive Edition)'}
               </button>
             ))}
           </div>
         </div>
 
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.3fr_1fr]">
-          <div className="relative mx-auto w-full max-w-2xl">
+          <div className="relative z-20 pointer-events-auto mx-auto w-full max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={cs.id + mode}
@@ -125,7 +125,7 @@ export default function BeforeAfterViewer() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
-                className={`relative rounded-xl border bg-white p-7 shadow-[0_30px_60px_-30px_rgba(10,10,10,0.3)] pr-10 sm:p-10 ${
+                className={`relative z-20 pointer-events-auto rounded-xl border bg-white p-7 shadow-[0_30px_60px_-30px_rgba(10,10,10,0.3)] pr-10 sm:p-10 ${
                   mode === 'after' ? 'border-emerald-verify/40' : 'border-hairline'
                 }`}
               >
@@ -133,6 +133,7 @@ export default function BeforeAfterViewer() {
                   <div>
                     <h3 className="text-2xl font-semibold">{cs.name}</h3>
                     <p className="mt-0.5 text-xs uppercase tracking-[0.16em] text-charcoal/55">{cs.roleLabel}</p>
+                    <p className="mt-1 text-[11px] text-charcoal/45">{cs.location}</p>
                   </div>
                   <span className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold ${mode === 'after' ? 'bg-emerald-verify/10 text-emerald-verify' : 'bg-red-50 text-red-600'}`}>
                     {mode === 'after' ? cs.atsAfter : cs.atsBefore}% ATS Match
@@ -147,14 +148,33 @@ export default function BeforeAfterViewer() {
                   </p>
                 </Pinned>
 
-                <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/55">Profile</p>
+                <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/55">
+                  {mode === 'after' ? 'Executive Profile' : 'Professional Profile'}
+                </p>
                 <Pinned target="summary" pins={pins} active={pinId} onPick={setPinId}>
                   <p className="mt-2 text-[15px] leading-relaxed text-charcoal">
                     <Highlighted text={doc.summary} words={cs.atsKeywords} on={showAts} />
                   </p>
                 </Pinned>
 
-                <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/55">Experience</p>
+                {doc.boardSummary && (
+                  <div className="mt-6 rounded-lg border border-emerald-verify/25 bg-emerald-verify/[0.045] p-4">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-verify">Board & P&L Summary</p>
+                    <p className="mt-2 text-[13px] leading-relaxed text-charcoal">{doc.boardSummary}</p>
+                  </div>
+                )}
+
+                {doc.metrics && (
+                  <div className="mt-5 grid gap-2 sm:grid-cols-3">
+                    {doc.metrics.map((metric) => (
+                      <div key={metric} className="rounded-lg bg-ink px-3 py-3 text-center text-[11px] font-semibold text-white">
+                        {metric}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/55">Career Achievements</p>
                 <ul className="mt-3 space-y-3">
                   {doc.bullets.map((b, i) => (
                     <li key={b}>
@@ -171,7 +191,7 @@ export default function BeforeAfterViewer() {
             </AnimatePresence>
           </div>
 
-          <div className="lg:sticky lg:top-28">
+          <div className="relative z-20 pointer-events-auto lg:sticky lg:top-28">
             <div className="rounded-xl border border-hairline bg-alabaster p-7">
               {mode === 'after' ? (
                 <>
@@ -204,7 +224,7 @@ export default function BeforeAfterViewer() {
                         <button
                           key={p.id}
                           onClick={() => setPinId(p.id)}
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${pinId === p.id ? 'border-ink bg-ink text-white' : 'border-hairline bg-white text-charcoal'}`}
+                          className={`relative z-20 pointer-events-auto inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${pinId === p.id ? 'border-ink bg-ink text-white' : 'border-hairline bg-white text-charcoal'}`}
                         >
                           <Icon size={13} /> {i + 1}. {label}
                         </button>
@@ -224,7 +244,7 @@ export default function BeforeAfterViewer() {
                       </li>
                     ))}
                   </ul>
-                  <button onClick={() => setMode('after')} className="btn-primary mt-6">See the rewritten version</button>
+                  <button onClick={() => setMode('after')} className="btn-primary relative z-20 pointer-events-auto mt-6">See the executive edition</button>
                 </>
               )}
             </div>

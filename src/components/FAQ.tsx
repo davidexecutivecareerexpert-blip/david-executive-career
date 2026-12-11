@@ -2,17 +2,10 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import Reveal from './Reveal'
-
-// Edit these answers so they match your actual policies.
-const faqs = [
-  { q: 'What is the turnaround time?', a: 'Most executive resumes are delivered within 5 to 7 business days after your strategy call. Executive Suite and C-Suite Boardroom packages typically take 7 to 10 business days. Rush delivery can be arranged on request.' },
-  { q: 'Do you guarantee ATS compatibility?', a: 'Every document is built and tested against leading applicant tracking systems for structure, keywords and parsing. We guarantee ATS-compatible formatting. No one can ethically guarantee a job offer, but our process is designed to maximise your interview rate.' },
-  { q: 'Is my information kept confidential?', a: 'Yes. All client work is strictly confidential. We are happy to sign an NDA before your first call, and we never share your documents or job-search details with employers or third parties.' },
-  { q: 'What is your revision policy?', a: 'Each package includes revision rounds until you are fully satisfied with the positioning and content, within 30 days of delivery. Major changes in career direction after delivery may be quoted separately.' },
-  { q: 'Who is this designed for?', a: 'Senior Managers stepping into Director roles, VPs and Directors targeting executive seats, and C-Suite or board-level leaders navigating a confidential search.' },
-]
+import { useContent } from '../lib/useContent'
 
 export default function FAQ() {
+  const faqs = useContent('faqs')
   const [open, setOpen] = useState<number | null>(0)
   return (
     <section id="faq" className="border-t border-hairline bg-white py-24 sm:py-32">
@@ -25,7 +18,7 @@ export default function FAQ() {
           {faqs.map((f, i) => {
             const isOpen = open === i
             return (
-              <div key={f.q}>
+              <div key={f.id}>
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}

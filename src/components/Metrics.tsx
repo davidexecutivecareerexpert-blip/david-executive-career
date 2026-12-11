@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, useInView } from 'framer-motion'
 import Reveal from './Reveal'
+import { useContent } from '../lib/useContent'
 
 function Counter({ to, prefix = '', suffix = '', format }: { to: number; prefix?: string; suffix?: string; format?: (n: number) => string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -15,13 +16,8 @@ function Counter({ to, prefix = '', suffix = '', format }: { to: number; prefix?
   return <span ref={ref}>{prefix}{shown}{suffix}</span>
 }
 
-const metrics = [
-  { node: <Counter to={94} suffix="%" />, label: 'Interview conversion rate within 30 days', dark: false },
-  { node: <Counter to={48} prefix="+$" suffix="K" />, label: 'Average executive compensation increase', dark: true },
-  { node: <Counter to={1200} suffix="+" />, label: 'Global leaders placed across 4 continents', dark: false },
-]
-
 export default function Metrics() {
+  const metrics = useContent('metrics')
   return (
     <section className="bg-alabaster py-24 sm:py-32">
       <div className="container-x">
@@ -40,12 +36,12 @@ export default function Metrics() {
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-3">
           {metrics.map((m, i) => (
-            <Reveal key={m.label} delay={i * 0.12} y={40} className="h-full">
-              <div className={`flex h-full min-h-[260px] flex-col justify-between p-8 sm:p-10 ${m.dark ? 'bg-obsidian text-white' : 'bg-white'}`}>
-                <span className={`text-6xl font-semibold tracking-tight sm:text-7xl font-serif ${m.dark ? 'text-white' : 'text-ink'}`}>
-                  {m.node}
+            <Reveal key={m.id} delay={i * 0.12} y={40} className="h-full">
+              <div className={`flex h-full min-h-[260px] flex-col justify-between p-8 sm:p-10 ${i === 1 ? 'bg-obsidian text-white' : 'bg-white'}`}>
+                <span className={`text-6xl font-semibold tracking-tight sm:text-7xl font-serif ${i === 1 ? 'text-white' : 'text-ink'}`}>
+                  <Counter key={m.value + m.prefix + m.suffix} to={m.value} prefix={m.prefix} suffix={m.suffix} />
                 </span>
-                <p className={`mt-10 max-w-[16rem] text-sm leading-relaxed ${m.dark ? 'text-white/70' : 'text-charcoal/75'}`}>
+                <p className={`mt-10 max-w-[16rem] text-sm leading-relaxed ${i === 1 ? 'text-white/70' : 'text-charcoal/75'}`}>
                   {m.label}
                 </p>
               </div>

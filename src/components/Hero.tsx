@@ -2,27 +2,15 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { BadgeCheck, ArrowRight, ShieldCheck } from 'lucide-react'
 import { useBooking } from '../BookingContext'
+import { caseStudies } from '../data/sampleResumes'
 
-const cards = [
-  {
-    role: 'C-Suite CFO',
-    name: 'Chief Financial Officer',
-    score: 98,
-    lines: ['Led $2.4B capital restructuring across 14 markets', 'Cut cost of debt by 140 bps; lifted EBITDA 22%', 'Board-level reporting to Audit & Risk Committees'],
-  },
-  {
-    role: 'VP of Product',
-    name: 'VP, Product & Growth',
-    score: 97,
-    lines: ['Scaled platform from $8M to $64M ARR in 3 years', 'Owned roadmap for 9 squads, 120 engineers', 'Shipped AI features adopted by 71% of users'],
-  },
-  {
-    role: 'Global Director',
-    name: 'Director, Global Operations',
-    score: 96,
-    lines: ['Standardised supply chain across 4 continents', 'Delivered $14M annual savings in 18 months', 'Built a 300-person follow-the-sun operation'],
-  },
-]
+const cards = caseStudies.map((c) => ({
+  role: c.tier === 'Senior Manager' ? 'Senior Manager' : c.tier === 'VP / Director' ? 'VP / Director' : 'C-Suite',
+  person: c.name,
+  name: c.roleLabel,
+  score: c.atsAfter,
+  lines: c.heroLines,
+}))
 
 // Resting positions of the fanned stack (index = position in stack, 0 = front)
 const stackPose = (pos: number, spread: boolean, compact: boolean) => ({
@@ -143,7 +131,8 @@ export default function Hero() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="eyebrow">{c.role}</p>
-                      <h3 className="mt-2 text-xl font-semibold leading-tight">{c.name}</h3>
+                      <h3 className="mt-2 text-xl font-semibold leading-tight">{c.person}</h3>
+                      <p className="mt-0.5 text-xs text-charcoal/65">{c.name}</p>
                     </div>
                     <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-verify/10 px-2 py-1 text-[10px] font-bold text-emerald-verify">
                       <BadgeCheck size={12} /> {c.score}% ATS Match

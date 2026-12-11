@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, UploadCloud, X } from 'lucide-react'
+import { CheckCircle2, Loader2, UploadCloud, X } from 'lucide-react'
 import { useBooking } from '../BookingContext'
+import { addLead } from '../lib/store'
+import { GENERAL_OPTION, PACKAGE_OPTIONS } from '../data/packages'
 
 const field = 'w-full rounded-lg border border-hairline bg-white px-4 py-3 text-sm outline-none transition focus:border-ink'
 
@@ -9,8 +11,18 @@ export default function BookingModal() {
   const { open, closeBooking, prefill } = useBooking()
   const [file, setFile] = useState<File | null>(null)
   const [drag, setDrag] = useState(false)
-  const [done, setDone] = useState(false)
+  const [done, setDone] = useState<{ resumeStored: boolean } | null>(null)
+  const [pkg, setPkg] = useState(GENERAL_OPTION)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
   const input = useRef<HTMLInputElement>(null)
+
+  // Pre-select the requested package every time the modal opens
+  useEffect(() => {
+    if (!open) return
+    setPkg(PACKAGE_OPTIONS.includes(prefill) ? prefill : GENERAL_OPTION)
+    setError('')
+  }, [open, prefill])
 
   useEffect(() => {
     if (!open) return
@@ -20,19 +32,32 @@ export default function BookingModal() {
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey) }
   }, [open, closeBooking])
 
-  useEffect(() => { if (!open) { setDone(false); setFile(null) } }, [open])
+  useEffect(() => { if (!open) { setDone(null); setFile(null) } }, [open])
 
   const accept = (f?: File | null) => {
     if (!f) return
-    if (f.size > 10 * 1024 * 1024) return alert('Please upload a file under 10MB.')
+    if (f.size > 10 * 1024 * 1024) return setError('Please upload a file under 10MB.')
+    setError('')
     setFile(f)
   }
 
-  // TODO: connect to your backend, Formspree, or email service.
-  // Currently the form validates and shows a confirmation; nothing is sent anywhere.
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setDone(true)
+    const f = new FormData(e.currentTarget)
+    const val = (k: string) => String(f.get(k) ?? '').trim()
+    setBusy(true)
+    setError('')
+    try {
+      const res = await addLead(
+        { name: val('name'), email: val('email'), currentRole: val('current'), targetRole: val('target'), linkedin: val('linkedin'), selectedPackage: pkg },
+        file,
+      )
+      setDone(res)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -48,7 +73,7 @@ export default function BookingModal() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Book an executive audit"
+            aria-label="Request a consultation"
             onClick={(e) => e.stopPropagation()}
             initial={{ y: 40, opacity: 0, scale: 0.98 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -62,14 +87,22 @@ export default function BookingModal() {
               <div className="py-10 text-center">
                 <CheckCircle2 size={44} className="mx-auto text-emerald-verify" />
                 <h3 className="mt-5 text-3xl font-semibold">Request received</h3>
-                <p className="mx-auto mt-3 max-w-sm text-sm text-charcoal/75">Thank you. We will review your details and be in touch to schedule your executive audit.</p>
+                <p className="mx-auto mt-3 max-w-sm text-sm text-charcoal/75">Thank you. We will review your details and be in touch to schedule your consultation.</p>
+                {!done.resumeStored && (
+                  <p className="mx-auto mt-3 max-w-sm text-xs text-charcoal/60">Your resume file was too large to store in preview mode. Your details were saved; we will ask you to resend it.</p>
+                )}
                 <button onClick={closeBooking} className="btn-primary mt-8">Close</button>
               </div>
             ) : (
               <form onSubmit={submit} className="space-y-4">
                 <p className="eyebrow">Consultation</p>
-                <h3 className="text-3xl font-semibold leading-tight">Book your Executive Audit</h3>
-                {prefill && <p className="text-sm text-charcoal/70">Interested in: <strong>{prefill}</strong></p>}
+                <h3 className="text-3xl font-semibold leading-tight">Request your Executive Consultation</h3>
+
+                <label className="block text-xs font-semibold">Package of interest
+                  <select value={pkg} onChange={(e) => setPkg(e.target.value)} className={`${field} mt-1.5`}>
+                    {PACKAGE_OPTIONS.map((o) => <option key={o}>{o}</option>)}
+                  </select>
+                </label>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block text-xs font-semibold">Full name<input required name="name" className={`${field} mt-1.5`} autoComplete="name" /></label>
@@ -92,7 +125,11 @@ export default function BookingModal() {
                   <input ref={input} type="file" hidden accept=".pdf,.doc,.docx" onChange={(e) => accept(e.target.files?.[0])} />
                 </div>
 
-                <button type="submit" className="btn-primary w-full">Request Executive Audit</button>
+                {error && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+
+                <button type="submit" disabled={busy} className="btn-primary w-full disabled:opacity-60">
+                  {busy ? <><Loader2 size={16} className="animate-spin" /> Sending</> : 'Request Consultation'}
+                </button>
                 <p className="text-center text-[11px] text-charcoal/55">Confidential. NDA available on request.</p>
               </form>
             )}

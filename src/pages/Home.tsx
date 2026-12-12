@@ -19,6 +19,7 @@ import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { AuraReveal } from '../components/AuraReveal'
 import SeoHead from '../components/SeoHead'
 import DossierLeadMagnet from '../components/DossierLeadMagnet'
+import ChallengesAndSolutions from '../components/ChallengesAndSolutions'
 
 export default function Home() {
   return (
@@ -37,6 +38,7 @@ export default function Home() {
       <AuraReveal beat={1} variant="glide-left"><SearchIntelligenceSection /></AuraReveal>
       <AuraReveal beat={2} variant="glide-right"><ExecutiveSuiteShowcase /></AuraReveal>
       <AuraReveal beat={3} variant="glide-left"><ReadinessDiagnostic /></AuraReveal>
+      <AuraReveal beat={0} variant="glide-right"><ChallengesAndSolutions /></AuraReveal>
       <AuraReveal beat={0} variant="glide-right"><ExecutiveOrbitDial /></AuraReveal>
       <AuraReveal beat={1} variant="glide-left"><CareerCapsule /></AuraReveal>
       <AuraReveal beat={2} variant="glide-right"><GlobalTrajectoryMap /></AuraReveal>

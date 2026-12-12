@@ -6,6 +6,8 @@ import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import FAQ from '../components/FAQ'
 import { AuraCard, AuraReveal } from '../components/AuraReveal'
 import SeoHead from '../components/SeoHead'
+import ChallengesAndSolutions from '../components/ChallengesAndSolutions'
+import Wins from '../components/Wins'
 
 export default function ServicesPage() {
   return (
@@ -31,7 +33,9 @@ export default function ServicesPage() {
 
         <AuraReveal beat={2} variant="glide-right"><CareerCapsule /></AuraReveal>
         <AuraReveal beat={3} variant="glide-left"><DeliverablesBlueprint /></AuraReveal>
+        <AuraReveal beat={0} variant="glide-right"><ChallengesAndSolutions /></AuraReveal>
         <AuraReveal beat={0} variant="glide-right"><ExecutiveOrbitDial /></AuraReveal>
+        <AuraReveal beat={1} variant="glide-left"><Wins /></AuraReveal>
         <AuraReveal beat={1} variant="glide-left"><FAQ /></AuraReveal>
       </div>
     </PageShell>

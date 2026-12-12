@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, Target } from 'lucide-react'
 import { useBooking } from '../BookingContext'
+import type { SiteBuilderSectionConfig } from '../lib/siteBuilder'
 
 type DiagnosticOption = {
   label: string
@@ -147,7 +148,7 @@ const QUESTIONS: DiagnosticQuestion[] = [
   },
 ]
 
-export default function ExecutiveDiagnostic() {
+export default function ExecutiveDiagnostic({ config }: { config?: SiteBuilderSectionConfig }) {
   const { openConsultationRouter } = useBooking()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Record<string, DiagnosticAnswer>>({})
@@ -204,13 +205,13 @@ export default function ExecutiveDiagnostic() {
               </span>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">
-                  60-second executive positioning diagnostic
+                  {config?.eyebrow || '60-second executive positioning diagnostic'}
                 </p>
                 <h2 className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
-                  See where your next mandate can gain leverage.
+                  {config?.heading || 'See where your next mandate can gain leverage.'}
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65">
-                  Answer five direct questions to assess your positioning across narrative, impact, search, reward, and global mobility.
+                  {config?.body || 'Answer five direct questions to assess your positioning across narrative, impact, search, reward, and global mobility.'}
                 </p>
               </div>
             </div>

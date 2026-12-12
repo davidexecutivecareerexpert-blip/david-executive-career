@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, RotateCcw, CheckCircle2, Sparkles } from 'lucide-react'
 import { useBooking } from '../BookingContext'
+import type { SiteBuilderSectionConfig } from '../lib/siteBuilder'
 
 const QUESTIONS = [
   {
@@ -46,7 +47,7 @@ const QUESTIONS = [
   },
 ]
 
-export default function ReadinessDiagnostic() {
+export default function ReadinessDiagnostic({ config }: { config?: SiteBuilderSectionConfig }) {
   const { openConsultationRouter } = useBooking()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Record<string, { points: number; tierHint?: string }>>({})
@@ -82,11 +83,12 @@ export default function ReadinessDiagnostic() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
-                <Sparkles size={14} /> Executive Career Diagnostic
+                <Sparkles size={14} /> {config?.eyebrow || 'Executive Career Diagnostic'}
               </span>
               <h2 className="mt-2 font-serif text-2xl font-semibold text-ink md:text-3xl">
-                Measure Your Boardroom &amp; ATS Readiness
+                {config?.heading || 'Measure Your Boardroom & ATS Readiness'}
               </h2>
+              {config?.body && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal/65">{config.body}</p>}
             </div>
             {!done && (
               <span className="text-xs font-semibold uppercase tracking-widest text-charcoal/50">

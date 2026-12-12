@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { BadgeCheck, ArrowRight, ShieldCheck } from 'lucide-react'
-import { useBooking } from '../BookingContext'
+import { BadgeCheck, ShieldCheck } from 'lucide-react'
 import { caseStudies } from '../data/sampleResumes'
+import { SiteBuilderCTA } from './SiteBuilderRuntime'
+import type { SiteBuilderSectionConfig } from '../lib/siteBuilder'
 
 const cards = caseStudies.map((c) => ({
   id: c.id,
@@ -27,8 +28,13 @@ const cardPose = (index: number, activeIndex: number, isHovered: boolean) => {
 
 const spring = { type: 'spring' as const, stiffness: 320, damping: 32 }
 
-export default function Hero() {
-  const { openConsultationRouter } = useBooking()
+export default function Hero({
+  config,
+  showResumeDeck = true,
+}: {
+  config?: SiteBuilderSectionConfig
+  showResumeDeck?: boolean
+}) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
@@ -44,7 +50,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal"
           >
             <BadgeCheck size={14} className="text-emerald-verify" />
-            Global Executive Resume &amp; Career Architect
+            {config?.eyebrow || 'Global Executive Resume & Career Architect'}
           </motion.span>
 
           <motion.h1
@@ -53,8 +59,7 @@ export default function Hero() {
             transition={{ delay: 0.08, duration: 0.7 }}
             className="mt-6 text-[2.6rem] font-semibold leading-[1.04] sm:text-6xl lg:text-[4.25rem]"
           >
-            Executive Resumes Engineered to Command{' '}
-            <span className="italic text-charcoal/80">Boardroom</span> Offers.
+            {config?.heading || 'Executive Resumes Engineered to Command Boardroom Offers.'}
           </motion.h1>
 
           <motion.p
@@ -63,8 +68,7 @@ export default function Hero() {
             transition={{ delay: 0.16, duration: 0.7 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-charcoal/80 sm:text-lg"
           >
-            We transform career histories for Directors, VPs, and C-Suite leaders into high-impact,
-            ATS-proof executive narratives that land interviews at top global firms.
+            {config?.body || 'We transform career histories for Directors, VPs, and C-Suite leaders into high-impact, ATS-proof executive narratives that land interviews at top global firms.'}
           </motion.p>
 
           <motion.div
@@ -73,17 +77,7 @@ export default function Hero() {
             transition={{ delay: 0.24, duration: 0.7 }}
             className="mt-9 flex flex-col gap-3 sm:flex-row"
           >
-            <button
-              type="button"
-              onClick={() => openConsultationRouter({
-                source: 'home',
-                focus: 'Resume audit',
-                context: 'Review your current resume, target role, and executive market position.',
-              })}
-              className="btn-primary"
-            >
-              Book a 1-on-1 Resume Audit <ArrowRight size={16} />
-            </button>
+            {config && <SiteBuilderCTA page="home" section={config} className="" />}
             <a href="#transformations" className="btn-outline">Explore Before &amp; After</a>
           </motion.div>
 
@@ -93,7 +87,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative z-30 pointer-events-auto">
+        {showResumeDeck && (
+          <div className="relative z-30 pointer-events-auto">
           {/* 3D interactive deck */}
           <div
             className="perspective relative z-30 mx-auto h-[490px] w-full max-w-[440px] overflow-visible pointer-events-auto"
@@ -190,6 +185,7 @@ export default function Hero() {
           </div>
 
         </div>
+        )}
       </div>
     </section>
   )

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, BadgeCheck, BriefcaseBusiness, Clock3, LockKeyhole } from 'lucide-react'
+import type { SiteBuilderSectionConfig } from '../lib/siteBuilder'
 
 const HUB_FILTERS = ['All', 'North America', 'UK & Europe', 'Middle East', 'Asia-Pacific'] as const
 type HubFilter = (typeof HUB_FILTERS)[number]
@@ -65,7 +66,7 @@ const DOSSIERS: ExecutiveDossier[] = [
   },
 ]
 
-export default function ConfidentialDossiers() {
+export default function ConfidentialDossiers({ config }: { config?: SiteBuilderSectionConfig }) {
   const [activeHub, setActiveHub] = useState<HubFilter>('All')
   const visibleDossiers = activeHub === 'All'
     ? DOSSIERS
@@ -75,12 +76,12 @@ export default function ConfidentialDossiers() {
     <section id="confidential-dossiers" className="border-t border-hairline bg-alabaster py-12 md:py-16">
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">Confidential executive dossiers</p>
+          <p className="eyebrow">{config?.eyebrow || 'Confidential executive dossiers'}</p>
           <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-            Outcomes, presented with discretion.
+            {config?.heading || 'Outcomes, presented with discretion.'}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-charcoal/70 sm:text-base">
-            Review representative placements by global hub. Names and identifying details are withheld, and each example is illustrative.
+            {config?.body || 'Review representative placements by global hub. Names and identifying details are withheld, and each example is illustrative.'}
           </p>
           <p className="mt-2 text-xs text-charcoal/50">
             Timelines, compensation changes, and executive perspectives are sample outcomes, not attributable client records.

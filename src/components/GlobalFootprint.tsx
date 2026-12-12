@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { BriefcaseBusiness, Clock3, Globe2, Landmark, Network } from 'lucide-react'
+import type { SiteBuilderSectionConfig } from '../lib/siteBuilder'
 
 type AdvisoryHub = {
   id: string
@@ -66,20 +67,26 @@ const HUBS: AdvisoryHub[] = [
   },
 ]
 
-const ROUTES = [
-  'M 420 90 Q 310 80 255 170',
-  'M 420 90 Q 455 110 492 150',
-  'M 420 90 Q 540 125 620 205',
-  'M 420 90 Q 650 135 795 280',
-]
+const ROUTES: Record<string, string> = {
+  'north-america': 'M 420 90 Q 310 80 255 170',
+  'uk-europe': 'M 420 90 Q 455 110 492 150',
+  'middle-east': 'M 420 90 Q 540 125 620 205',
+  'asia-pacific': 'M 420 90 Q 650 135 795 280',
+}
 
 function WorldMap({
   activeId,
   onSelect,
+  hubs,
 }: {
   activeId: string
   onSelect: (id: string) => void
+  hubs: AdvisoryHub[]
 }) {
+  const routes = hubs
+    .map((hub) => ROUTES[hub.id])
+    .filter((route): route is string => Boolean(route))
+
   return (
     <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-white/10 bg-[#0A0E13]">
       <svg
@@ -118,7 +125,7 @@ function WorldMap({
         </g>
 
         <g fill="none" stroke="#34D399" strokeOpacity="0.42" strokeWidth="1.5" strokeDasharray="4 7">
-          {ROUTES.map((route) => (
+          {routes.map((route) => (
             <motion.path
               key={route}
               d={route}
@@ -129,10 +136,10 @@ function WorldMap({
             />
           ))}
         </g>
-        <circle cx="420" cy="90" r="52" fill="url(#footprint-glow)" />
+        {hubs.some((hub) => hub.id === 'remote') && <circle cx="420" cy="90" r="52" fill="url(#footprint-glow)" />}
       </svg>
 
-      {HUBS.map((hub) => {
+      {hubs.map((hub) => {
         const active = activeId === hub.id
         return (
           <button
@@ -226,9 +233,23 @@ function HubDetail({ hub }: { hub: AdvisoryHub }) {
   )
 }
 
-export default function GlobalFootprint() {
-  const [activeId, setActiveId] = useState(HUBS[0].id)
-  const activeHub = HUBS.find((hub) => hub.id === activeId) ?? HUBS[0]
+export default function GlobalFootprint({
+  config,
+  featuredHubIds,
+}: {
+  config?: SiteBuilderSectionConfig
+  featuredHubIds?: string[]
+}) {
+  const hubs = useMemo(
+    () => featuredHubIds?.length ? HUBS.filter((hub) => featuredHubIds.includes(hub.id)) : HUBS,
+    [featuredHubIds],
+  )
+  const [activeId, setActiveId] = useState(hubs[0]?.id ?? HUBS[0].id)
+  const activeHub = hubs.find((hub) => hub.id === activeId) ?? hubs[0] ?? HUBS[0]
+
+  useEffect(() => {
+    if (!hubs.some((hub) => hub.id === activeId)) setActiveId(hubs[0]?.id ?? HUBS[0].id)
+  }, [activeId, hubs])
 
   return (
     <section id="global-footprint" className="container-x mt-16 md:mt-20">
@@ -236,22 +257,22 @@ export default function GlobalFootprint() {
         <div className="flex flex-wrap items-end justify-between gap-5 border-b border-white/10 pb-6">
           <div>
             <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300 sm:text-[11px]">
-              <Network size={14} /> Global Advisory Footprint
+              <Network size={14} /> {config?.eyebrow || 'Global Advisory Footprint'}
             </p>
             <h2 className="mt-3 max-w-2xl font-serif text-3xl font-semibold leading-tight sm:text-4xl">
-              Executive counsel across the hubs that shape global mandates.
+              {config?.heading || 'Executive counsel across the hubs that shape global mandates.'}
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-white/60">
-            Select a hub to review its industry focus, typical mandate scope, and active timezone coverage.
+            {config?.body || 'Select a hub to review its industry focus, typical mandate scope, and active timezone coverage.'}
           </p>
         </div>
 
         <div className="mt-6 grid items-stretch gap-5 lg:mt-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="min-w-0">
-            <WorldMap activeId={activeHub.id} onSelect={setActiveId} />
+            <WorldMap activeId={activeHub.id} onSelect={setActiveId} hubs={hubs} />
             <div role="tablist" aria-label="Global advisory hubs" className="mt-4 flex flex-wrap gap-2">
-              {HUBS.map((hub) => (
+              {hubs.map((hub) => (
                 <button
                   key={hub.id}
                   type="button"

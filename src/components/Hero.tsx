@@ -4,28 +4,33 @@ import { BadgeCheck, ArrowRight, ShieldCheck } from 'lucide-react'
 import { useBooking } from '../BookingContext'
 import { caseStudies } from '../data/sampleResumes'
 
-const cards = caseStudies.map((c) => ({
-  role: c.tier === 'Senior Manager' ? 'Senior Manager' : c.tier === 'VP / Director' ? 'VP / Director' : 'C-Suite',
-  template: c.tier === 'Senior Manager' ? 'Operations Director' : c.tier === 'VP / Director' ? 'Global Finance VP' : 'C-Suite Strategy',
+const cards = caseStudies.map((c, index) => ({
+  template: ['01. CFO Dossier', '02. VP Operations', '03. Chief Product Officer'][index],
   person: c.name,
   name: c.roleLabel,
   score: c.atsAfter,
   lines: c.heroLines,
 }))
 
-// Resting positions of the fanned stack (index = position in stack, 0 = front)
-const stackPose = (pos: number, spread: boolean, compact: boolean) => ({
-  x: spread ? (pos - 1) * (compact ? 52 : 100) : pos * (compact ? 8 : 14),
-  y: spread ? Math.abs(pos - 1) * 18 : pos * -14,
-  rotateZ: spread ? (pos - 1) * (compact ? 6 : 8) : pos * 2.5,
-  rotateY: spread ? (pos - 1) * -10 : 0,
-  scale: 1 - pos * 0.045,
-  zIndex: 10 - pos,
-})
+const cardPose = (index: number, activeIndex: number, spread: boolean, compact: boolean) => {
+  if (index === activeIndex) {
+    return { x: 0, y: 0, rotateZ: 0, rotateY: 0, scale: 1, zIndex: 30 }
+  }
+  const offset = (index - activeIndex + 3) % 3
+  const side = offset === 1 ? 1 : -1
+  return {
+    x: spread ? side * (compact ? 52 : 100) : side * (compact ? 8 : 14),
+    y: spread ? 18 : -14,
+    rotateZ: spread ? side * (compact ? 6 : 8) : side * 2.5,
+    rotateY: spread ? side * -10 : 0,
+    scale: 0.955,
+    zIndex: offset === 1 ? 20 : 10,
+  }
+}
 
 export default function Hero() {
   const { openBooking } = useBooking()
-  const [order, setOrder] = useState([0, 1, 2]) // card indexes, front first
+  const [activeIndex, setActiveIndex] = useState(0)
   const [spread, setSpread] = useState(false)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const [compact, setCompact] = useState(false)
@@ -37,9 +42,6 @@ export default function Hero() {
     mq.addEventListener('change', on)
     return () => mq.removeEventListener('change', on)
   }, [])
-
-  const bringToFront = (idx: number) =>
-    setOrder((o) => [idx, ...o.filter((i) => i !== idx)])
 
   return (
     <section id="top" className="relative overflow-hidden pt-24 pb-12 md:pt-28 md:pb-16">
@@ -114,27 +116,31 @@ export default function Hero() {
               transition={{ type: 'spring', stiffness: 120, damping: 18 }}
             >
               {cards.map((c, idx) => {
-                const pos = order.indexOf(idx)
-                const pose = stackPose(pos, spread, compact)
+                const pose = cardPose(idx, activeIndex, spread, compact)
                 return (
-                  <div
+                  <motion.div
                     key={c.template}
                     style={{ zIndex: pose.zIndex }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Bring ${c.template} resume template to the front`}
+                    aria-pressed={activeIndex === idx}
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      setActiveIndex(idx)
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        setActiveIndex(idx)
+                      }
+                    }}
+                    animate={pose}
+                    whileHover={activeIndex === idx ? { y: -6 } : undefined}
+                    transition={{ type: 'spring', stiffness: 170, damping: 20 }}
                     className="absolute left-1/2 top-[46%] h-[390px] w-[250px] -translate-x-1/2 -translate-y-1/2 sm:h-[430px] sm:w-[320px]"
                   >
-                    <motion.button
-                      type="button"
-                      onClick={(event) => {
-                        event.stopPropagation()
-                        bringToFront(idx)
-                      }}
-                      animate={pose}
-                      whileHover={pos === 0 ? { y: pose.y - 6 } : undefined}
-                      transition={{ type: 'spring', stiffness: 170, damping: 20 }}
-                      className="relative z-30 h-full w-full cursor-pointer pointer-events-auto rounded-xl border border-hairline bg-white p-5 text-left shadow-[0_30px_60px_-20px_rgba(10,10,10,0.25)] outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:h-[430px] sm:w-[320px] sm:p-6"
-                      aria-label={`Bring ${c.template} resume template to the front`}
-                      aria-pressed={pos === 0}
-                    >
+                    <div className="relative z-30 h-full w-full cursor-pointer pointer-events-auto rounded-xl border border-hairline bg-white p-5 text-left shadow-[0_30px_60px_-20px_rgba(10,10,10,0.25)] outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:h-[430px] sm:w-[320px] sm:p-6">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <p className="eyebrow">{c.template}</p>
@@ -171,26 +177,29 @@ export default function Hero() {
                           />
                         </div>
                       </div>
-                    </motion.button>
-                  </div>
+                    </div>
+                  </motion.div>
                 )
               })}
             </motion.div>
             <p className="absolute bottom-0 left-0 right-0 text-center text-[11px] uppercase tracking-[0.2em] text-charcoal/50">
               <span className="sm:hidden">Tap a card to bring it forward</span>
-              <span className="hidden sm:inline">Hover to fan out · Click a card to bring it forward</span>
+              <span className="hidden sm:inline">Hover to fan out · Click any card to inspect</span>
             </p>
           </div>
 
+          <p className="relative z-30 mt-3 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal/45 pointer-events-auto">
+            Click any card to inspect
+          </p>
           <div className="relative z-30 mt-3 flex flex-wrap justify-center gap-2 pointer-events-auto" aria-label="Resume template switcher">
             {cards.map((card, idx) => (
               <button
                 key={card.template}
                 type="button"
-                onClick={() => bringToFront(idx)}
-                aria-pressed={order[0] === idx}
+                onClick={() => setActiveIndex(idx)}
+                aria-pressed={activeIndex === idx}
                 className={`relative z-30 pointer-events-auto rounded-full border px-4 py-2 text-xs font-semibold transition ${
-                  order[0] === idx ? 'border-ink bg-ink text-white' : 'border-hairline bg-white text-charcoal hover:border-ink'
+                  activeIndex === idx ? 'border-ink bg-ink text-white' : 'border-hairline bg-white text-charcoal hover:border-ink'
                 }`}
               >
                 {card.template}

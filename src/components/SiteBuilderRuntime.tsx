@@ -78,6 +78,39 @@ export function SiteBuilderCTA({
   )
 }
 
+function sanitizeAndCleanMarkup(markup: string): string {
+  try {
+    if (!markup || typeof markup !== 'string') return ''
+    const trimmed = markup.trim()
+    if (!trimmed) return ''
+
+    // Convert JSX className attribute to standard HTML class
+    let sanitized = trimmed.replace(/\bclassName=/g, 'class=')
+
+    // Disallow dangerous or breaking script tags
+    sanitized = sanitized.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+
+    return sanitized
+  } catch {
+    return ''
+  }
+}
+
+export function SafeCustomSectionSnippet({ markup }: { markup?: string }) {
+  if (!markup) return null
+  const cleaned = sanitizeAndCleanMarkup(markup)
+  if (!cleaned) return null
+
+  return (
+    <div className="container-x py-6">
+      <div
+        className="rounded-2xl border border-hairline bg-white p-6 shadow-sm prose max-w-none text-ink overflow-hidden"
+        dangerouslySetInnerHTML={{ __html: cleaned }}
+      />
+    </div>
+  )
+}
+
 export function SiteBuilderPageBlocks({
   page,
   config,
@@ -89,14 +122,18 @@ export function SiteBuilderPageBlocks({
 }) {
   return (
     <>
-      {getOrderedSiteBuilderBlocks(page, config, blocks).map((block) => (
-        <Fragment key={block.id}>
-          {block.content}
-          {!block.ctaInline && (
-            <SiteBuilderCTA page={page} section={config.pages[page].sections[block.id]} />
-          )}
-        </Fragment>
-      ))}
+      {getOrderedSiteBuilderBlocks(page, config, blocks).map((block) => {
+        const section = config?.pages?.[page]?.sections?.[block.id]
+        return (
+          <Fragment key={block.id}>
+            {block.content}
+            {section?.markup && <SafeCustomSectionSnippet markup={section.markup} />}
+            {!block.ctaInline && section && (
+              <SiteBuilderCTA page={page} section={section} />
+            )}
+          </Fragment>
+        )
+      })}
     </>
   )
 }

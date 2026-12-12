@@ -1,0 +1,1 @@
+Add a visible Design Prompt textarea, target section or page selector, and Apply Design Prompt button directly inside the Site Builder tab in /admin without hiding it behind a secondary sub-tab. Keep existing section visibility, reordering, heading, CTA, save, and reset controls intact.

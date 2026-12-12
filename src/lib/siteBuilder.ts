@@ -22,6 +22,7 @@ export interface SiteBuilderSectionConfig {
   ctaTarget?: SiteBuilderTarget
   ctaIntent?: string
   showInteractive?: boolean
+  markup?: string
 }
 export interface CustomSectionPayload {
   sectionId: string
@@ -295,7 +296,7 @@ export function mergeSiteBuilderConfig(value: unknown): SiteBuilderConfig {
         order: typeof saved.order === 'number' && Number.isFinite(saved.order) ? saved.order : base.order,
       }
 
-      for (const key of ['eyebrow', 'heading', 'subheading', 'body', 'ctaText', 'ctaIntent'] as const) {
+      for (const key of ['eyebrow', 'heading', 'subheading', 'body', 'ctaText', 'ctaIntent', 'markup'] as const) {
         if (typeof saved[key] === 'string') merged[key] = saved[key]
       }
       if (typeof saved.ctaTarget === 'string' && TARGETS.includes(saved.ctaTarget as SiteBuilderTarget)) {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Lock, LogOut, ArrowLeft, Users, FileText, BarChart3, Sliders, Newspaper } from 'lucide-react'
+import { Lock, LogOut, ArrowLeft, Users, FileText, BarChart3, Sliders, Newspaper, Layers } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from '../lib/store'
 import { getSiteSettings } from '../lib/siteSettings'
 import LeadsTab from '../components/admin/LeadsTab'
@@ -8,9 +8,10 @@ import ContentTab from '../components/admin/ContentTab'
 import MetricsTab from '../components/admin/MetricsTab'
 import SettingsTab from '../components/admin/SettingsTab'
 import ArticlesTab from '../components/admin/ArticlesTab'
+import SiteBuilderTab from '../components/admin/SiteBuilderTab'
 import Logo from '../components/Logo'
 
-type TabId = 'leads' | 'articles' | 'content' | 'metrics' | 'settings'
+type TabId = 'leads' | 'articles' | 'content' | 'metrics' | 'settings' | 'builder'
 
 const SESSION_KEY = 'dec_admin_authed'
 
@@ -140,6 +141,7 @@ export default function Admin() {
   const tabs: { id: TabId; label: string; icon: typeof Users }[] = [
     { id: 'leads', label: 'Leads & Resumes', icon: Users },
     { id: 'articles', label: 'Articles Studio', icon: Newspaper },
+    { id: 'builder', label: 'Site Builder', icon: Layers },
     { id: 'content', label: 'Testimonials & FAQs', icon: FileText },
     { id: 'metrics', label: 'Impact Metrics', icon: BarChart3 },
     { id: 'settings', label: 'All Site Settings', icon: Sliders },
@@ -202,6 +204,7 @@ export default function Admin() {
 
         {tab === 'leads' && <LeadsTab />}
         {tab === 'articles' && <ArticlesTab />}
+        {tab === 'builder' && <SiteBuilderTab />}
         {tab === 'content' && <ContentTab />}
         {tab === 'metrics' && <MetricsTab />}
         {tab === 'settings' && <SettingsTab />}

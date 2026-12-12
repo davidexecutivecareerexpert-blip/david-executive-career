@@ -1,56 +1,24 @@
-# David Executive Career
+# GitHub Project Starter
 
-Executive resume and career strategy portfolio website.
-Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide icons.
+@connector:github:"GitHub API" i want to create a new project but dont build anything yet
 
-## Run locally
+This project was built with [Lovable](https://lovable.dev).
 
-```bash
-npm install
-npm run dev      # development server
-npm run build    # type-check and production build into dist/
-npm run preview  # preview the production build
-```
+## Build with Lovable
 
-## Routes
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ffe5992d-107f-4f69-9c77-6e0c3fbafd63).
 
-- `/` public portfolio site
-- `/admin` private admin portal (leads, testimonials/FAQs, site metrics)
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
-Your host must serve `index.html` for every path so `/admin` works on refresh. `public/_redirects` (Netlify) and `vercel.json` (Vercel) are included.
+## Development
 
-## Admin portal and data
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
-**Preview mode (default, no setup):** data is stored in the browser's `localStorage`, and the admin is protected by a passcode (`david-admin-preview`, or set `VITE_ADMIN_PASSCODE`). Use this to test only:
-- The passcode is bundled into the site's JavaScript, so it is **not real security**.
-- Submissions are saved on the visitor's own browser, so **you will not see real visitors' leads** from another device.
-
-**Production mode (Supabase):**
-1. Create a Supabase project and run `supabase/schema.sql` in the SQL editor.
-2. In Authentication, **disable new sign-ups**, then create your admin user manually. The policies treat any signed-in user as an admin.
-3. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (also set them in your host's environment settings).
-
-With Supabase on, `/admin` uses email and password login, leads and resumes are stored in your project (resumes in a private bucket), and testimonials, FAQs and metrics are shared across all visitors.
-
-## Before you launch
-
-- **Logo:** `public/logo.png` is your real logo (background removed) and `public/favicon.png` is the square tab icon cut from the DC mark.
-- **Testimonials:** the defaults in `src/data/defaults.ts` are samples with fictional people. Replace them in the admin, then set `SHOW_SAMPLE_NOTICE` to `false` in `src/components/Wins.tsx`.
-- **Metrics and company names:** only publish figures you can verify (`Metrics` tab in admin, `Ticker.tsx`).
-- **Sample resumes:** the case studies in `src/data/sampleResumes.ts` are fictional and labelled as illustrative.
-- **Packages:** shown as "Custom Engagement, By Consultation Only". No prices appear on the site. Edit tiers in `src/data/packages.ts`.
-
-## Structure
-
-```
-src/
-  App.tsx
-  BookingContext.tsx        shared open/close state for the booking modal
-  pages/                    Home.tsx, Admin.tsx
-  data/                     sampleResumes.ts, packages.ts, defaults.ts
-  lib/                      store.ts (localStorage or Supabase), useContent.ts
-  components/
-    Navbar, Hero, Ticker, Metrics, BeforeAfterViewer,
-    Process, CareerCapsule, Wins, FAQ, BookingModal, Footer
-    admin/ LeadsTab, ContentTab, MetricsTab
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
+npm run dev
 ```

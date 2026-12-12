@@ -1,46 +1,13 @@
-import { useEffect } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { X } from 'lucide-react'
-import { useBooking } from '../BookingContext'
-import ExecutiveIntakeForm from './ExecutiveIntakeForm'
+import { useState, useRef, type FormEvent } from "react";
+import { ArrowUpRight, CheckCircle2, Download, FileText, UploadCloud, X } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
-export default function BookingModal() {
-  const { open, closeBooking, prefill } = useBooking()
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeBooking()
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey) }
-  }, [open, closeBooking])
-
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-ink/50 p-0 backdrop-blur-sm sm:items-center sm:p-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={closeBooking}
-        >
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Request a consultation"
-            onClick={(e) => e.stopPropagation()}
-            initial={{ y: 40, opacity: 0, scale: 0.98 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 30, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 220, damping: 26 }}
-            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-white p-7 sm:rounded-2xl sm:p-9"
-          >
-            <button onClick={closeBooking} aria-label="Close" className="absolute right-4 top-4 rounded-full border border-hairline p-2"><X size={16} /></button>
-            <ExecutiveIntakeForm key={`${open}-${prefill}`} initialPackage={prefill} compact onClose={closeBooking} />
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  )
+export function BookingModal({ open, onOpenChange, packageName }: { open: boolean; onOpenChange: (open: boolean) => void; packageName: string }) {
+  const [resume, setResume] = useState<File | null>(null); const [ready, setReady] = useState(false); const [brief, setBrief] = useState(""); const [dragging, setDragging] = useState(false); const fileRef = useRef<HTMLInputElement>(null);
+  const close = (value: boolean) => { onOpenChange(value); if (!value) { setReady(false); setResume(null); setBrief(""); } };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); const form = new FormData(event.currentTarget); setBrief(`DAVID EXECUTIVE CAREER\nEXECUTIVE CONSULTATION BRIEF\n\nService: ${packageName}\nName: ${String(form.get("name") ?? "")}\nEmail: ${String(form.get("email") ?? "")}\nCurrent role: ${String(form.get("currentRole") ?? "")}\nTarget role: ${String(form.get("targetRole") ?? "")}\nLinkedIn: ${String(form.get("linkedin") ?? "Not provided")}\nResume: ${resume?.name ?? "Not attached"}\n\nThis brief has not been submitted. No consultation is booked.\n`); setReady(true); };
+  const download = () => { const blob = new Blob([brief], { type: "text/plain;charset=utf-8" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = "david-executive-consultation.txt"; anchor.click(); URL.revokeObjectURL(url); };
+  return <Dialog open={open} onOpenChange={close}><DialogContent className="booking-dialog">{ready ? <div className="booking-success"><CheckCircle2 size={42} className="text-accent" /><DialogTitle>Your next chapter starts here.</DialogTitle><DialogDescription>Your consultation brief is ready to download. It has not been sent, and no appointment has been booked.</DialogDescription><Button className="pill" onClick={download}><Download size={17} />Download Your Brief</Button><Button variant="ghost" onClick={() => setReady(false)}>Back to my details</Button></div> : <><span className="eyebrow">A MORE INTENTIONAL NEXT MOVE</span><DialogTitle className="booking-title">Let’s talk about<br /><em>your next chapter.</em></DialogTitle><DialogDescription>Tell us where you are—and where you want to go.</DialogDescription><span className="booking-service">{packageName}</span><form onSubmit={submit} className="booking-form"><div className="form-grid"><label>Full name<Input name="name" placeholder="Your name" autoComplete="name" required /></label><label>Email address<Input name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></label><label>Current role<Input name="currentRole" placeholder="Your current title" required /></label><label>Target role<Input name="targetRole" placeholder="Your next ambition" required /></label></div><label>LinkedIn URL <span className="text-muted-foreground">(optional)</span><Input name="linkedin" type="url" placeholder="https://linkedin.com/in/your-profile" /></label><input type="file" accept=".pdf,.doc,.docx" ref={fileRef} className="sr-only" aria-label="Upload resume" onChange={event => setResume(event.target.files?.[0] ?? null)} /><div className={`upload-zone ${dragging ? "dragging" : ""}`} onDragOver={event => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); setResume(event.dataTransfer.files[0] ?? null); }}>{resume ? <><FileText size={23} /><span className="uploaded-name">{resume.name}</span><Button variant="ghost" size="icon" type="button" aria-label="Remove resume" onClick={() => { setResume(null); if (fileRef.current) fileRef.current.value = ""; }}><X size={16} /></Button></> : <Button type="button" variant="ghost" className="upload-button" onClick={() => fileRef.current?.click()}><UploadCloud size={23} /><span>Attach your current resume<small>PDF, DOC, or DOCX · Optional</small></span></Button>}</div><p className="booking-notice">This preview prepares a downloadable brief. Your details and resume stay in your browser; nothing is submitted.</p><Button type="submit" className="pill booking-submit">Prepare My Consultation Brief<ArrowUpRight /></Button></form></>}</DialogContent></Dialog>;
 }

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Clock3, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
-import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
+import { handleArticleImageError, normalizeArticleCategory, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
 import ArticleReviews from './ArticleReviews'
 
 const FILTERS = ['All Briefings', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
@@ -24,7 +24,7 @@ export default function ArticlesPreview({
   const visible = useMemo(
     () => filter === 'All Briefings'
       ? articles
-      : articles.filter((article) => article.category === filter),
+      : articles.filter((article) => normalizeArticleCategory(article.category) === normalizeArticleCategory(filter)),
     [articles, filter],
   )
 

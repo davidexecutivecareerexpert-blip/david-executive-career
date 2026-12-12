@@ -4,7 +4,7 @@ import { getSupabase } from './store'
 export interface ExecutiveArticle {
   id: string
   title: string
-  category: 'C-Suite Positioning' | 'Executive Search' | 'Board & Compensation'
+  category: string
   readTime: string
   publishedDate: string
   summary: string
@@ -12,10 +12,101 @@ export interface ExecutiveArticle {
   body: string
   featured?: boolean
   coverImage?: string
+  status?: string
+  is_published?: boolean | string
+  publishedAt?: string
+  published_at?: string
+  published_date?: string
+  read_time?: string
+  cover_image?: string
+  createdAt?: string
+  created_at?: string
+  updatedAt?: string
+  updated_at?: string
+  slug?: string
+  metaDescription?: string
+  meta_description?: string
+  section?: string
+  hub?: string
 }
+
+export type ArticleStatus = 'draft' | 'published'
 
 export const ARTICLES_STORAGE_KEY = 'dec_articles_v1'
 const ARTICLES_EVENT = 'dec:articles-updated'
+const ARTICLE_CATEGORIES = {
+  csuitepositioning: 'C-Suite Positioning',
+  executivesearch: 'Executive Search',
+  boardandcompensation: 'Board & Compensation',
+  boardcompensation: 'Board & Compensation',
+} as const
+
+const categoryKey = (value: string) =>
+  value.trim().toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '')
+
+export function normalizeArticleCategory(value: string): string {
+  const trimmed = value.trim()
+  return ARTICLE_CATEGORIES[categoryKey(trimmed) as keyof typeof ARTICLE_CATEGORIES] ?? (trimmed || 'Executive Search')
+}
+
+export function normalizeArticleStatus(article: Pick<ExecutiveArticle, 'status' | 'is_published'>): ArticleStatus {
+  const status = typeof article.status === 'string' ? article.status.trim().toLowerCase() : ''
+  if (['draft', 'unpublished', 'false', '0'].includes(status)) return 'draft'
+  if (['published', 'true', '1'].includes(status)) return 'published'
+
+  const publishedFlag = article.is_published
+  if (publishedFlag === true || (typeof publishedFlag === 'string' && ['true', 'published', '1', 'yes'].includes(publishedFlag.trim().toLowerCase()))) {
+    return 'published'
+  }
+  if (publishedFlag === false || (typeof publishedFlag === 'string' && ['false', 'draft', '0', 'no'].includes(publishedFlag.trim().toLowerCase()))) {
+    return 'draft'
+  }
+  return 'published'
+}
+
+export function slugifyArticleTitle(title: string): string {
+  return title
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'executive-briefing'
+}
+
+export function getArticleSlug(article: Pick<ExecutiveArticle, 'slug' | 'title'>): string {
+  return slugifyArticleTitle(article.slug?.trim() || article.title)
+}
+
+export function getArticleShareUrl(article: Pick<ExecutiveArticle, 'slug' | 'title'>): string {
+  const path = `/articles#${encodeURIComponent(getArticleSlug(article))}`
+  return typeof window === 'undefined' ? path : `${window.location.origin}${path}`
+}
+
+function normalizeArticle(article: ExecutiveArticle): ExecutiveArticle {
+  const status = normalizeArticleStatus(article)
+  const dateValue = article.publishedDate
+    || article.published_date
+    || article.publishedAt
+    || article.published_at
+    || article.createdAt
+    || article.created_at
+  const publishedDate = dateValue?.slice(0, 10) || new Date().toISOString().slice(0, 10)
+  return {
+    ...article,
+    id: article.id || slugifyArticleTitle(article.title),
+    category: normalizeArticleCategory(article.category || article.section || article.hub || ''),
+    readTime: article.readTime || article.read_time || '6 min read',
+    publishedDate,
+    status,
+    is_published: status === 'published',
+    coverImage: article.coverImage || article.cover_image,
+    publishedAt: article.publishedAt || article.published_at,
+    createdAt: article.createdAt || article.created_at,
+    updatedAt: article.updatedAt || article.updated_at,
+    slug: getArticleSlug(article),
+    metaDescription: article.metaDescription?.trim() || article.meta_description?.trim() || article.summary,
+  }
+}
 
 export const COVER_PRESETS = [
   {
@@ -320,36 +411,58 @@ export const DEFAULT_ARTICLES: ExecutiveArticle[] = [
 
 const mergeArticleLibrary = (stored: ExecutiveArticle[]): ExecutiveArticle[] => {
   const defaultsById = new Map(DEFAULT_ARTICLES.map((article) => [article.id, article]))
-  const storedIds = new Set(stored.map((article) => article.id))
-  const orderedStored = stored.map((article) => ({
+  return stored.map((article) => normalizeArticle({
     ...defaultsById.get(article.id),
     ...article,
   }))
-  return [...orderedStored, ...DEFAULT_ARTICLES.filter((article) => !storedIds.has(article.id))]
 }
 
 function isExecutiveArticle(value: unknown): value is ExecutiveArticle {
   if (!value || typeof value !== 'object') return false
   const article = value as Partial<ExecutiveArticle>
-  return typeof article.id === 'string'
+  return (typeof article.id === 'string' || typeof article.slug === 'string')
     && typeof article.title === 'string'
-    && ['C-Suite Positioning', 'Executive Search', 'Board & Compensation'].includes(article.category ?? '')
-    && typeof article.readTime === 'string'
-    && typeof article.publishedDate === 'string'
+    && (typeof article.category === 'string' || typeof article.section === 'string' || typeof article.hub === 'string')
+    && (typeof article.readTime === 'string' || typeof article.read_time === 'string')
+    && (typeof article.publishedDate === 'string' || typeof article.published_date === 'string' || typeof article.publishedAt === 'string' || typeof article.published_at === 'string')
     && typeof article.summary === 'string'
     && Array.isArray(article.takeaways)
     && article.takeaways.every((takeaway) => typeof takeaway === 'string')
     && typeof article.body === 'string'
     && (article.coverImage === undefined || typeof article.coverImage === 'string')
+    && (article.cover_image === undefined || typeof article.cover_image === 'string')
     && (article.featured === undefined || typeof article.featured === 'boolean')
+    && (article.status === undefined || typeof article.status === 'string')
+    && (article.is_published === undefined || typeof article.is_published === 'boolean' || typeof article.is_published === 'string')
+    && (article.publishedAt === undefined || typeof article.publishedAt === 'string')
+    && (article.published_at === undefined || typeof article.published_at === 'string')
+    && (article.published_date === undefined || typeof article.published_date === 'string')
+    && (article.createdAt === undefined || typeof article.createdAt === 'string')
+    && (article.created_at === undefined || typeof article.created_at === 'string')
+    && (article.updatedAt === undefined || typeof article.updatedAt === 'string')
+    && (article.updated_at === undefined || typeof article.updated_at === 'string')
+    && (article.slug === undefined || typeof article.slug === 'string')
+    && (article.metaDescription === undefined || typeof article.metaDescription === 'string')
+    && (article.meta_description === undefined || typeof article.meta_description === 'string')
+    && (article.section === undefined || typeof article.section === 'string')
+    && (article.hub === undefined || typeof article.hub === 'string')
+}
+
+function articleArray(value: unknown): unknown[] | null {
+  if (Array.isArray(value)) return value
+  if (value && typeof value === 'object' && 'articles' in value) {
+    const articles = (value as { articles?: unknown }).articles
+    return Array.isArray(articles) ? articles : null
+  }
+  return null
 }
 
 function readLocalArticles(): ExecutiveArticle[] {
   try {
     const raw = localStorage.getItem(ARTICLES_STORAGE_KEY)
     if (!raw) return DEFAULT_ARTICLES
-    const parsed: unknown = JSON.parse(raw)
-    return Array.isArray(parsed) && parsed.every(isExecutiveArticle)
+    const parsed = articleArray(JSON.parse(raw))
+    return parsed && parsed.every(isExecutiveArticle)
       ? normalizeArticleCovers(mergeArticleLibrary(parsed))
       : DEFAULT_ARTICLES
   } catch {
@@ -370,14 +483,15 @@ export async function loadArticles(): Promise<ExecutiveArticle[]> {
   const { data, error } = await client.from('site_content').select('value').eq('key', 'articles').maybeSingle()
   if (error) throw new Error(`Unable to load published articles from Supabase: ${error.message}`)
   if (data?.value === null || data?.value === undefined) return DEFAULT_ARTICLES
-  if (!Array.isArray(data.value) || !data.value.every(isExecutiveArticle)) {
+  const storedArticles = articleArray(data.value)
+  if (!storedArticles || !storedArticles.every(isExecutiveArticle)) {
     throw new Error('The public.site_content row for key "articles" does not contain a valid article list.')
   }
-  return normalizeArticleCovers(mergeArticleLibrary(data.value))
+  return normalizeArticleCovers(mergeArticleLibrary(storedArticles))
 }
 
 export async function saveArticles(articles: ExecutiveArticle[]): Promise<void> {
-  const normalized = normalizeArticleCovers(articles)
+  const normalized = normalizeArticleCovers(articles.map(normalizeArticle))
   const supabase = getSupabase()
   if (supabase) {
     const client = await supabase
@@ -437,4 +551,19 @@ export function useArticlesState() {
 
 export function useArticles(): ExecutiveArticle[] {
   return useArticlesState().articles
+    .filter((article) => normalizeArticleStatus(article) === 'published')
+    .sort((left, right) => {
+      const timestamp = (article: ExecutiveArticle) => {
+        const values = [article.publishedAt, article.publishedDate, article.updatedAt, article.createdAt]
+        for (const value of values) {
+          if (!value) continue
+          const parsed = Date.parse(value)
+          if (Number.isFinite(parsed)) return parsed
+        }
+        return 0
+      }
+      const leftDate = timestamp(left)
+      const rightDate = timestamp(right)
+      return rightDate - leftDate
+    })
 }

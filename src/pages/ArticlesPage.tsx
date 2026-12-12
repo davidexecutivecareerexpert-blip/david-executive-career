@@ -3,7 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, CalendarDays, Clock3, Sparkles, X } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
-import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
+import {
+  getArticleSlug,
+  handleArticleImageError,
+  normalizeArticleCategory,
+  useArticles,
+  type ExecutiveArticle,
+} from '../lib/articlesStore'
 import ArticleReviews from '../components/ArticleReviews'
 import { AuraCard, AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
 import SeoHead from '../components/SeoHead'
@@ -25,13 +31,37 @@ function ArticlesContent() {
     () =>
       filter === 'All Articles'
         ? articles
-        : articles.filter((article) => article.category === filter),
+        : articles.filter((article) => normalizeArticleCategory(article.category) === normalizeArticleCategory(filter)),
     [articles, filter],
   )
 
+  const openArticle = (article: ExecutiveArticle) => {
+    setSelected(article)
+    const hash = `#${encodeURIComponent(getArticleSlug(article))}`
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}${hash}`)
+  }
+
+  const closeArticle = () => {
+    setSelected(null)
+    if (window.location.hash) {
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`)
+    }
+  }
+
+  useEffect(() => {
+    const openFromHash = () => {
+      const slug = window.location.hash.slice(1)
+      const article = slug && articles.find((item) => getArticleSlug(item) === slug)
+      if (article) setSelected(article)
+    }
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+    return () => window.removeEventListener('hashchange', openFromHash)
+  }, [articles])
+
   useEffect(() => {
     if (!selected) return
-    const close = (event: KeyboardEvent) => event.key === 'Escape' && setSelected(null)
+    const close = (event: KeyboardEvent) => event.key === 'Escape' && closeArticle()
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', close)
     return () => {
@@ -78,7 +108,7 @@ function ArticlesContent() {
                   <span className="inline-flex items-center gap-1.5"><CalendarDays size={14} /> {formatDate(featured.publishedDate)}</span>
                   <span className="inline-flex items-center gap-1.5"><Clock3 size={14} /> {featured.readTime}</span>
                 </div>
-                <button type="button" onClick={() => setSelected(featured)} className="btn-primary mt-8 bg-white !text-ink hover:bg-white/90">
+                <button type="button" onClick={() => openArticle(featured)} className="btn-primary mt-8 bg-white !text-ink hover:bg-white/90">
                   Read the full briefing <ArrowRight size={15} />
                 </button>
               </div>
@@ -149,7 +179,7 @@ function ArticlesContent() {
                     ))}
                   </ul>
                 </div>
-                <button type="button" onClick={() => setSelected(article)} className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
+                <button type="button" onClick={() => openArticle(article)} className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
                   Read full article <ArrowRight size={15} />
                 </button>
               </div>
@@ -197,7 +227,7 @@ function ArticlesContent() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
+            onClick={closeArticle}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/75 p-4 backdrop-blur-sm"
           >
             <motion.article
@@ -207,7 +237,7 @@ function ArticlesContent() {
               onClick={(event) => event.stopPropagation()}
               className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
             >
-              <button type="button" onClick={() => setSelected(null)} aria-label="Close article" className="absolute right-5 top-5 z-10 rounded-full border border-white/30 bg-ink/40 p-2 text-white backdrop-blur-sm">
+              <button type="button" onClick={closeArticle} aria-label="Close article" className="absolute right-5 top-5 z-10 rounded-full border border-white/30 bg-ink/40 p-2 text-white backdrop-blur-sm">
                 <X size={17} />
               </button>
               <div className="relative h-64 overflow-hidden rounded-t-2xl">
@@ -240,7 +270,7 @@ function ArticlesContent() {
                 <button
                   type="button"
                   onClick={() => {
-                    setSelected(null)
+                  closeArticle()
                     openConsultationRouter({
                       source: 'articles',
                       focus: selected.title,

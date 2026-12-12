@@ -7,7 +7,7 @@ import BeforeAfterViewer from '../components/BeforeAfterViewer'
 import SearchIntelligenceSection from '../components/SearchIntelligenceSection'
 import ExecutiveSuiteShowcase from '../components/ExecutiveSuiteShowcase'
 import ReadinessDiagnostic from '../components/ReadinessDiagnostic'
-import Process from '../components/Process'
+import ExecutiveOrbitDial from '../components/ExecutiveOrbitDial'
 import CareerCapsule from '../components/CareerCapsule'
 import GlobalTrajectoryMap from '../components/GlobalTrajectoryMap'
 import IndustriesGrid from '../components/IndustriesGrid'
@@ -29,7 +29,7 @@ export default function Home() {
       <AuraReveal beat={1} variant="glide-left"><SearchIntelligenceSection /></AuraReveal>
       <AuraReveal beat={2} variant="glide-right"><ExecutiveSuiteShowcase /></AuraReveal>
       <AuraReveal beat={3} variant="glide-left"><ReadinessDiagnostic /></AuraReveal>
-      <AuraReveal beat={0} variant="glide-right"><Process /></AuraReveal>
+      <AuraReveal beat={0} variant="glide-right"><ExecutiveOrbitDial /></AuraReveal>
       <AuraReveal beat={1} variant="glide-left"><CareerCapsule /></AuraReveal>
       <AuraReveal beat={2} variant="glide-right"><GlobalTrajectoryMap /></AuraReveal>
       <AuraReveal beat={3} variant="glide-left"><IndustriesGrid /></AuraReveal>

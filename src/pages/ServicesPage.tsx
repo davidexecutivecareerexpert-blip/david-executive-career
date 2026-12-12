@@ -1,5 +1,5 @@
 import PageShell from '../components/PageShell'
-import Process from '../components/Process'
+import ExecutiveOrbitDial from '../components/ExecutiveOrbitDial'
 import CareerCapsule from '../components/CareerCapsule'
 import DeliverablesBlueprint from '../components/DeliverablesBlueprint'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
@@ -29,7 +29,7 @@ export default function ServicesPage() {
 
         <AuraReveal beat={2} variant="glide-right"><CareerCapsule /></AuraReveal>
         <AuraReveal beat={3} variant="glide-left"><DeliverablesBlueprint /></AuraReveal>
-        <AuraReveal beat={0} variant="glide-right"><Process /></AuraReveal>
+        <AuraReveal beat={0} variant="glide-right"><ExecutiveOrbitDial /></AuraReveal>
         <AuraReveal beat={1} variant="glide-left"><FAQ /></AuraReveal>
       </div>
     </PageShell>

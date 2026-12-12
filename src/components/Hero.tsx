@@ -5,7 +5,7 @@ import { useBooking } from '../BookingContext'
 import { caseStudies } from '../data/sampleResumes'
 
 const cards = caseStudies.map((c, index) => ({
-  template: ['01. CFO Dossier', '02. VP Operations', '03. Chief Product Officer'][index],
+  template: ['CFO Dossier', 'VP Operations', 'Chief Product Officer'][index],
   person: c.name,
   name: c.roleLabel,
   score: c.atsAfter,
@@ -174,15 +174,8 @@ export default function Hero() {
                 )
               })}
             </motion.div>
-            <p className="absolute bottom-0 left-0 right-0 text-center text-[11px] uppercase tracking-[0.2em] text-charcoal/50">
-              <span className="sm:hidden">Tap a card to bring it forward</span>
-              <span className="hidden sm:inline">Hover to fan out · Click any card to inspect</span>
-            </p>
           </div>
 
-          <p className="relative z-30 mt-3 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal/45 pointer-events-auto">
-            Click any card to inspect
-          </p>
           <div className="relative z-30 mt-3 flex flex-wrap justify-center gap-2 pointer-events-auto" aria-label="Resume template switcher">
             {cards.map((card, idx) => (
               <button

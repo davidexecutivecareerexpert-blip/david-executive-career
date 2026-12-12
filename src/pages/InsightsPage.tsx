@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Clock3, X } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
-import { useArticles, type ExecutiveArticle } from '../lib/articlesStore'
+import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
 
 const FILTERS = ['All Briefings', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
@@ -67,23 +67,34 @@ function InsightsContent() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
-              className="group flex min-h-[360px] flex-col justify-between rounded-3xl border border-hairline bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-ink"
+              className="group flex min-h-[430px] flex-col overflow-hidden rounded-3xl border border-hairline bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-ink"
             >
-              <div>
+              <div className="relative h-52 overflow-hidden">
+                <img
+                  src={article.coverImage}
+                  alt=""
+                  loading="lazy"
+                  onError={handleArticleImageError}
+                  className="h-full w-full object-cover grayscale-[20%] sepia-[10%] transition duration-700 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
+                <span className="absolute bottom-4 left-5 font-serif text-[11px] uppercase tracking-[0.2em] text-white/75">Executive Journal</span>
+              </div>
+              <div className="flex flex-1 flex-col p-7">
                 <div className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.14em] text-charcoal/50">
                   <span className="font-semibold text-emerald-verify">{article.category}</span>
                   <span className="inline-flex items-center gap-1 whitespace-nowrap"><Clock3 size={12} /> {article.readTime}</span>
                 </div>
                 <h2 className="mt-5 font-serif text-xl font-semibold leading-snug text-ink group-hover:underline">{article.title}</h2>
                 <p className="mt-4 text-sm leading-relaxed text-charcoal/70">{article.summary}</p>
+                <button
+                  type="button"
+                  onClick={() => setSelected(article)}
+                  className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-semibold uppercase tracking-[0.14em] text-ink"
+                >
+                  Read full briefing <ArrowUpRight size={15} />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelected(article)}
-                className="mt-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink"
-              >
-                Read full briefing <ArrowUpRight size={15} />
-              </button>
             </motion.article>
           ))}
         </div>
@@ -111,37 +122,49 @@ function InsightsContent() {
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: 16, opacity: 0 }}
               onClick={(event) => event.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-7 shadow-2xl sm:p-10"
+              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
             >
-              <button type="button" onClick={() => setSelected(null)} aria-label="Close article" className="absolute right-5 top-5 rounded-full border border-hairline p-2">
+              <button type="button" onClick={() => setSelected(null)} aria-label="Close article" className="absolute right-5 top-5 z-10 rounded-full border border-white/30 bg-ink/40 p-2 text-white backdrop-blur-sm">
                 <X size={17} />
               </button>
-              <p className="pr-12 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">
-                {selected.category} · {selected.readTime}
-              </p>
-              <h2 id="insights-dialog-title" className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{selected.title}</h2>
-              <p className="mt-5 text-base leading-relaxed text-charcoal/70">{selected.summary}</p>
-              <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-charcoal/80">
-                {selected.body.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              <div className="relative h-64 overflow-hidden rounded-t-2xl">
+                <img
+                  src={selected.coverImage}
+                  alt=""
+                  onError={handleArticleImageError}
+                  className="h-full w-full object-cover grayscale-[20%] sepia-[10%]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
+                <span className="absolute bottom-5 left-7 font-serif text-xs uppercase tracking-[0.22em] text-white/70">Executive Journal</span>
               </div>
-              <div className="mt-8 rounded-xl border border-emerald-verify/20 bg-emerald-verify/[0.045] p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-verify">Key takeaways</p>
-                <ul className="mt-4 space-y-3">
-                  {selected.takeaways.map((takeaway, index) => (
-                    <li key={index} className="flex gap-3 text-sm leading-relaxed"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-verify" />{takeaway}</li>
-                  ))}
-                </ul>
+              <div className="p-7 sm:p-10">
+                <p className="pr-12 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">
+                  {selected.category} · {selected.readTime}
+                </p>
+                <h2 id="insights-dialog-title" className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{selected.title}</h2>
+                <p className="mt-5 text-base leading-relaxed text-charcoal/70">{selected.summary}</p>
+                <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-charcoal/80">
+                  {selected.body.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                </div>
+                <div className="mt-8 rounded-xl border border-emerald-verify/20 bg-emerald-verify/[0.045] p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-verify">Key takeaways</p>
+                  <ul className="mt-4 space-y-3">
+                    {selected.takeaways.map((takeaway, index) => (
+                      <li key={index} className="flex gap-3 text-sm leading-relaxed"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-verify" />{takeaway}</li>
+                    ))}
+                  </ul>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelected(null)
+                    openBooking()
+                  }}
+                  className="btn-primary mt-8"
+                >
+                  Discuss Your Positioning <ArrowRight size={15} />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelected(null)
-                  openBooking()
-                }}
-                className="btn-primary mt-8"
-              >
-                Discuss Your Positioning <ArrowRight size={15} />
-              </button>
             </motion.article>
           </motion.div>
         )}

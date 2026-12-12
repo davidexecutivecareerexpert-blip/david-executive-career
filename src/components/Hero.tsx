@@ -135,7 +135,6 @@ export default function Hero() {
                     }`}>
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="eyebrow">{c.template}</p>
                           <h3 className="mt-2 text-xl font-semibold leading-tight">{c.person}</h3>
                           <p className="mt-0.5 text-xs text-charcoal/65">{c.name}</p>
                         </div>

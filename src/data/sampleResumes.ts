@@ -31,7 +31,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'amara',
     tier: 'Senior Manager',
-    name: 'Amara Okafor',
+    name: 'Amara Sterling',
     roleLabel: 'Senior Operations Manager',
     location: 'London · United Kingdom',
     atsBefore: 38,

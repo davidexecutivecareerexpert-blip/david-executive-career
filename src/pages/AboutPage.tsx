@@ -11,7 +11,7 @@ const PILLARS = [
   {
     icon: Globe,
     title: 'Global Market Calibration',
-    desc: 'Resumes and executive bios engineered for international boards, Fortune 500 enterprises, and retained executive search firms across North America, Europe/UK, Middle East, and Africa.',
+    desc: 'Resumes and executive bios engineered for international boards, Fortune 500 enterprises, and retained executive search firms across North America, UK & Europe, Continental Europe, the Middle East, and Asia-Pacific.',
   },
   {
     icon: Award,

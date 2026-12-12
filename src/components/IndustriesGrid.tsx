@@ -46,7 +46,7 @@ export default function IndustriesGrid() {
             Executive Positioning Across High-Stakes Industries
           </h2>
           <p className="mt-3 text-base text-charcoal/70">
-            Tailored to retained search firm standards across North America, Europe &amp; UK, the Middle East, and Africa.
+            Tailored to retained search firm standards across North America, UK &amp; Europe, Continental Europe, the Middle East, and Asia-Pacific.
           </p>
         </div>
 

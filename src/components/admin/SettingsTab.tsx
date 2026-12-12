@@ -150,7 +150,7 @@ export default function SettingsTab() {
             </label>
             <input
               type="text"
-              placeholder="+234 800 000 0000"
+              placeholder="+44 20 7946 0000"
               value={form.whatsappNumber}
               onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })}
               className="mt-1.5 w-full rounded-xl border border-hairline bg-alabaster/50 px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"

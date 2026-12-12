@@ -60,14 +60,14 @@ const REGIONS = [
     note: 'MENA mandates reward leaders who can combine transformation discipline with regional market fluency and high-velocity execution.',
   },
   {
-    id: 'africa',
-    label: 'Africa Executive Hub (Lagos / Johannesburg)',
-    location: 'Lagos · Johannesburg',
-    cycle: '12–17 weeks',
-    conversion: '20–29%',
-    competencies: ['Market-building', 'Operational resilience', 'Infrastructure leadership', 'Multi-market execution'],
-    compensation: 'Base 50% · Annual incentive 23% · Equity/LTI 16% · Sign-on 11%',
-    note: 'African executive mandates often require leaders who can build through constraint, mobilize local ecosystems, and scale with resilience.',
+    id: 'continental-europe',
+    label: 'Continental Europe (Zurich / Geneva)',
+    location: 'Zurich · Geneva',
+    cycle: '14–19 weeks',
+    conversion: '20–27%',
+    competencies: ['Private banking governance', 'Pharma and industrial leadership', 'Cross-border capital discipline', 'Multilingual stakeholder alignment'],
+    compensation: 'Base 51% · Annual incentive 23% · Equity/LTI 20% · Sign-on 6%',
+    note: 'Continental European mandates reward leaders who combine regulated governance, long-horizon capital discipline, and cross-border stakeholder fluency.',
   },
 ] as const
 

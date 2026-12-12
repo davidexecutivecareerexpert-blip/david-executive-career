@@ -6,7 +6,7 @@ import { GENERAL_OPTION, PACKAGE_OPTIONS } from '../data/packages'
 const field = 'w-full rounded-lg border border-hairline bg-white px-4 py-3 text-sm outline-none transition focus:border-ink'
 
 const SENIORITY_OPTIONS = ['Director', 'VP', 'SVP / EVP', 'C-Suite / MD', 'Board']
-const REGION_OPTIONS = ['Global / Remote', 'UK & Europe', 'North America', 'Middle East', 'Africa']
+const REGION_OPTIONS = ['Global / Remote', 'UK & Europe', 'North America', 'Middle East (MENA)', 'Continental Europe', 'Asia-Pacific']
 const TIMELINE_OPTIONS = ['Immediate Search', '30-60 Days', 'Confidential Exploration']
 
 type Props = {

@@ -7,7 +7,7 @@ const GRID_LINES = [20, 40, 60, 80]
 const HUBS = [
   { city: 'New York & Toronto', label: 'New York', region: 'North America', focus: 'Fortune 500, SaaS & Private Equity', x: 24, y: 38 },
   { city: 'London & Frankfurt', label: 'London', region: 'UK & Europe', focus: 'Global Banking, FinTech & Enterprise', x: 48, y: 30 },
-  { city: 'Lagos & Johannesburg', label: 'Lagos', region: 'Africa Executive Hub', focus: 'Energy, Telecoms, Banking & Multinationals', x: 51, y: 62 },
+  { city: 'Zurich & Geneva', label: 'Zurich', region: 'Continental Europe', focus: 'Private Banking, Pharma & Global Industrials', x: 52, y: 42 },
   { city: 'Dubai & Riyadh', label: 'Dubai', region: 'Middle East (MENA)', focus: 'Sovereign Projects, Infrastructure & Strategy', x: 62, y: 46 },
   { city: 'Singapore & Sydney', label: 'Singapore', region: 'Asia-Pacific', focus: 'Regional Headquarters & Cross-Border Tech', x: 80, y: 60 },
 ]
@@ -46,7 +46,7 @@ export default function GlobalTrajectoryMap() {
 
                 {/* Animated Trajectory Arcs Connecting Global Hubs */}
                 <motion.path
-                  d="M 51 62 Q 44 42 48 30"
+                  d="M 52 42 Q 50 36 48 30"
                   fill="none"
                   stroke="#34D399"
                   strokeWidth="0.55"
@@ -68,7 +68,7 @@ export default function GlobalTrajectoryMap() {
                   transition={{ delay: 0.3, duration: 1.5, ease: 'easeInOut' }}
                 />
                 <motion.path
-                  d="M 51 62 Q 58 52 62 46"
+                  d="M 52 42 Q 58 44 62 46"
                   fill="none"
                   stroke="#34D399"
                   strokeWidth="0.55"

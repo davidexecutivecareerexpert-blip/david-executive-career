@@ -13,7 +13,17 @@ create table if not exists public.leads (
   target_title text,
   linkedin text,
   selected_package text,
-  status text not null default 'New' check (status in ('New', 'Contacted', 'Booked')),
+  status text not null default 'New Dossier' check (
+    status in (
+      'New Dossier',
+      'Reviewing Resume',
+      'Consultation Scheduled',
+      'Proposal Sent',
+      'Retained',
+      'Archived'
+    )
+  ),
+  notes text,
   resume_name text,
   resume_path text,
   created_at timestamptz not null default now()
@@ -21,7 +31,7 @@ create table if not exists public.leads (
 alter table public.leads enable row level security;
 
 create policy "public can submit leads" on public.leads
-  for insert to anon, authenticated with check (status = 'New');
+  for insert to anon, authenticated with check (status = 'New Dossier');
 create policy "admin can read leads" on public.leads for select to authenticated using (true);
 create policy "admin can update leads" on public.leads for update to authenticated using (true) with check (true);
 create policy "admin can delete leads" on public.leads for delete to authenticated using (true);

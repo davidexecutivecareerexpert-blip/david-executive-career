@@ -11,7 +11,30 @@ import {
  *    visitors' submissions are NOT visible to you from another device).
  */
 
-export type LeadStatus = 'New' | 'Contacted' | 'Booked'
+const LEAD_STATUSES = [
+  'New Dossier',
+  'Reviewing Resume',
+  'Consultation Scheduled',
+  'Proposal Sent',
+  'Retained',
+  'Archived',
+] as const
+
+export type LeadStatus = (typeof LEAD_STATUSES)[number]
+
+function normalizeLeadStatus(status: string | null | undefined): LeadStatus {
+  if (status === 'New') return 'New Dossier'
+  if (status === 'Contacted') return 'Reviewing Resume'
+  if (status === 'Booked') return 'Consultation Scheduled'
+  return LEAD_STATUSES.find((candidate) => candidate === status) ?? 'New Dossier'
+}
+
+function leadSchemaError(error: { code?: string }) {
+  return ['PGRST204', '42703', '23514'].includes(error.code ?? '')
+}
+
+const LEAD_SCHEMA_HINT = 'The leads table needs the pipeline schema update. Expand the Database helper above and apply its SQL, then try again.'
+
 export type Lead = {
   id: string
   name: string
@@ -21,6 +44,7 @@ export type Lead = {
   linkedin: string
   selectedPackage: string
   status: LeadStatus
+  notes: string
   createdAt: string
   resumeName?: string
   resumeData?: string // data URL (local mode)
@@ -30,7 +54,7 @@ export type Lead = {
   transitionTimeline: string
   executiveMandate: string
 }
-export type NewLead = Omit<Lead, 'id' | 'status' | 'createdAt' | 'resumeName' | 'resumeData' | 'resumePath'>
+export type NewLead = Omit<Lead, 'id' | 'status' | 'notes' | 'createdAt' | 'resumeName' | 'resumeData' | 'resumePath'>
 
 const encodeExecutiveContext = (input: NewLead) =>
   [
@@ -134,7 +158,7 @@ export async function addLead(input: NewLead, file: File | null): Promise<{ resu
   const sb = getSupabase()
 
   if (!sb) {
-    const lead: Lead = { ...input, id, status: 'New', createdAt }
+    const lead: Lead = { ...input, id, status: 'New Dossier', notes: '', createdAt }
     let resumeStored = true
     if (file) {
       lead.resumeName = file.name
@@ -156,7 +180,7 @@ export async function addLead(input: NewLead, file: File | null): Promise<{ resu
   }
   const { error } = await client.from('leads').insert({
     id, name: input.name, email: input.email, current_title: input.currentRole, target_title: input.targetRole,
-    linkedin: input.linkedin, selected_package: encodeExecutiveContext(input), status: 'New',
+    linkedin: input.linkedin, selected_package: encodeExecutiveContext(input), status: 'New Dossier',
     resume_name: file?.name ?? null, resume_path: resumePath ?? null,
   })
   if (error) throw new Error(error.message)
@@ -167,12 +191,19 @@ export const submitLead = addLead
 
 export async function listLeads(): Promise<Lead[]> {
   const sb = getSupabase()
-  if (!sb) return readLocal<Lead[]>(LEADS_KEY, [])
+  if (!sb) {
+    return readLocal<Lead[]>(LEADS_KEY, []).map((lead) => ({
+      ...lead,
+      status: normalizeLeadStatus(lead.status),
+      notes: lead.notes ?? '',
+    }))
+  }
   const { data, error } = await (await sb).from('leads').select('*').order('created_at', { ascending: false })
   if (error) throw new Error(error.message)
   return (data ?? []).map((r) => ({
     id: r.id, name: r.name, email: r.email, currentRole: r.current_title ?? '', targetRole: r.target_title ?? '',
-    linkedin: r.linkedin ?? '', selectedPackage: r.selected_package ?? '', status: r.status as LeadStatus,
+    linkedin: r.linkedin ?? '', selectedPackage: r.selected_package ?? '', status: normalizeLeadStatus(r.status),
+    notes: r.notes ?? '',
     createdAt: r.created_at, resumeName: r.resume_name ?? undefined, resumePath: r.resume_path ?? undefined,
     seniority: '', targetRegion: '', transitionTimeline: '', executiveMandate: '',
   }))
@@ -185,7 +216,18 @@ export async function updateLeadStatus(id: string, status: LeadStatus): Promise<
     emitChange(); return
   }
   const { error } = await (await sb).from('leads').update({ status }).eq('id', id)
-  if (error) throw new Error(error.message)
+  if (error) throw new Error(leadSchemaError(error) ? LEAD_SCHEMA_HINT : error.message)
+}
+
+export async function updateLeadNotes(id: string, notes: string): Promise<void> {
+  const sb = getSupabase()
+  if (!sb) {
+    writeLocal(LEADS_KEY, readLocal<Lead[]>(LEADS_KEY, []).map((lead) => (lead.id === id ? { ...lead, notes } : lead)))
+    emitChange()
+    return
+  }
+  const { error } = await (await sb).from('leads').update({ notes }).eq('id', id)
+  if (error) throw new Error(leadSchemaError(error) ? LEAD_SCHEMA_HINT : error.message)
 }
 
 export async function deleteLead(lead: Lead): Promise<void> {

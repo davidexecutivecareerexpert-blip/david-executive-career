@@ -45,6 +45,51 @@ export const handleArticleImageError = (event: SyntheticEvent<HTMLImageElement>)
   if (image.src !== ARTICLE_FALLBACK_IMAGE) image.src = ARTICLE_FALLBACK_IMAGE
 }
 
+const ARTICLE_COVER_LIBRARY = [
+  'https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1529119513315-c7c361862fc7?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1497366412874-3415097e2a5?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1400&q=85',
+] as const
+
+const stableIndex = (value: string) =>
+  [...value].reduce((hash, character) => (hash * 31 + character.charCodeAt(0)) >>> 0, 0)
+
+const normalizeArticleCovers = (articles: ExecutiveArticle[]): ExecutiveArticle[] => {
+  const used = new Set<string>()
+  return articles.map((article) => {
+    let coverImage = article.coverImage
+    if (!coverImage || used.has(coverImage)) {
+      const start = stableIndex(article.id) % ARTICLE_COVER_LIBRARY.length
+      const availableOffset = ARTICLE_COVER_LIBRARY.findIndex((_, index) =>
+        !used.has(ARTICLE_COVER_LIBRARY[(start + index) % ARTICLE_COVER_LIBRARY.length]),
+      )
+      coverImage = availableOffset >= 0
+        ? ARTICLE_COVER_LIBRARY[(start + availableOffset) % ARTICLE_COVER_LIBRARY.length]
+        : DEFAULT_COVER
+    }
+    used.add(coverImage)
+    return { ...article, coverImage }
+  })
+}
+
 export const DEFAULT_ARTICLES: ExecutiveArticle[] = [
   {
     id: 'executive-search-12-second-screen',
@@ -102,17 +147,12 @@ export const DEFAULT_ARTICLES: ExecutiveArticle[] = [
   },
 ]
 
-const withCover = (article: ExecutiveArticle): ExecutiveArticle => ({
-  ...article,
-  coverImage: article.coverImage || DEFAULT_COVER,
-})
-
 function readLocalArticles(): ExecutiveArticle[] {
   try {
     const raw = localStorage.getItem(ARTICLES_STORAGE_KEY)
     if (!raw) return DEFAULT_ARTICLES
     const parsed = JSON.parse(raw) as ExecutiveArticle[]
-    return Array.isArray(parsed) ? parsed.map(withCover) : DEFAULT_ARTICLES
+    return Array.isArray(parsed) ? normalizeArticleCovers(parsed) : DEFAULT_ARTICLES
   } catch {
     return DEFAULT_ARTICLES
   }
@@ -134,7 +174,7 @@ export async function loadArticles(): Promise<ExecutiveArticle[]> {
     const articles = data?.value as ExecutiveArticle[] | undefined
     if (Array.isArray(articles)) {
       localStorage.setItem(ARTICLES_STORAGE_KEY, JSON.stringify(articles))
-      return articles.map(withCover)
+      return normalizeArticleCovers(articles)
     }
   } catch (error) {
     console.error('Unable to load published articles from Supabase.', error)
@@ -143,7 +183,7 @@ export async function loadArticles(): Promise<ExecutiveArticle[]> {
 }
 
 export async function saveArticles(articles: ExecutiveArticle[]): Promise<void> {
-  const normalized = articles.map(withCover)
+  const normalized = normalizeArticleCovers(articles)
   writeLocalArticles(normalized)
   const supabase = getSupabase()
   if (!supabase) return

@@ -3,7 +3,7 @@
 
 export type Testimonial = { id: string; quote: string; name: string; from: string; to: string; company: string }
 export type Faq = { id: string; q: string; a: string }
-export type MetricItem = { id: string; value: number; prefix: string; suffix: string; label: string }
+export type MetricItem = { id: string; value: string; prefix: string; suffix: string; label: string }
 
 export const DEFAULT_TESTIMONIALS: Testimonial[] = [
   { id: 't1', quote: 'Within three weeks of the new resume I had four director-level interviews. The positioning was the difference.', name: 'Executive Client • Strategy Director', from: 'Senior Manager, Retail', to: 'Director, Strategy', company: 'Global consultancy' },
@@ -21,7 +21,9 @@ export const DEFAULT_FAQS: Faq[] = [
 ]
 
 export const DEFAULT_METRICS: MetricItem[] = [
-  { id: 'm1', value: 94, prefix: '', suffix: '%', label: 'Interview conversion rate within 30 days' },
-  { id: 'm2', value: 48, prefix: '+$', suffix: 'K', label: 'Average executive compensation increase' },
-  { id: 'm3', value: 1200, prefix: '', suffix: '+', label: 'Global leaders placed across 4 continents' },
+  { id: 'm1', value: '3-5 Years', prefix: '', suffix: '', label: 'Recruitment & Career Advisory Experience' },
+  { id: 'm2', value: 'International Focus', prefix: '', suffix: '', label: 'Connecting professional talent with opportunities across markets.' },
+  { id: 'm3', value: 'Personalized Approach', prefix: '', suffix: '', label: 'Individual career positioning and opportunity assessment.' },
+  { id: 'm4', value: 'End-to-End Guidance', prefix: '', suffix: '', label: 'From professional profile evaluation to targeted opportunity sourcing.' },
+  { id: 'm5', value: 'Our Standard', prefix: '', suffix: '', label: 'Quality, discretion, professionalism, and meaningful career progression.' },
 ]

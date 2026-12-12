@@ -15,11 +15,11 @@ export default function MetricsTab() {
     setItems((cur) => cur!.map((m, idx) => (idx === i ? { ...m, ...patch } : m)))
 
   const save = async () => {
-    try { await saveContent('metrics', items!); setMsg({ ok: true, text: 'Saved. The homepage now shows these numbers.' }) }
+    try { await saveContent('metrics', items!); setMsg({ ok: true, text: 'Saved. The homepage now shows these positioning pillars.' }) }
     catch (e) { setMsg({ ok: false, text: e instanceof Error ? e.message : 'Could not save' }) }
   }
   const reset = async () => {
-    if (!confirm('Reset the impact numbers to the original sample values?')) return
+    if (!confirm('Reset the positioning pillars to the original defaults?')) return
     await resetContent('metrics'); setItems(await loadContent('metrics')); setMsg({ ok: true, text: 'Reset to defaults.' })
   }
 
@@ -27,16 +27,16 @@ export default function MetricsTab() {
 
   return (
     <section>
-      <h2 className="text-3xl font-semibold">Homepage impact numbers</h2>
-      <p className="mt-1 text-sm text-charcoal/65">Only publish figures you can verify. Prefix and suffix are shown around the number (for example “+$” and “K”).</p>
+      <h2 className="text-3xl font-semibold">Professional Reach & Career Impact</h2>
+      <p className="mt-1 text-sm text-charcoal/65">Manage the five brand positioning pillars shown on the homepage.</p>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+      <div className="mt-6 grid gap-4 lg:grid-cols-2 xl:grid-cols-5">
         {items.map((m, i) => (
           <div key={m.id} className="rounded-xl border border-hairline bg-white p-5">
-            <p className="font-serif text-4xl font-semibold">{m.prefix}{Number.isFinite(m.value) ? m.value.toLocaleString() : 0}{m.suffix}</p>
+            <p className="font-serif text-2xl font-semibold leading-tight">{m.prefix}{m.value}{m.suffix}</p>
             <div className="mt-4 grid grid-cols-3 gap-2">
               <label className="text-xs font-semibold">Prefix<input value={m.prefix} onChange={(e) => set(i, { prefix: e.target.value })} className={`${input} mt-1`} /></label>
-              <label className="text-xs font-semibold">Value<input type="number" min={0} value={m.value} onChange={(e) => set(i, { value: Number(e.target.value) })} className={`${input} mt-1`} /></label>
+              <label className="text-xs font-semibold">Value<input value={m.value} onChange={(e) => set(i, { value: e.target.value })} className={`${input} mt-1`} /></label>
               <label className="text-xs font-semibold">Suffix<input value={m.suffix} onChange={(e) => set(i, { suffix: e.target.value })} className={`${input} mt-1`} /></label>
             </div>
             <label className="mt-3 block text-xs font-semibold">Label<input value={m.label} onChange={(e) => set(i, { label: e.target.value })} className={`${input} mt-1`} /></label>

@@ -83,7 +83,7 @@ function PortraitFrame() {
 }
 
 function AboutContent() {
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
   const { settings } = useSiteSettings()
   const [activePillar, setActivePillar] = useState(0)
   const { scrollYProgress } = useScroll()
@@ -183,7 +183,11 @@ function AboutContent() {
                 >
                   <button
                     type="button"
-                    onClick={() => openBooking('Executive Career Consultation')}
+                    onClick={() => openConsultationRouter({
+                      source: 'about',
+                      focus: 'Private executive consultation',
+                      context: 'Review career history, leadership scope, target roles, and long-term priorities.',
+                    })}
                     className="btn-primary relative z-20 pointer-events-auto"
                   >
                     Schedule a Private Consultation <ArrowRight size={15} />
@@ -326,7 +330,11 @@ function AboutContent() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => openBooking('Private Executive Consultation')}
+                    onClick={() => openConsultationRouter({
+                      source: 'about',
+                      focus: 'Private executive consultation',
+                      context: 'Request a confidential review of executive positioning and next-step options.',
+                    })}
                     className="btn-primary mt-8 bg-white !text-ink hover:bg-white/90"
                   >
                     Book a Private Consultation <ArrowRight size={15} />

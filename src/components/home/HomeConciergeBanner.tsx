@@ -2,7 +2,7 @@ import { ArrowRight, ShieldCheck } from 'lucide-react'
 import { useBooking } from '../../BookingContext'
 
 export default function HomeConciergeBanner() {
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
 
   return (
     <section className="bg-[#0B0D10] py-12 text-white md:py-16">
@@ -16,7 +16,11 @@ export default function HomeConciergeBanner() {
         </div>
         <button
           type="button"
-          onClick={() => openBooking('Executive Career Audit')}
+          onClick={() => openConsultationRouter({
+            source: 'home',
+            focus: 'Executive career audit',
+            context: 'Discuss current market position, target mandate, and the evidence required for the next move.',
+          })}
           className="btn-primary relative z-20 pointer-events-auto shrink-0 cursor-pointer bg-white !text-ink hover:bg-emerald-verify"
         >
           <ShieldCheck size={15} /> Start Your Executive Audit <ArrowRight size={15} />

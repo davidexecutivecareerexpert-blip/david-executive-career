@@ -130,7 +130,12 @@ export default function ExecutiveSuiteShowcase() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => openBooking('Full Executive Branding Suite')}
+                        onClick={() => openBooking({
+                          source: 'home',
+                          track: 'Full Executive Branding Suite',
+                          focus: 'Full Executive Branding Suite',
+                          context: 'Align the executive resume, LinkedIn profile, and leadership biography.',
+                        })}
                         className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-ink hover:underline"
                       >
                         <span>Upgrade Your LinkedIn Footprint</span>
@@ -185,7 +190,12 @@ export default function ExecutiveSuiteShowcase() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => openBooking('C-Suite & Boardroom Advisory')}
+                        onClick={() => openBooking({
+                          source: 'home',
+                          track: 'C-Suite & Boardroom Advisory',
+                          focus: 'C-Suite & Boardroom Advisory',
+                          context: 'Position the leadership record for C-suite and board appointments.',
+                        })}
                         className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-ink hover:underline"
                       >
                         <span>Request Bespoke Executive Pitch</span>

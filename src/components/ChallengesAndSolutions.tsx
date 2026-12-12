@@ -176,7 +176,11 @@ export default function ChallengesAndSolutions() {
         <AuraReveal beat={2} variant="glide-right" className="mt-10 text-center">
           <button
             type="button"
-            onClick={() => openBooking('Executive Career Audit')}
+            onClick={() => openBooking({
+              source: 'services',
+              focus: 'Executive Career Audit',
+              context: 'Assess the current career challenge, target mandate, and executive market positioning.',
+            })}
             className="btn-primary relative z-20 pointer-events-auto cursor-pointer"
           >
             Request an Executive Career Audit <ArrowRight size={15} />

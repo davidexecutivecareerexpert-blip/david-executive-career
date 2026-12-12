@@ -107,7 +107,16 @@ export default function CareerCapsule() {
                     <li key={id} className="flex items-center gap-2"><CheckCircle2 size={15} className="shrink-0 text-emerald-verify" />{DELIVERABLES[id]}</li>
                   ))}
                 </ul>
-                <button onClick={() => openBooking(liveTier.current.name)} className="btn-primary mt-6 w-full">
+                <button
+                  type="button"
+                  onClick={() => openBooking({
+                    source: 'services',
+                    track: liveTier.current.name,
+                    focus: liveTier.current.name,
+                    context: `Selected advisory track for ${liveTier.current.target}.`,
+                  })}
+                  className="btn-primary mt-6 w-full"
+                >
                   Request a Consultation
                 </button>
               </motion.div>

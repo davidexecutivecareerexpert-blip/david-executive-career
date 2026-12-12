@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowRight,
@@ -17,7 +17,7 @@ import { useBooking } from '../BookingContext'
 import { handleArticleImageError } from '../lib/articlesStore'
 import { AuraCard, AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
 import ExecutiveDiagnostic from '../components/ExecutiveDiagnostic'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import SeoHead from '../components/SeoHead'
 
 const REGIONS = [
@@ -125,10 +125,19 @@ const PLAYBOOKS = [
 ] as const
 
 function InsightsContent() {
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
+  const { hash } = useLocation()
   const [activeRegion, setActiveRegion] = useState(0)
   const [openPlaybook, setOpenPlaybook] = useState<number | null>(0)
   const region = REGIONS[activeRegion]
+
+  useEffect(() => {
+    if (hash !== '#executive-diagnostic') return
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('executive-diagnostic')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [hash])
 
   return (
     <div className="pt-24 pb-12 md:pt-28 md:pb-16">
@@ -314,7 +323,15 @@ function InsightsContent() {
                   <Link to="/articles" className="btn-primary bg-white !text-ink hover:bg-white/90">
                     Read Full Articles <ArrowRight size={15} />
                   </Link>
-                  <button type="button" onClick={() => openBooking()} className="btn-outline border-white/20 !bg-transparent !text-white hover:border-white/50">
+                  <button
+                    type="button"
+                    onClick={() => openConsultationRouter({
+                      source: 'insights',
+                      focus: 'Executive market intelligence',
+                      context: 'Apply retained-search benchmarks and market positioning frameworks to a target mandate.',
+                    })}
+                    className="btn-outline border-white/20 !bg-transparent !text-white hover:border-white/50"
+                  >
                     <ShieldCheck size={15} /> Book Private Executive Audit
                   </button>
                 </div>

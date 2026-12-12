@@ -28,7 +28,7 @@ const cardPose = (index: number, activeIndex: number, isHovered: boolean) => {
 const spring = { type: 'spring' as const, stiffness: 320, damping: 32 }
 
 export default function Hero() {
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
   const [activeIndex, setActiveIndex] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
@@ -73,7 +73,15 @@ export default function Hero() {
             transition={{ delay: 0.24, duration: 0.7 }}
             className="mt-9 flex flex-col gap-3 sm:flex-row"
           >
-            <button type="button" onClick={() => openBooking('Resume Audit')} className="btn-primary">
+            <button
+              type="button"
+              onClick={() => openConsultationRouter({
+                source: 'home',
+                focus: 'Resume audit',
+                context: 'Review your current resume, target role, and executive market position.',
+              })}
+              className="btn-primary"
+            >
               Book a 1-on-1 Resume Audit <ArrowRight size={16} />
             </button>
             <a href="#transformations" className="btn-outline">Explore Before &amp; After</a>

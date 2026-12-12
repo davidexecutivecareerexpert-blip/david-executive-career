@@ -7,6 +7,7 @@ import ScrollProgressBar from './ScrollProgressBar'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import BookingModal from './BookingModal'
+import ConsultationRouter from './ConsultationRouter'
 
 export default function PageShell({ children }: { children: ReactNode }) {
   return (
@@ -27,6 +28,7 @@ export default function PageShell({ children }: { children: ReactNode }) {
         <div className="relative z-10">
           <Footer />
         </div>
+        <ConsultationRouter />
         <BookingModal />
       </div>
     </BookingProvider>

@@ -16,7 +16,7 @@ const formatDate = (date: string) =>
 
 function ArticlesContent() {
   const articles = useArticles()
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
   const [filter, setFilter] = useState<Filter>('All Articles')
   const [selected, setSelected] = useState<ExecutiveArticle | null>(null)
 
@@ -173,7 +173,15 @@ function ArticlesContent() {
               Book a confidential advisory session to assess your positioning, mandate fit, and executive career priorities.
             </p>
           </div>
-          <button type="button" onClick={() => openBooking()} className="btn-primary shrink-0">
+          <button
+            type="button"
+            onClick={() => openConsultationRouter({
+              source: 'articles',
+              focus: 'Executive career priorities',
+              context: 'Assess executive positioning, mandate fit, and next-step priorities.',
+            })}
+            className="btn-primary shrink-0"
+          >
             Book Executive Consultation <ArrowRight size={15} />
           </button>
         </div>
@@ -229,7 +237,18 @@ function ArticlesContent() {
                   </ul>
                 </div>
                 <ArticleReviews articleId={selected.id} />
-                <button type="button" onClick={() => { setSelected(null); openBooking() }} className="btn-primary mt-8">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelected(null)
+                    openConsultationRouter({
+                      source: 'articles',
+                      focus: selected.title,
+                      context: `Discuss the article recommendations and apply them to the executive mandate: ${selected.title}.`,
+                    })
+                  }}
+                  className="btn-primary mt-8"
+                >
                   Discuss Your Positioning <ArrowRight size={15} />
                 </button>
               </div>

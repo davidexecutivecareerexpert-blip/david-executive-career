@@ -184,7 +184,7 @@ function NarrativePanel({ executiveCase, mode }: { executiveCase: ExecutiveCase;
 }
 
 export default function ResumeDiffSlider() {
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
   const [activeId, setActiveId] = useState(CASES[0].id)
   const [split, setSplit] = useState(50)
   const [mobileMode, setMobileMode] = useState<ViewMode>('after')
@@ -362,7 +362,11 @@ export default function ResumeDiffSlider() {
           </div>
           <button
             type="button"
-            onClick={() => openBooking(`Confidential positioning review: ${executiveCase.transition}, ${executiveCase.region}`)}
+            onClick={() => openConsultationRouter({
+              source: 'transformations',
+              focus: `Confidential positioning review: ${executiveCase.transition}`,
+              context: `Reference case: ${executiveCase.region}. Apply the same narrative structure to your executive record.`,
+            })}
             className="btn-primary shrink-0"
           >
             Request a Review <ArrowRight size={16} />

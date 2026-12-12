@@ -5,7 +5,7 @@ import { useBooking } from '../BookingContext'
 import ExecutiveIntakeForm from './ExecutiveIntakeForm'
 
 export default function BookingModal() {
-  const { open, closeBooking, prefill } = useBooking()
+  const { open, closeBooking, request } = useBooking()
 
   useEffect(() => {
     if (!open) return
@@ -37,7 +37,15 @@ export default function BookingModal() {
             className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-white p-7 sm:rounded-2xl sm:p-9"
           >
             <button onClick={closeBooking} aria-label="Close" className="absolute right-4 top-4 rounded-full border border-hairline p-2"><X size={16} /></button>
-            <ExecutiveIntakeForm key={`${open}-${prefill}`} initialPackage={prefill} compact onClose={closeBooking} />
+            <ExecutiveIntakeForm
+              key={`${open}-${request.source}-${request.track ?? ''}-${request.focus ?? ''}-${request.context ?? ''}`}
+              initialPackage={request.track}
+              initialFocus={request.focus}
+              initialContext={request.context}
+              initialRegion={request.region}
+              compact
+              onClose={closeBooking}
+            />
           </motion.div>
         </motion.div>
       )}

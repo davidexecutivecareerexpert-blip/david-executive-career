@@ -47,7 +47,7 @@ const QUESTIONS = [
 ]
 
 export default function ReadinessDiagnostic() {
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Record<string, { points: number; tierHint?: string }>>({})
   const [done, setDone] = useState(false)
@@ -138,7 +138,16 @@ export default function ReadinessDiagnostic() {
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-3">
-                    <button type="button" onClick={() => openBooking(tier)} className="btn-primary">
+                    <button
+                      type="button"
+                      onClick={() => openConsultationRouter({
+                        source: 'diagnostic',
+                        track: tier,
+                        focus: `Executive career readiness, score ${score}/100`,
+                        context: `Recommended advisory track: ${tier}. ${summary}`,
+                      })}
+                      className="btn-primary"
+                    >
                       Book Private Audit <ArrowRight size={16} />
                     </button>
                     <button

@@ -1,18 +1,62 @@
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
 
-type Ctx = { open: boolean; openBooking: (prefill?: string) => void; closeBooking: () => void; prefill: string }
+export type ConsultationSource =
+  | 'navigation'
+  | 'home'
+  | 'services'
+  | 'transformations'
+  | 'insights'
+  | 'diagnostic'
+  | 'compensation'
+  | 'about'
+  | 'articles'
+
+export type ConsultationRequest = {
+  source: ConsultationSource
+  track?: string
+  focus?: string
+  context?: string
+  region?: string
+}
+
+type Ctx = {
+  open: boolean
+  request: ConsultationRequest
+  openBooking: (request: ConsultationRequest) => void
+  closeBooking: () => void
+  routerOpen: boolean
+  openConsultationRouter: (request: ConsultationRequest) => void
+  closeConsultationRouter: () => void
+}
 const BookingCtx = createContext<Ctx | null>(null)
 
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
-  const [prefill, setPrefill] = useState('')
+  const [routerOpen, setRouterOpen] = useState(false)
+  const [request, setRequest] = useState<ConsultationRequest>({ source: 'navigation' })
+  const openBooking = useCallback((nextRequest: ConsultationRequest) => {
+    setRequest(nextRequest)
+    setRouterOpen(false)
+    setOpen(true)
+  }, [])
+  const closeBooking = useCallback(() => setOpen(false), [])
+  const openConsultationRouter = useCallback((nextRequest: ConsultationRequest) => {
+    setRequest(nextRequest)
+    setOpen(false)
+    setRouterOpen(true)
+  }, [])
+  const closeConsultationRouter = useCallback(() => setRouterOpen(false), [])
+
   return (
     <BookingCtx.Provider
       value={{
         open,
-        prefill,
-        openBooking: (p = '') => { setPrefill(p); setOpen(true) },
-        closeBooking: () => setOpen(false),
+        request,
+        openBooking,
+        closeBooking,
+        routerOpen,
+        openConsultationRouter,
+        closeConsultationRouter,
       }}
     >
       {children}

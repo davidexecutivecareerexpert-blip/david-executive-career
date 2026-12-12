@@ -21,7 +21,7 @@ export default function NotFoundPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link to="/" className="btn-primary">Return Home <ArrowRight size={15} /></Link>
               <Link to="/articles" className="btn-outline">Read Articles</Link>
-              <Link to="/book" className="btn-outline">Private Consultation</Link>
+              <Link to="/book" className="btn-outline">Submit Executive Dossier &amp; Resume</Link>
             </div>
           </div>
         </div>

@@ -148,7 +148,7 @@ const QUESTIONS: DiagnosticQuestion[] = [
 ]
 
 export default function ExecutiveDiagnostic() {
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Record<string, DiagnosticAnswer>>({})
   const [done, setDone] = useState(false)
@@ -194,7 +194,7 @@ export default function ExecutiveDiagnostic() {
   }
 
   return (
-    <section id="executive-diagnostic" className="border-t border-hairline bg-alabaster py-12 md:py-16">
+    <section id="executive-diagnostic" className="scroll-mt-24 border-t border-hairline bg-alabaster py-12 md:py-16">
       <div className="container-x">
         <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-hairline bg-white shadow-sm">
           <div className="border-b border-hairline bg-obsidian p-6 text-white sm:p-9">
@@ -314,9 +314,11 @@ export default function ExecutiveDiagnostic() {
                   <div className="mt-7 flex flex-wrap gap-3">
                     <button
                       type="button"
-                      onClick={() => openBooking(
-                        `Executive Positioning Diagnostic. Score: ${score}/100. Primary leverage gap: ${primaryGap.domain}. ${primaryGap.recommendation}`,
-                      )}
+                      onClick={() => openConsultationRouter({
+                        source: 'diagnostic',
+                        focus: `Executive Positioning Diagnostic, score ${score}/100`,
+                        context: `Primary leverage gap: ${primaryGap.domain}. ${primaryGap.recommendation}`,
+                      })}
                       className="btn-primary"
                     >
                       Discuss My Results <ArrowRight size={16} />

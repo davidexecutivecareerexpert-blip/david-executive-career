@@ -214,7 +214,11 @@ export default function ExecutiveOrbitDial() {
 
               <button
                 type="button"
-                onClick={() => openBooking(stage.title)}
+                onClick={() => openBooking({
+                  source: 'services',
+                  focus: stage.title,
+                  context: stage.deliverable,
+                })}
                 className="relative z-20 pointer-events-auto mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-emerald-verify"
               >
                 Start This Stage <ArrowRight size={15} />

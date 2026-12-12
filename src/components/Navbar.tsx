@@ -16,7 +16,7 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menu, setMenu] = useState(false)
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12)
@@ -76,7 +76,11 @@ export default function Navbar() {
             <Lock size={12} />
             <span>Admin</span>
           </Link>
-          <button onClick={() => openBooking()} className="btn-primary hidden !py-2.5 sm:inline-flex">
+          <button
+            type="button"
+            onClick={() => openConsultationRouter({ source: 'navigation' })}
+            className="btn-primary hidden !py-2.5 sm:inline-flex"
+          >
             Book Executive Audit
           </button>
           <button
@@ -114,7 +118,7 @@ export default function Navbar() {
               onClick={() => setMenu(false)}
               className="rounded-lg px-2 py-3 text-sm font-medium text-charcoal"
             >
-              Private Consultation Page
+              Submit Executive Dossier &amp; Resume
             </Link>
             <Link
               to="/admin"
@@ -127,7 +131,7 @@ export default function Navbar() {
             <button
               onClick={() => {
                 setMenu(false)
-                openBooking()
+                openConsultationRouter({ source: 'navigation' })
               }}
               className="btn-primary mt-2"
             >

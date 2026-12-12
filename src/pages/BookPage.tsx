@@ -1,4 +1,5 @@
 import { ClipboardCheck, LockKeyhole, ShieldCheck } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
 import PageShell from '../components/PageShell'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import ExecutiveIntakeForm from '../components/ExecutiveIntakeForm'
@@ -15,6 +16,8 @@ const STEPS = [
 
 function BookContent() {
   const { settings } = useSiteSettings()
+  const { search } = useLocation()
+  const params = new URLSearchParams(search)
 
   return (
     <div className="pt-24 pb-12 md:pt-28 md:pb-16">
@@ -85,7 +88,13 @@ function BookContent() {
           </AuraReveal>
 
           <AuraReveal beat={2} variant="glide-right" className="rounded-2xl border border-hairline bg-white p-7 shadow-sm sm:p-10">
-            <ExecutiveIntakeForm />
+            <ExecutiveIntakeForm
+              key={search}
+              initialPackage={params.get('track') ?? undefined}
+              initialFocus={params.get('focus') ?? undefined}
+              initialContext={params.get('context') ?? undefined}
+              initialRegion={params.get('region') ?? undefined}
+            />
           </AuraReveal>
         </div>
       </section>

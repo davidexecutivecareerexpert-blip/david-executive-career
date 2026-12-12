@@ -11,7 +11,7 @@ import SeoHead from '../components/SeoHead'
 import DossierLeadMagnet from '../components/DossierLeadMagnet'
 
 function TransformationsContent() {
-  const { openBooking } = useBooking()
+  const { openConsultationRouter } = useBooking()
 
   return (
     <div className="pt-24 pb-12 md:pt-28 md:pb-16">
@@ -49,7 +49,11 @@ function TransformationsContent() {
           </p>
           <button
             type="button"
-            onClick={() => openBooking()}
+            onClick={() => openConsultationRouter({
+              source: 'transformations',
+              focus: 'Confidential executive narrative review',
+              context: 'Translate operating achievements into a board-ready value mandate.',
+            })}
             className="btn-primary mt-6 inline-flex items-center gap-2"
           >
             <span>Request Confidential Audit</span>

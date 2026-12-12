@@ -32,7 +32,7 @@ export default function Footer() {
     ['Articles', '/articles'],
     ['About David', '/about'],
     ['Executive Insights', '/insights'],
-    ['Private Consultation', '/book'],
+    ['Submit Executive Dossier & Resume', '/book'],
   ] as const
 
   return (

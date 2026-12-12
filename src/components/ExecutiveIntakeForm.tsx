@@ -11,18 +11,34 @@ const TIMELINE_OPTIONS = ['Immediate Search', '30-60 Days', 'Confidential Explor
 
 type Props = {
   initialPackage?: string
+  initialFocus?: string
+  initialContext?: string
+  initialRegion?: string
   compact?: boolean
   onClose?: () => void
 }
 
-export default function ExecutiveIntakeForm({ initialPackage = GENERAL_OPTION, compact = false, onClose }: Props) {
+export default function ExecutiveIntakeForm({
+  initialPackage = GENERAL_OPTION,
+  initialFocus = '',
+  initialContext = '',
+  initialRegion = '',
+  compact = false,
+  onClose,
+}: Props) {
   const [file, setFile] = useState<File | null>(null)
   const [drag, setDrag] = useState(false)
   const [done, setDone] = useState<{ resumeStored: boolean } | null>(null)
   const [pkg, setPkg] = useState(PACKAGE_OPTIONS.includes(initialPackage) ? initialPackage : GENERAL_OPTION)
+  const [mandate, setMandate] = useState([
+    initialFocus ? `Consultation focus: ${initialFocus}` : '',
+    initialContext ? `Context: ${initialContext}` : '',
+  ].filter(Boolean).join('\n\n'))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const input = useRef<HTMLInputElement>(null)
+  const selectedRegion = REGION_OPTIONS.find((region) => region === initialRegion)
+    ?? (initialRegion === 'Middle East' ? 'Middle East (MENA)' : '')
 
   const accept = (next?: File | null) => {
     if (!next) return
@@ -144,7 +160,7 @@ export default function ExecutiveIntakeForm({ initialPackage = GENERAL_OPTION, c
         </label>
         <label className="block text-xs font-semibold">
           Target market / region
-          <select required name="region" defaultValue="" className={`${field} mt-1.5`}>
+          <select required name="region" defaultValue={selectedRegion} className={`${field} mt-1.5`}>
             <option value="" disabled>Select target market</option>
             {REGION_OPTIONS.map((option) => <option key={option}>{option}</option>)}
           </select>
@@ -165,6 +181,8 @@ export default function ExecutiveIntakeForm({ initialPackage = GENERAL_OPTION, c
           required
           name="mandate"
           rows={5}
+          value={mandate}
+          onChange={(event) => setMandate(event.target.value)}
           placeholder="Describe the leadership mandate, commercial scope, sector focus, board aspirations, compensation expectations, or confidential constraints that should shape your audit."
           className={`${field} mt-1.5 resize-y`}
         />

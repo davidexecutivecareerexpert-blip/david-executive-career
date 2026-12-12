@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import BeforeAfterViewer from '../components/BeforeAfterViewer'
+import ResumeDiffSlider from '../components/ResumeDiffSlider'
 import ReadinessDiagnostic from '../components/ReadinessDiagnostic'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { useBooking } from '../BookingContext'
@@ -26,6 +27,7 @@ function TransformationsContent() {
       </AuraReveal>
 
       <AuraReveal beat={2} variant="glide-right"><BeforeAfterViewer /></AuraReveal>
+      <ResumeDiffSlider />
       <AuraReveal beat={3} variant="glide-left"><ReadinessDiagnostic /></AuraReveal>
 
       <AuraReveal beat={0} variant="glide-right">

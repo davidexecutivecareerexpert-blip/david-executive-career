@@ -5,6 +5,7 @@ import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
 import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
 import ArticleReviews from '../components/ArticleReviews'
+import { AuraCard, AuraReveal } from '../components/AuraReveal'
 
 const FILTERS = ['All Articles', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
@@ -41,6 +42,7 @@ function ArticlesContent() {
   return (
     <div className="pt-28 pb-24">
       <section className="container-x">
+        <AuraReveal>
         <div className="max-w-4xl">
           <p className="eyebrow">Executive career intelligence</p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.06] sm:text-6xl">
@@ -50,9 +52,12 @@ function ArticlesContent() {
             Decision-grade briefings on executive search, board-level positioning, P&amp;L authority, and total compensation strategy.
           </p>
         </div>
+        </AuraReveal>
 
         {featured && (
-          <article className="mt-14 overflow-hidden rounded-3xl border border-hairline bg-obsidian text-white shadow-[0_35px_90px_-55px_rgba(10,10,10,0.65)]">
+          <AuraReveal className="mt-14">
+          <AuraCard className="overflow-hidden rounded-3xl bg-obsidian text-white shadow-[0_35px_90px_-55px_rgba(10,10,10,0.65)]">
+          <article>
             <div className="grid lg:grid-cols-[0.72fr_1.15fr_0.78fr]">
               <div className="relative min-h-[280px] overflow-hidden border-b border-white/10 lg:border-b-0 lg:border-r">
                 <img src={featured.coverImage} alt="" onError={handleArticleImageError} className="absolute inset-0 h-full w-full object-cover grayscale-[25%] sepia-[12%]" />
@@ -89,6 +94,8 @@ function ArticlesContent() {
               </div>
             </div>
           </article>
+          </AuraCard>
+          </AuraReveal>
         )}
 
         <div className="mt-16 flex flex-wrap gap-2" aria-label="Filter articles">
@@ -109,6 +116,7 @@ function ArticlesContent() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((article, index) => (
+            <AuraReveal delay={index * 0.04}>
             <motion.article
               key={article.id}
               layout
@@ -144,6 +152,7 @@ function ArticlesContent() {
                 </button>
               </div>
             </motion.article>
+            </AuraReveal>
           ))}
         </div>
 

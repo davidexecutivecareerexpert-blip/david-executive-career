@@ -5,6 +5,7 @@ import IndustriesGrid from '../components/IndustriesGrid'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { useBooking } from '../BookingContext'
 import { handleArticleImageError } from '../lib/articlesStore'
+import { AuraCard, AuraReveal } from '../components/AuraReveal'
 
 const PILLARS = [
   {
@@ -29,8 +30,10 @@ function AboutContent() {
 
   return (
     <div className="pt-28">
+      <AuraReveal>
       <section className="container-x pb-12">
         <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+          <AuraCard className="rounded-3xl bg-white p-8 shadow-sm">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -73,6 +76,7 @@ function AboutContent() {
               </button>
             </div>
           </motion.div>
+          </AuraCard>
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -109,8 +113,9 @@ function AboutContent() {
           <ConfidentialityBadge />
         </div>
       </section>
+      </AuraReveal>
 
-      <IndustriesGrid />
+      <AuraReveal><IndustriesGrid /></AuraReveal>
     </div>
   )
 }

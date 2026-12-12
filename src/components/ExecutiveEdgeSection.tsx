@@ -1,6 +1,7 @@
 import { BadgeDollarSign, Compass, Landmark, Network } from 'lucide-react'
 import Reveal from './Reveal'
 import { handleArticleImageError } from '../lib/articlesStore'
+import { AuraCard } from './AuraReveal'
 
 const PILLARS = [
   {
@@ -44,7 +45,7 @@ export default function ExecutiveEdgeSection() {
         </Reveal>
 
         <Reveal className="mt-14">
-          <div className="grid overflow-hidden rounded-2xl border border-hairline bg-obsidian text-white lg:grid-cols-[0.72fr_1.28fr]">
+          <AuraCard className="grid overflow-hidden rounded-2xl bg-obsidian text-white lg:grid-cols-[0.72fr_1.28fr]">
             <div className="relative min-h-[240px] overflow-hidden">
               <img
                 src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85"
@@ -60,7 +61,7 @@ export default function ExecutiveEdgeSection() {
                 Executive positioning is built from evidence, architecture, and a clear account of authority—not decoration.
               </p>
             </div>
-          </div>
+          </AuraCard>
         </Reveal>
 
         <div className="mt-8 overflow-hidden rounded-2xl border border-hairline bg-hairline shadow-[0_30px_80px_-50px_rgba(10,10,10,0.45)]">

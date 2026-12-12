@@ -4,12 +4,14 @@ import BeforeAfterViewer from '../components/BeforeAfterViewer'
 import ReadinessDiagnostic from '../components/ReadinessDiagnostic'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { useBooking } from '../BookingContext'
+import { AuraCard, AuraReveal } from '../components/AuraReveal'
 
 function TransformationsContent() {
   const { openBooking } = useBooking()
 
   return (
     <div className="pt-28">
+      <AuraReveal>
       <section className="container-x pb-8">
         <ConfidentialityBadge compact />
         <h1 className="mt-4 max-w-3xl font-serif text-4xl font-semibold tracking-tight text-ink md:text-5xl">
@@ -19,12 +21,14 @@ function TransformationsContent() {
           Inspect how generic operational job descriptions are re-engineered into board-ready, ATS-verified leadership narratives.
         </p>
       </section>
+      </AuraReveal>
 
-      <BeforeAfterViewer />
-      <ReadinessDiagnostic />
+      <AuraReveal><BeforeAfterViewer /></AuraReveal>
+      <AuraReveal><ReadinessDiagnostic /></AuraReveal>
 
+      <AuraReveal>
       <section className="container-x pb-24">
-        <div className="rounded-3xl border border-hairline bg-white p-8 text-center md:p-12">
+        <AuraCard className="rounded-3xl bg-white p-8 text-center md:p-12">
           <h2 className="font-serif text-2xl font-semibold text-ink md:text-3xl">
             Ready to Transform Your Executive Narrative?
           </h2>
@@ -39,8 +43,9 @@ function TransformationsContent() {
             <span>Request Confidential Audit</span>
             <ArrowRight size={16} />
           </button>
-        </div>
+        </AuraCard>
       </section>
+      </AuraReveal>
     </div>
   )
 }

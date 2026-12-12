@@ -4,11 +4,13 @@ import CareerCapsule from '../components/CareerCapsule'
 import DeliverablesBlueprint from '../components/DeliverablesBlueprint'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import FAQ from '../components/FAQ'
+import { AuraCard, AuraReveal } from '../components/AuraReveal'
 
 export default function ServicesPage() {
   return (
     <PageShell>
       <div className="pt-28">
+        <AuraReveal>
         <section className="container-x pb-6">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
             Advisory &amp; Methodology
@@ -19,14 +21,15 @@ export default function ServicesPage() {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/75 md:text-lg">
             Every engagement is custom-scoped by private consultation to match your leadership tier, target market, and compensation goals.
           </p>
-          <div className="mt-8">
+          <AuraCard className="mt-8 rounded-2xl">
             <ConfidentialityBadge />
-          </div>
+          </AuraCard>
         </section>
+        </AuraReveal>
 
-        <CareerCapsule />
-        <DeliverablesBlueprint />
-        <Process />
+        <AuraReveal><CareerCapsule /></AuraReveal>
+        <AuraReveal><DeliverablesBlueprint /></AuraReveal>
+        <AuraReveal><Process /></AuraReveal>
         <FAQ />
       </div>
     </PageShell>

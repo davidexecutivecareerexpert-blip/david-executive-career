@@ -16,26 +16,27 @@ import NegotiationLeverageSection from '../components/NegotiationLeverageSection
 import FAQ from '../components/FAQ'
 import ArticlesPreview from '../components/ArticlesPreview'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
+import { AuraReveal } from '../components/AuraReveal'
 
 export default function Home() {
   return (
     <PageShell>
       <Hero />
       <Ticker />
-      <Metrics />
-      <ExecutiveEdgeSection />
-      <BeforeAfterViewer />
-      <SearchIntelligenceSection />
-      <ExecutiveSuiteShowcase />
-      <ReadinessDiagnostic />
-      <Process />
+      <AuraReveal><Metrics /></AuraReveal>
+      <AuraReveal><ExecutiveEdgeSection /></AuraReveal>
+      <AuraReveal><BeforeAfterViewer /></AuraReveal>
+      <AuraReveal><SearchIntelligenceSection /></AuraReveal>
+      <AuraReveal><ExecutiveSuiteShowcase /></AuraReveal>
+      <AuraReveal><ReadinessDiagnostic /></AuraReveal>
+      <AuraReveal><Process /></AuraReveal>
       <CareerCapsule />
-      <GlobalTrajectoryMap />
+      <AuraReveal><GlobalTrajectoryMap /></AuraReveal>
       <IndustriesGrid />
-      <Wins />
+      <AuraReveal><Wins /></AuraReveal>
       <NegotiationLeverageSection />
-      <ArticlesPreview />
-      <FAQ />
+      <AuraReveal><ArticlesPreview /></AuraReveal>
+      <AuraReveal><FAQ /></AuraReveal>
       <section className="container-x pb-20">
         <ConfidentialityBadge />
       </section>

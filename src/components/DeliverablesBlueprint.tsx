@@ -1,5 +1,6 @@
 import { FileSignature, Landmark, MessageSquareText, Search, UserRoundCheck } from 'lucide-react'
 import Reveal from './Reveal'
+import { AuraCard } from './AuraReveal'
 
 const DELIVERABLES = [
   {
@@ -49,7 +50,7 @@ export default function DeliverablesBlueprint() {
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 md:grid-cols-2 lg:grid-cols-5">
           {DELIVERABLES.map(({ number, title, description, Icon }, index) => (
             <Reveal key={title} delay={index * 0.08} className="h-full">
-              <article className="flex h-full min-h-[330px] flex-col bg-obsidian p-6 sm:p-7">
+              <AuraCard className="flex h-full min-h-[330px] flex-col rounded-xl bg-obsidian p-6 sm:p-7">
                 <div className="flex items-center justify-between">
                   <span className="font-serif text-3xl text-white/20">{number}</span>
                   <span className="rounded-xl border border-white/10 p-2.5 text-emerald-verify"><Icon size={19} /></span>
@@ -59,7 +60,7 @@ export default function DeliverablesBlueprint() {
                 <div className="mt-auto pt-8">
                   <span className="block h-px w-10 bg-emerald-verify" />
                 </div>
-              </article>
+              </AuraCard>
             </Reveal>
           ))}
         </div>

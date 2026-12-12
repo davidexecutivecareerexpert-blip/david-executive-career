@@ -67,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     pins: [
       { id: 'amara-ats', kind: 'ats', target: 'headline', note: 'The headline carries the exact operating-model language retained search partners use to classify and source this mandate.' },
-      { id: 'amara-roi', kind: 'roi', target: 'b0', note: 'A £3.2M cost transformation gives the hiring panel a clear commercial result—not another description of logistics work.' },
+      { id: 'amara-roi', kind: 'roi', target: 'b0', note: 'A £3.2M cost transformation gives the hiring panel a clear commercial result, not another description of logistics work.' },
       { id: 'amara-lead', kind: 'leadership', target: 'b2', note: 'Leadership scale, succession depth, and a 21% attrition reduction show readiness for Director-level accountability.' },
     ],
     heroLines: [
@@ -114,7 +114,7 @@ export const caseStudies: CaseStudy[] = [
       'Board exposure and capital-allocation authority are never made visible.',
     ],
     pins: [
-      { id: 'marcus-ats', kind: 'ats', target: 'headline', note: 'A search-ready headline combines B2B SaaS, product growth, and market scope—the taxonomy used to qualify VP-level mandates.' },
+      { id: 'marcus-ats', kind: 'ats', target: 'headline', note: 'A search-ready headline combines B2B SaaS, product growth, and market scope, the taxonomy used to qualify VP-level mandates.' },
       { id: 'marcus-roi', kind: 'roi', target: 'b0', note: 'The $46M ARR increase converts roadmap ownership into an enterprise growth result with direct relevance to compensation and mandate scope.' },
       { id: 'marcus-lead', kind: 'leadership', target: 'b1', note: 'Org size, functions, and geography establish that he leads leaders across a complex international operating model.' },
     ],
@@ -148,7 +148,7 @@ export const caseStudies: CaseStudy[] = [
       boardSummary:
         'P&L exposure: $310M enterprise scale | Capital raised: $240M Series D | Governance: Audit & Risk Committee, IPO readiness, SOX, and investor reporting.',
       bullets: [
-        'Architected a $240M Series D capital raise—from investor strategy and diligence through closing—while strengthening the balance sheet for international expansion.',
+        'Led a $240M Series D capital raise, from investor strategy and diligence through closing, while strengthening the balance sheet for international expansion.',
         'Executed three cross-border M&A integrations across five jurisdictions, delivering 96% of identified synergies within 12 months.',
         'Led IPO governance readiness, including SOX controls, audit committee charter, disclosure processes, and board reporting cadence.',
         'Built and led a 70-person global finance organization and advised the Audit & Risk Committee on capital allocation and enterprise risk.',
@@ -162,7 +162,7 @@ export const caseStudies: CaseStudy[] = [
       'The summary could describe any CFO and does not distinguish enterprise value creation.',
     ],
     pins: [
-      { id: 'elena-ats', kind: 'ats', target: 'headline', note: 'Board-level taxonomy—Capital Strategy, Cross-Border M&A, and IPO Readiness—places the candidate in the right executive search architecture.' },
+      { id: 'elena-ats', kind: 'ats', target: 'headline', note: 'Board-level taxonomy, including Capital Strategy, Cross-Border M&A, and IPO Readiness, places the candidate in the right executive search architecture.' },
       { id: 'elena-roi', kind: 'roi', target: 'b0', note: 'Ownership of a $240M capital raise turns support work into a quantified enterprise outcome with clear fiduciary impact.' },
       { id: 'elena-lead', kind: 'leadership', target: 'b2', note: 'SOX, audit committee, and board reporting evidence demonstrates governance readiness at the highest level.' },
     ],

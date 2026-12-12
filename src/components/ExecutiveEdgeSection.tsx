@@ -25,7 +25,7 @@ const PILLARS = [
   {
     title: 'Compensation Positioning',
     standard: 'Lists a title and salary history without market context.',
-    dossier: 'Positions scope, leverage, and impact against current executive market bands—without exposing confidential compensation data.',
+    dossier: 'Positions scope, leverage, and impact against current executive market bands, without exposing confidential compensation data.',
     Icon: Landmark,
   },
 ]
@@ -58,7 +58,7 @@ export default function ExecutiveEdgeSection() {
             <div className="flex flex-col justify-center p-8 sm:p-10">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">The advisory standard</p>
               <p className="mt-4 max-w-2xl font-serif text-2xl leading-snug sm:text-3xl">
-                Executive positioning is built from evidence, architecture, and a clear account of authority—not decoration.
+                Executive positioning is built from evidence, architecture, and a clear account of authority, not decoration.
               </p>
             </div>
           </AuraCard>

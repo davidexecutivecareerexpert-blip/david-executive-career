@@ -302,7 +302,7 @@ function InsightsContent() {
                   <BriefcaseBusiness size={15} /> From intelligence to execution
                 </div>
                 <h2 className="mt-5 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">
-                  Explore the full executive journal—or turn the strategy into your next mandate.
+                  Explore the full executive journal, or turn the strategy into your next mandate.
                 </h2>
                 <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/65">
                   Long-form essays, editorial briefings, and published market analysis live in the Articles journal. For a confidential application of this intelligence to your own career, book a private executive audit.

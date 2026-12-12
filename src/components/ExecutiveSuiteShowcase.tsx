@@ -165,10 +165,10 @@ export default function ExecutiveSuiteShowcase() {
                         <CheckCircle2 size={13} /> Board-Level Value Proposition Hook
                       </div>
                       <p className="mt-3 font-serif text-base italic text-ink">
-                        Scaling enterprise logistics across 14 regional hubs while cutting unit fulfillment cost by 28% requires turning operational bottlenecks into predictive systems—the exact mandate I led at Meridian Logistics.
+                        Scaling enterprise logistics across 14 regional hubs while cutting unit fulfillment cost by 28% requires turning operational bottlenecks into predictive systems, the exact mandate I led at Meridian Logistics.
                       </p>
                       <p className="mt-3 text-sm leading-relaxed text-charcoal/85">
-                        Following your recent Series C expansion into European distribution corridors, your board faces the dual challenge of rapid throughput scaling and margin protection. Over the past 4 years, I led a $42M supply-chain transformation that lifted on-time SLA performance to 99.4% while unlocking $6.8M in annual working capital.
+                        Following your recent Series C expansion into European distribution corridors, your board faces the dual challenge of rapid throughput scaling and margin protection. Over the past 4 years, I led a $42M supply-chain transformation that lifted on-time SLA performance to 99.4% and created $6.8M in annual working capital.
                       </p>
                     </div>
 

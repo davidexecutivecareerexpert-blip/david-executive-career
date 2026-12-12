@@ -70,7 +70,7 @@ export default function ReadinessDiagnostic() {
     score >= 82
       ? 'Strong executive foundation, though retained search filters demand sharper boardroom framing to command top compensation.'
       : score >= 62
-        ? 'Your leadership impact outweighs how it currently reads on paper. Restructuring around quantified P&L outcomes will unlock interview traction.'
+        ? 'Your leadership impact outweighs how it currently reads on paper. Restructuring around quantified P&L outcomes will improve interview traction.'
         : 'Your current documents read as operational rather than strategic, causing ATS filters and headhunters to overlook your seniority.'
 
   const active = QUESTIONS[step]

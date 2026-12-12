@@ -93,7 +93,7 @@ export default function SettingsTab() {
               setForm({
                 ...form,
                 availabilityStatus: 'waitlist',
-                availabilityText: 'Waitlist Only — Next Cohort Opening Soon',
+                availabilityText: 'Waitlist Only - Next Cohort Opening Soon',
               })
             }
             className={`rounded-xl border p-4 text-left transition ${

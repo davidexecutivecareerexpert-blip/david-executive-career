@@ -24,7 +24,7 @@ const CHALLENGES = [
       'Accomplishments list tasks managed rather than enterprise transformation and capital allocation.',
     solution: 'Boardroom Narrative Architecture',
     solutionDetail:
-      'Elevate every career milestone into a commercial thesis, scale metrics, and governance leadership.',
+      'Build every career milestone around a commercial thesis, scale metrics, and governance leadership.',
     deliverable: 'Board-ready executive summary and quantified achievement narrative.',
     impact: 'Moves the market from task-level credibility to enterprise authority.',
     Icon: ShieldCheck,
@@ -77,7 +77,7 @@ export default function ChallengesAndSolutions() {
         <AuraReveal beat={1} variant="glide-left" className="mx-auto max-w-4xl text-center">
           <p className="eyebrow">Executive diagnostic</p>
           <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">
-            Why Qualified Executives Stall—And How We Resolve It
+            Why Qualified Executives Stall, And How We Resolve It
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-charcoal/70">
             The gap is rarely capability. It is how the market reads your scope, authority, evidence, and economic leverage.
@@ -160,7 +160,7 @@ export default function ChallengesAndSolutions() {
                   className="relative z-20 pointer-events-auto mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full border border-hairline bg-alabaster px-4 py-2 text-xs font-semibold text-ink transition hover:border-emerald-verify hover:text-emerald-verify"
                 >
                   {isOpen ? <CheckCircle2 size={14} /> : <ChevronDown size={14} />}
-                  {isOpen ? 'Solution Unlocked' : 'View Strategic Solution'}
+                  {isOpen ? 'Solution Open' : 'View Strategic Solution'}
                 </button>
 
                 <div className="mt-auto pt-8">

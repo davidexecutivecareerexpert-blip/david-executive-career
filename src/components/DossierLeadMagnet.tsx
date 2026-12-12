@@ -61,7 +61,7 @@ export default function DossierLeadMagnet() {
       setComplete(true)
       downloadChecklist()
     } catch (submissionError) {
-      setError(submissionError instanceof Error ? submissionError.message : 'Unable to unlock the dossier.')
+      setError(submissionError instanceof Error ? submissionError.message : 'Unable to access the dossier.')
     } finally {
       setBusy(false)
     }
@@ -75,13 +75,13 @@ export default function DossierLeadMagnet() {
       </div>
       <h2 className="mt-4 text-3xl font-semibold leading-tight">Executive Positioning Dossier</h2>
       <p className="mt-4 text-sm leading-relaxed text-charcoal/70">
-        Unlock the printable Resume & LinkedIn Architecture Checklist used to evaluate executive narrative readiness.
+        Access the printable Resume & LinkedIn Architecture Checklist used to evaluate executive narrative readiness.
       </p>
 
       {complete ? (
         <div className="mt-7 rounded-2xl border border-emerald-verify/20 bg-emerald-verify/[0.045] p-5">
           <CheckCircle2 size={24} className="text-emerald-verify" />
-          <p className="mt-3 font-semibold">Your dossier is unlocked.</p>
+          <p className="mt-3 font-semibold">Your dossier is ready.</p>
           <p className="mt-2 text-sm leading-relaxed text-charcoal/65">The checklist download has started. You can download it again below.</p>
           <button type="button" onClick={downloadChecklist} className="btn-primary mt-5">
             <Download size={15} /> Download Checklist
@@ -112,7 +112,7 @@ export default function DossierLeadMagnet() {
           </label>
           {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>}
           <button type="submit" disabled={busy} className="btn-primary w-full disabled:opacity-60">
-            {busy ? <><Loader2 size={15} className="animate-spin" /> Unlocking dossier</> : <><Download size={15} /> Unlock & Download</>}
+            {busy ? <><Loader2 size={15} className="animate-spin" /> Preparing dossier</> : <><Download size={15} /> Access & Download</>}
           </button>
           <p className="text-center text-[11px] text-charcoal/45">Confidential. No public list or unsolicited outreach.</p>
         </form>

@@ -37,7 +37,7 @@ const STAGES = [
     title: 'Offer & Board Leverage',
     deliverable: 'A total-reward and mandate negotiation framework covering base, bonus, equity, sign-on, authority, and governance.',
     impact: 'Protects long-term value while preserving the strategic clarity of the appointment.',
-    advantage: 'You negotiate from mandate economics—not from a single headline number.',
+    advantage: 'You negotiate from mandate economics, not from a single headline number.',
   },
 ] as const
 

@@ -38,7 +38,7 @@ export default function Logo({ className = 'h-12', animateInterval = false }: Lo
         className="h-full w-auto object-contain"
       />
 
-      {/* Layer 1: Earth Globe inside the C hollow — spins every 3 seconds */}
+      {/* Layer 1: Earth Globe inside the C hollow - spins every 3 seconds */}
       <motion.img
         key={`earth-${cycle}`}
         src="/logo.png"
@@ -54,7 +54,7 @@ export default function Logo({ className = 'h-12', animateInterval = false }: Lo
         className="pointer-events-none absolute inset-0 h-full w-auto object-contain"
       />
 
-      {/* Layer 2: Trajectory Arrow tip — glides into place every 3 seconds */}
+      {/* Layer 2: Trajectory Arrow tip - glides into place every 3 seconds */}
       <motion.img
         key={`arrow-${cycle}`}
         src="/logo.png"

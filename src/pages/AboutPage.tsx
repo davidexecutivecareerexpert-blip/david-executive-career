@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Award, Globe, ShieldCheck, ArrowRight } from 'lucide-react'
+import { ArrowRight, Globe, ShieldCheck, Target } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import IndustriesGrid from '../components/IndustriesGrid'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
@@ -11,21 +11,27 @@ import { useSiteSettings } from '../lib/siteSettings'
 
 const PILLARS = [
   {
-    icon: Globe,
-    title: 'Global Market Calibration',
-    desc: 'Resumes and executive bios engineered for international boards, Fortune 500 enterprises, and retained executive search firms across North America, UK & Europe, Continental Europe, the Middle East, and Asia-Pacific.',
+    number: '01',
+    title: 'Strategic Career Positioning',
+    description:
+      'Translating your career history, leadership scope, and measurable results into a sharp, recruiter-ready narrative that stands out in competitive executive searches.',
+    Icon: Target,
   },
   {
-    icon: Award,
-    title: 'Quantified Boardroom Storytelling',
-    desc: 'We eliminate passive task lists and translate your tenure into clear P&L governance, revenue growth, M&A execution, and organizational scale.',
+    number: '02',
+    title: 'Executive Opportunity Access',
+    description:
+      'Identifying and matching qualified professionals with high-value leadership roles, retained search channels, and global career pathways.',
+    Icon: Globe,
   },
   {
-    icon: ShieldCheck,
-    title: '1-on-1 Bespoke Execution',
-    desc: 'Zero automated templates or junior outsourcing. Every career narrative is crafted directly through private executive consultation.',
+    number: '03',
+    title: 'Personalized Career Advisory',
+    description:
+      'Providing discreet, one-on-one strategic guidance for career transitions, executive interviews, and long-term career growth.',
+    Icon: ShieldCheck,
   },
-]
+] as const
 
 function AboutContent() {
   const { openBooking } = useBooking()
@@ -34,94 +40,107 @@ function AboutContent() {
   return (
     <div className="pt-24 pb-12 md:pt-28 md:pb-16">
       <AuraReveal beat={1} variant="glide-left">
-      <section className="container-x">
-        <div className="grid items-start gap-6 md:gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <AuraCard className="rounded-3xl bg-white p-8 shadow-sm">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
-              About David Executive Career
-            </span>
-            <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink md:text-5xl">
-              Clear, Credible Career Positioning for Senior Decision-Makers.
-            </h1>
-            <p className="mt-6 text-base leading-relaxed text-charcoal/80 md:text-lg">
-              At senior leadership levels, career progression is rarely decided by who worked the hardest—it is decided by who communicates strategic value with the clearest authority.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-charcoal/75">
-              <strong>David Executive Career</strong> was founded to bridge the gap between high-performing Directors, Vice Presidents, and C-Suite executives and the global opportunities they deserve. By combining modern ATS precision with classic boardroom positioning, we ensure your credentials command immediate respect before you ever enter the interview room.
-            </p>
-            <div className="mt-8 overflow-hidden rounded-2xl border border-hairline bg-obsidian shadow-[0_30px_70px_-50px_rgba(10,10,10,0.55)]">
-              <div className="relative h-72 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=1400&q=85"
-                  alt="Classic neoclassical executive architecture"
-                  onError={handleArticleImageError}
-                  className="h-full w-full object-cover grayscale-[35%] sepia-[18%] transition duration-700 hover:grayscale-0 hover:sepia-0"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
-                <p className="absolute bottom-5 left-6 max-w-sm font-serif text-lg leading-snug text-white">
-                  The standard is not volume. It is clarity, authority, and evidence.
-                </p>
-              </div>
-            </div>
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => openBooking()}
-                className="btn-primary inline-flex items-center gap-2"
+        <section className="container-x">
+          <div className="grid items-start gap-6 md:gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <AuraCard className="rounded-3xl bg-white p-8 shadow-sm sm:p-10">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
               >
-                <span>Schedule a Private Consultation</span>
-                <ArrowRight size={16} />
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+                  David Eniola · Founder and Principal Executive Career Strategist
+                </p>
+                <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+                  David Executive Career: Where Professional Potential Meets Opportunity.
+                </h1>
+                <p className="mt-6 text-base leading-relaxed text-charcoal/80 md:text-lg">
+                  David Executive Career was founded by David Eniola, a career strategist and recruitment specialist with over four years of hands-on experience in executive recruitment, talent sourcing, and career advisory. Built on a clear belief that capable professionals deserve direct access to career-defining roles, David established the practice to connect proven leaders with the organizations actively searching for them. Our work goes far beyond standard resume writing or transactional recruiting. We combine one-on-one career advisory, clear market positioning, and targeted opportunity strategy to help accomplished professionals step into their next leadership chapter.
+                </p>
+                <div className="mt-8 overflow-hidden rounded-2xl border border-hairline bg-obsidian shadow-[0_30px_70px_-50px_rgba(10,10,10,0.55)]">
+                  <div className="relative h-72 overflow-hidden">
+                    <img
+                      src="https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=1400&q=85"
+                      alt="Classic neoclassical executive architecture"
+                      onError={handleArticleImageError}
+                      className="h-full w-full object-cover grayscale-[35%] sepia-[18%] transition duration-700 hover:grayscale-0 hover:sepia-0"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
+                    <p className="absolute bottom-5 left-6 max-w-sm font-serif text-lg leading-snug text-white">
+                      Clear positioning. Direct access. A stronger next chapter.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </AuraCard>
+
+            <div className="space-y-6">
+              <AuraCard className="rounded-3xl bg-obsidian p-8 text-white shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-verify">Our Mission</p>
+                <p className="mt-4 font-serif text-2xl leading-snug">
+                  To help accomplished professionals clearly communicate their commercial value, build stronger market positioning, and connect with leadership roles matched to their qualifications, track record, and long-term goals.
+                </p>
+              </AuraCard>
+
+              <AuraCard className="rounded-3xl border border-hairline bg-white p-8 shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/50">Operating base</p>
+                <p className="mt-2 text-lg font-semibold">{settings.operatingBase}</p>
+                <div className="mt-6 border-t border-hairline pt-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/50">Our Vision</p>
+                  <p className="mt-3 text-sm leading-relaxed text-charcoal/70">
+                    To stand as a globally trusted career strategy and talent advisory practice, defined by integrity, discretion, tailored execution, and measurable career outcomes.
+                  </p>
+                </div>
+                <div className="mt-6 border-t border-hairline pt-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/50">Our Commitment</p>
+                  <p className="mt-3 text-sm leading-relaxed text-charcoal/70">
+                    Every leader brings a distinct career background, capability set, and ambition. We treat every engagement with individual focus, strict confidentiality, and attention to opportunities that genuinely matter.
+                  </p>
+                </div>
+              </AuraCard>
+            </div>
+          </div>
+
+          <div className="mt-10">
+            <p className="eyebrow">Our three-pillar approach</p>
+            <AuraStaggerGroup className="mt-8 grid gap-6 lg:grid-cols-3">
+              {PILLARS.map(({ number, title, description, Icon }) => (
+                <AuraStaggerItem key={number}>
+                  <AuraCard className="flex h-full min-h-[290px] flex-col rounded-2xl bg-white p-7">
+                    <div className="flex items-center justify-between">
+                      <span className="font-serif text-3xl text-charcoal/20">{number}</span>
+                      <span className="rounded-xl border border-hairline bg-alabaster p-3 text-emerald-verify">
+                        <Icon size={20} />
+                      </span>
+                    </div>
+                    <h2 className="mt-8 text-xl font-semibold">{title}</h2>
+                    <p className="mt-4 text-sm leading-relaxed text-charcoal/70">{description}</p>
+                  </AuraCard>
+                </AuraStaggerItem>
+              ))}
+            </AuraStaggerGroup>
+          </div>
+
+          <AuraCard className="mt-10 grid overflow-hidden rounded-3xl bg-obsidian text-white lg:grid-cols-[1fr_0.8fr]">
+            <div className="p-8 sm:p-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-verify">Founder & Principal Strategist</p>
+              <h2 className="mt-3 font-serif text-3xl font-semibold">David Eniola</h2>
+              <p className="mt-2 text-sm text-white/65">Founder and Principal Executive Career Strategist</p>
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/70">
+                Every engagement begins with your career, your ambitions, and the leadership opportunities that genuinely fit.
+              </p>
+            </div>
+            <div className="flex items-center border-t border-white/10 p-8 lg:border-l lg:border-t-0">
+              <button type="button" onClick={() => openBooking()} className="btn-primary bg-white !text-ink hover:bg-white/90">
+                Schedule a Private Consultation <ArrowRight size={15} />
               </button>
             </div>
-          </motion.div>
           </AuraCard>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-            className="rounded-3xl border border-hairline bg-white p-8 shadow-sm"
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/50">
-              Advisory Standards
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold text-ink">
-              Why Senior Leaders Trust Our Practice
-            </h2>
-            <div className="mt-5 rounded-xl border border-emerald-verify/20 bg-emerald-verify/[0.045] px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-verify">Operating base</p>
-              <p className="mt-1 text-sm font-semibold text-ink">{settings.operatingBase}</p>
-            </div>
-            <AuraStaggerGroup className="mt-6 space-y-6">
-              {PILLARS.map((p) => {
-                const Icon = p.icon
-                return (
-                  <AuraStaggerItem key={p.title} className="flex gap-4">
-                  <div className="flex gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-alabaster text-ink">
-                      <Icon size={18} />
-                    </div>
-                    <div>
-                      <h3 className="font-serif text-base font-semibold text-ink">{p.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-charcoal/70">{p.desc}</p>
-                    </div>
-                  </div>
-                  </AuraStaggerItem>
-                )
-              })}
-            </AuraStaggerGroup>
-          </motion.div>
-        </div>
-
-        <div className="mt-8 md:mt-10">
-          <ConfidentialityBadge />
-        </div>
-      </section>
+          <div className="mt-10">
+            <ConfidentialityBadge />
+          </div>
+        </section>
       </AuraReveal>
 
       <AuraReveal beat={2} variant="glide-right"><IndustriesGrid /></AuraReveal>
@@ -132,7 +151,7 @@ function AboutContent() {
 export default function AboutPage() {
   return (
     <PageShell>
-      <SeoHead title="About David Executive Career | Executive Career Advisory" description="Learn about David Executive Career's global executive positioning standards." path="/about" />
+      <SeoHead title="About David Eniola | David Executive Career" description="Meet David Eniola, Founder and Principal Executive Career Strategist." path="/about" />
       <AboutContent />
     </PageShell>
   )

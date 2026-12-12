@@ -5,8 +5,9 @@ import { useContent } from '../lib/useContent'
 // Testimonials come from the Admin dashboard (defaults in src/data/defaults.ts).
 const SHOW_SAMPLE_NOTICE = false
 
-export default function Wins() {
+export default function Wins({ limit }: { limit?: number }) {
   const wins = useContent('testimonials')
+  const visibleWins = limit ? wins.slice(0, limit) : wins
   return (
     <section id="wins" className="border-t border-hairline bg-alabaster py-12 md:py-16">
       <div className="container-x">
@@ -16,7 +17,7 @@ export default function Wins() {
         </Reveal>
 
         <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-2 md:gap-8">
-          {wins.map((w, i) => (
+          {visibleWins.map((w, i) => (
             <Reveal key={w.id} delay={(i % 2) * 0.1}>
               <figure className="flex h-full flex-col justify-between rounded-2xl border border-hairline bg-white p-8">
                 <blockquote className="font-serif text-xl leading-snug">&ldquo;{w.quote}&rdquo;</blockquote>

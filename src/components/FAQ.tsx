@@ -4,8 +4,9 @@ import { Plus } from 'lucide-react'
 import Reveal from './Reveal'
 import { useContent } from '../lib/useContent'
 
-export default function FAQ() {
+export default function FAQ({ limit }: { limit?: number }) {
   const faqs = useContent('faqs')
+  const visibleFaqs = limit ? faqs.slice(0, limit) : faqs
   const [open, setOpen] = useState<number | null>(0)
   return (
     <section id="faq" className="border-t border-hairline bg-white py-12 md:py-16">
@@ -15,7 +16,7 @@ export default function FAQ() {
           <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">Questions, answered plainly.</h2>
         </Reveal>
         <div className="divide-y divide-hairline border-y border-hairline">
-          {faqs.map((f, i) => {
+          {visibleFaqs.map((f, i) => {
             const isOpen = open === i
             return (
               <div key={f.id}>

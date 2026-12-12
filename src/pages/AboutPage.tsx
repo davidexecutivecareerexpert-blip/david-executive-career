@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, Globe2, ShieldCheck, Target } from 'lucide-re
 import { Link } from 'react-router-dom'
 import PageShell from '../components/PageShell'
 import IndustriesGrid from '../components/IndustriesGrid'
+import GlobalFootprint from '../components/GlobalFootprint'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { useBooking } from '../BookingContext'
 import { handleArticleImageError } from '../lib/articlesStore'
@@ -286,6 +287,8 @@ function AboutContent() {
             ))}
           </AuraStaggerGroup>
         </section>
+
+        <GlobalFootprint />
 
         <section className="container-x mt-16 md:mt-20">
           <AuraReveal beat={0} variant="glide-right">

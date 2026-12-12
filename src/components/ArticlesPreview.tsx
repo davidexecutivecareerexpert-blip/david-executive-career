@@ -4,6 +4,7 @@ import { ArrowRight, Clock3, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
+import ArticleReviews from './ArticleReviews'
 
 const FILTERS = ['All Briefings', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
@@ -112,6 +113,7 @@ export default function ArticlesPreview({
                     ))}
                   </ul>
                 </div>
+                <ArticleReviews articleId={selected.id} />
               </div>
             </motion.div>
           </motion.div>

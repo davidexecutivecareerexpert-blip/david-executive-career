@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Clock3, X } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
 import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
+import ArticleReviews from '../components/ArticleReviews'
 
 const FILTERS = ['All Briefings', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
@@ -154,6 +155,7 @@ function InsightsContent() {
                     ))}
                   </ul>
                 </div>
+                <ArticleReviews articleId={selected.id} />
                 <button
                   type="button"
                   onClick={() => {

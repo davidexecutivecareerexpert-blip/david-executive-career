@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, Clock3, Sparkles, X } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
 import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
+import ArticleReviews from '../components/ArticleReviews'
 
 const FILTERS = ['All Articles', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
@@ -214,6 +215,7 @@ function ArticlesContent() {
                     ))}
                   </ul>
                 </div>
+                <ArticleReviews articleId={selected.id} />
                 <button type="button" onClick={() => { setSelected(null); openBooking() }} className="btn-primary mt-8">
                   Discuss Your Positioning <ArrowRight size={15} />
                 </button>

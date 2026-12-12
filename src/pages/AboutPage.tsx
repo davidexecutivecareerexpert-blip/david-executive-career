@@ -91,32 +91,33 @@ function AboutContent() {
   const bloomY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
 
   return (
-    <div className="relative overflow-hidden bg-[#EAE6DC]">
+    <div className="relative overflow-hidden bg-[#DAD4C8]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.07),transparent_22%,rgba(255,255,255,0.18)_62%,rgba(10,10,10,0.08))]" />
         <motion.div
           style={{
             y: gridY,
             backgroundImage:
-              'linear-gradient(to right, rgba(10,10,10,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,10,10,0.08) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(10,10,10,0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,10,10,0.13) 1px, transparent 1px)',
             backgroundSize: '72px 72px',
           }}
-          className="absolute inset-0 opacity-[0.22]"
+          className="absolute inset-0 opacity-[0.32]"
         />
         <motion.div
           style={{ y: bloomY }}
-          className="absolute -left-40 top-36 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.13),transparent_68%)] blur-3xl"
+          className="absolute -left-40 top-36 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(5,150,105,0.19),rgba(16,185,129,0.08)_42%,transparent_70%)] blur-3xl"
         />
         <motion.div
           style={{ y: bloomY }}
-          className="absolute -right-44 top-[48%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.52),transparent_68%)] blur-3xl"
+          className="absolute -right-44 top-[48%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.42),rgba(234,230,220,0.22)_48%,transparent_72%)] blur-3xl"
         />
         <motion.svg
           style={{ y: ringY }}
           animate={{ rotate: 360 }}
-          transition={{ duration: 110, repeat: Infinity, ease: 'linear' }}
+          transition={{ duration: 130, repeat: Infinity, ease: 'linear' }}
           viewBox="0 0 620 620"
           fill="none"
-          className="absolute -right-52 top-24 h-[620px] w-[620px] text-ink/[0.07]"
+          className="absolute -right-52 top-24 h-[620px] w-[620px] text-ink/[0.11]"
         >
           <circle cx="310" cy="310" r="245" stroke="currentColor" />
           <circle cx="310" cy="310" r="178" stroke="currentColor" strokeDasharray="5 10" />

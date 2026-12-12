@@ -1,106 +1,143 @@
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Lock, Mail, MessageSquare, ArrowUpRight } from 'lucide-react'
 import Logo from './Logo'
 import { useSiteSettings } from '../lib/siteSettings'
+
+const reveal = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.55, ease: 'easeOut' as const },
+}
+
+const linkClass =
+  'group inline-flex items-center gap-2 text-white/65 transition duration-300 hover:translate-x-1 hover:text-white'
+
+function LinkAccent() {
+  return (
+    <span className="h-px w-0 bg-emerald-verify transition-all duration-300 group-hover:w-3" aria-hidden="true" />
+  )
+}
 
 export default function Footer() {
   const { settings } = useSiteSettings()
   const isAccepting = settings.availabilityStatus === 'accepting'
   const whatsappClean = settings.whatsappNumber.replace(/[^\d]/g, '')
 
+  const navigation = [
+    ['Home', '/'],
+    ['Transformations', '/transformations'],
+    ['Advisory & Process', '/services'],
+    ['Articles', '/articles'],
+    ['About David', '/about'],
+    ['Executive Insights', '/insights'],
+    ['Private Consultation', '/book'],
+  ] as const
+
   return (
-    <footer className="border-t border-hairline bg-white/95 backdrop-blur-sm">
-      <div className="container-x py-14">
-        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
-          <div>
-            <Logo className="h-12" />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-charcoal/70">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0B0D10] text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_20%,rgba(5,150,105,0.10),transparent_32%),radial-gradient(circle_at_12%_85%,rgba(255,255,255,0.035),transparent_28%)]" />
+      <motion.svg
+        aria-hidden="true"
+        viewBox="0 0 520 520"
+        fill="none"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
+        className="pointer-events-none absolute -bottom-44 -right-32 h-[520px] w-[520px] text-white/[0.05]"
+      >
+        <circle cx="260" cy="260" r="210" stroke="currentColor" strokeWidth="1" />
+        <circle cx="260" cy="260" r="155" stroke="currentColor" strokeWidth="1" strokeDasharray="5 9" />
+        <ellipse cx="260" cy="260" rx="92" ry="210" stroke="currentColor" strokeWidth="1" />
+        <ellipse cx="260" cy="260" rx="210" ry="92" stroke="currentColor" strokeWidth="1" />
+        <line x1="50" y1="260" x2="470" y2="260" stroke="currentColor" strokeWidth="1" />
+        <line x1="260" y1="50" x2="260" y2="470" stroke="currentColor" strokeWidth="1" />
+      </motion.svg>
+
+      <div className="container-x relative py-16 sm:py-20">
+        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
+          <motion.div {...reveal}>
+            <Logo className="h-12 brightness-0 invert" />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
               Global executive resume architecture and career positioning for Directors, Vice Presidents, and C-Suite leaders.
             </p>
 
-            {/* Live Availability Indicator Controlled via /admin */}
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-hairline bg-alabaster px-3.5 py-1.5 text-xs font-medium text-ink">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  isAccepting ? 'bg-emerald-600 animate-pulse' : 'bg-amber-600'
-                }`}
-              />
+            <div
+              className={`mt-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium ${
+                isAccepting
+                  ? 'border-emerald-verify/30 bg-emerald-verify/10 text-emerald-verify shadow-[0_0_22px_rgba(5,150,105,0.18)]'
+                  : 'border-amber-400/25 bg-amber-400/10 text-amber-300 shadow-[0_0_22px_rgba(251,191,36,0.14)]'
+              }`}
+            >
+              <span className={`h-2 w-2 rounded-full ${isAccepting ? 'bg-emerald-verify animate-pulse' : 'bg-amber-400 animate-pulse'}`} />
               <span>{settings.availabilityText}</span>
             </div>
-          </div>
+          </motion.div>
 
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
-              Navigation
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-charcoal/80">
-              <li><Link to="/" className="hover:text-ink">Home</Link></li>
-              <li><Link to="/transformations" className="hover:text-ink">Transformations</Link></li>
-              <li><Link to="/services" className="hover:text-ink">Advisory &amp; Process</Link></li>
-              <li><Link to="/articles" className="hover:text-ink">Articles</Link></li>
-              <li><Link to="/about" className="hover:text-ink">About David</Link></li>
-              <li><Link to="/insights" className="hover:text-ink">Executive Insights</Link></li>
-              <li><Link to="/book" className="hover:text-ink">Private Consultation</Link></li>
+          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.1 }}>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">Navigation</h3>
+            <ul className="mt-5 space-y-3 text-sm">
+              {navigation.map(([label, to]) => (
+                <li key={to}>
+                  <Link to={to} className={linkClass}>
+                    <LinkAccent />
+                    <span>{label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </motion.div>
 
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
-              Direct Executive Desk
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-charcoal/80">
+          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.2 }}>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">Direct Executive Desk</h3>
+            <ul className="mt-5 space-y-4 text-sm">
               {settings.contactEmail && (
                 <li>
-                  <a
-                    href={`mailto:${settings.contactEmail}`}
-                    className="inline-flex items-center gap-2 hover:text-ink"
-                  >
-                    <Mail size={15} />
+                  <a href={`mailto:${settings.contactEmail}`} className={linkClass}>
+                    <LinkAccent />
+                    <Mail size={15} className="text-emerald-verify" />
                     <span>{settings.contactEmail}</span>
                   </a>
                 </li>
               )}
               {whatsappClean && (
                 <li>
-                  <a
-                    href={`https://wa.me/${whatsappClean}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-ink"
-                  >
-                    <MessageSquare size={15} />
+                  <a href={`https://wa.me/${whatsappClean}`} target="_blank" rel="noreferrer" className={linkClass}>
+                    <LinkAccent />
+                    <MessageSquare size={15} className="text-emerald-verify" />
                     <span>WhatsApp Executive Desk</span>
                   </a>
                 </li>
               )}
               {settings.linkedinUrl && (
                 <li>
-                  <a
-                    href={settings.linkedinUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-ink"
-                  >
+                  <a href={settings.linkedinUrl} target="_blank" rel="noreferrer" className={linkClass}>
+                    <LinkAccent />
                     <span>LinkedIn Profile</span>
-                    <ArrowUpRight size={14} />
+                    <ArrowUpRight size={14} className="text-emerald-verify" />
                   </a>
                 </li>
               )}
             </ul>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6 text-xs text-charcoal/60">
+        <motion.div
+          {...reveal}
+          transition={{ ...reveal.transition, delay: 0.3 }}
+          className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40"
+        >
           <p>© {new Date().getFullYear()} David Executive Career. All rights reserved. Strict NDA Protected.</p>
           <Link
             to="/admin"
-            className="inline-flex items-center gap-1 text-charcoal/45 transition hover:text-ink"
+            className="group inline-flex items-center gap-1.5 text-white/35 transition duration-300 hover:text-white"
             title="Executive Admin Portal"
           >
-            <Lock size={12} />
+            <LinkAccent />
+            <Lock size={12} className="text-emerald-verify" />
             <span>Admin</span>
           </Link>
-        </div>
+        </motion.div>
       </div>
     </footer>
   )

@@ -1,182 +1,336 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Clock3, X } from 'lucide-react'
+import {
+  ArrowRight,
+  BarChart3,
+  BriefcaseBusiness,
+  ChevronDown,
+  Globe2,
+  Landmark,
+  SearchCheck,
+  ShieldCheck,
+  Target,
+  Users,
+} from 'lucide-react'
 import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
-import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
-import ArticleReviews from '../components/ArticleReviews'
-import { AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
+import { handleArticleImageError } from '../lib/articlesStore'
+import { AuraCard, AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
+import { Link } from 'react-router-dom'
 
-const FILTERS = ['All Briefings', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
-type Filter = typeof FILTERS[number]
+const REGIONS = [
+  {
+    id: 'global',
+    label: 'Global Overview',
+    location: 'Global retained search',
+    cycle: '14–18 weeks',
+    conversion: '22–28%',
+    competencies: ['Enterprise transformation', 'P&L ownership', 'Board interface', 'Digital operating model'],
+    compensation: 'Base 48% · Annual incentive 22% · Equity/LTI 24% · Sign-on 6%',
+    note: 'Global mandates reward leaders who can prove enterprise scope, governance maturity, and a clear international operating proposition.',
+  },
+  {
+    id: 'europe',
+    label: 'UK & Europe (London)',
+    location: 'London · UK & Europe',
+    cycle: '16–20 weeks',
+    conversion: '18–24%',
+    competencies: ['Regulated governance', 'Cross-border integration', 'Capital discipline', 'Stakeholder stewardship'],
+    compensation: 'Base 52% · Annual incentive 24% · Equity/LTI 18% · Sign-on 6%',
+    note: 'London mandates place exceptional weight on governance, regulated complexity, and the ability to lead across jurisdictions.',
+  },
+  {
+    id: 'north-america',
+    label: 'North America (New York)',
+    location: 'New York · North America',
+    cycle: '12–16 weeks',
+    conversion: '24–32%',
+    competencies: ['Scale leadership', 'Commercial velocity', 'Capital markets fluency', 'Enterprise growth'],
+    compensation: 'Base 42% · Annual incentive 24% · Equity/LTI 28% · Sign-on 6%',
+    note: 'New York searches often prioritize speed, scale, direct commercial accountability, and a defensible record of value creation.',
+  },
+  {
+    id: 'mena',
+    label: 'Middle East (Dubai / MENA)',
+    location: 'Dubai · MENA',
+    cycle: '10–14 weeks',
+    conversion: '26–34%',
+    competencies: ['Transformation delivery', 'Regional expansion', 'Sovereign stakeholder alignment', 'Execution at pace'],
+    compensation: 'Base 45% · Annual incentive 20% · Equity/LTI 20% · Sign-on 15%',
+    note: 'MENA mandates reward leaders who can combine transformation discipline with regional market fluency and high-velocity execution.',
+  },
+  {
+    id: 'africa',
+    label: 'Africa Executive Hub (Lagos / Johannesburg)',
+    location: 'Lagos · Johannesburg',
+    cycle: '12–17 weeks',
+    conversion: '20–29%',
+    competencies: ['Market-building', 'Operational resilience', 'Infrastructure leadership', 'Multi-market execution'],
+    compensation: 'Base 50% · Annual incentive 23% · Equity/LTI 16% · Sign-on 11%',
+    note: 'African executive mandates often require leaders who can build through constraint, mobilize local ecosystems, and scale with resilience.',
+  },
+] as const
+
+const PLAYBOOKS = [
+  {
+    title: 'The 12-Second Retained Search Screening Protocol',
+    label: 'Search readiness',
+    icon: SearchCheck,
+    summary: 'A precise sequence for making mandate fit, scope, and enterprise authority immediately visible.',
+    steps: [
+      'Lead with the exact mandate problem and the leadership context required to solve it.',
+      'Establish enterprise scope: P&L, capital, workforce, geography, and stakeholder complexity.',
+      'Name three quantified outcomes that demonstrate decision authority and commercial impact.',
+      'Use retained-search taxonomy consistently across the dossier, LinkedIn, and outreach.',
+    ],
+  },
+  {
+    title: 'Structuring Board-Level P&L & EBITDA Narratives',
+    label: 'Commercial authority',
+    icon: BarChart3,
+    summary: 'Convert operating activity into a board-readable account of margin, capital, and strategic choices.',
+    steps: [
+      'State the economic model, portfolio scale, and decision rights before listing activity.',
+      'Connect each intervention to EBITDA, cash flow, margin, or capital efficiency.',
+      'Explain the trade-offs made when resources or timing were constrained.',
+      'Close with governance evidence: board reporting, risk visibility, and accountable outcomes.',
+    ],
+  },
+  {
+    title: 'Hidden Executive Market Outreach Strategy',
+    label: 'Market access',
+    icon: Target,
+    summary: 'Reach decision-makers and retained partners before a mandate becomes visible to the wider market.',
+    steps: [
+      'Define the exact leadership problem you solve and the sectors where that capability is scarce.',
+      'Build a focused map of search partners, board influencers, investors, and operating executives.',
+      'Send a concise point-of-view message anchored in one relevant outcome and market insight.',
+      'Create a disciplined follow-up cadence that adds value instead of repeating a request.',
+    ],
+  },
+  {
+    title: 'C-Suite Offer, Equity & Sign-On Leverage',
+    label: 'Total reward',
+    icon: Landmark,
+    summary: 'Protect the full economic value of an executive appointment without weakening the mandate case.',
+    steps: [
+      'Anchor the discussion in mandate scope, scarcity, and enterprise value creation.',
+      'Evaluate base, annual incentive, equity/LTI, and sign-on as distinct economic instruments.',
+      'Test vesting, performance conditions, dilution, liquidity, and forfeiture risk.',
+      'Negotiate the package as a coherent whole while protecting authority and role clarity.',
+    ],
+  },
+] as const
 
 function InsightsContent() {
-  const articles = useArticles()
-  const [filter, setFilter] = useState<Filter>('All Briefings')
-  const [selected, setSelected] = useState<ExecutiveArticle | null>(null)
   const { openBooking } = useBooking()
-
-  const filtered = useMemo(
-    () => filter === 'All Briefings' ? articles : articles.filter((article) => article.category === filter),
-    [articles, filter],
-  )
-
-  useEffect(() => {
-    if (!selected) return
-    const close = (event: KeyboardEvent) => event.key === 'Escape' && setSelected(null)
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', close)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', close)
-    }
-  }, [selected])
+  const [activeRegion, setActiveRegion] = useState(0)
+  const [openPlaybook, setOpenPlaybook] = useState<number | null>(0)
+  const region = REGIONS[activeRegion]
 
   return (
     <div className="pt-28 pb-24">
       <section className="container-x">
         <AuraReveal beat={1} variant="glide-left">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
-          Executive Briefings &amp; Insights
-        </span>
-        <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold tracking-tight text-ink md:text-5xl">
-          Intelligence for executive positioning, search, and total-reward strategy.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/75 md:text-lg">
-          Strategic perspectives on boardroom hiring, P&amp;L authority, executive search, and compensation architecture.
-        </p>
-        </AuraReveal>
-
-        <AuraReveal beat={2} variant="glide-right">
-        <div className="mt-10 flex flex-wrap gap-2" aria-label="Filter executive briefings">
-          {FILTERS.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setFilter(item)}
-              aria-pressed={filter === item}
-              className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
-                filter === item ? 'border-ink bg-ink text-white' : 'border-hairline bg-white text-charcoal/70 hover:border-ink'
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-        </AuraReveal>
-
-        <AuraStaggerGroup className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((article, index) => (
-            <AuraStaggerItem key={article.id}>
-            <motion.article
-              layout
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.05 }}
-              className="group flex min-h-[430px] flex-col overflow-hidden rounded-3xl border border-hairline bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-ink"
-            >
-              <div className="relative h-52 overflow-hidden">
-                <img
-                  src={article.coverImage}
-                  alt=""
-                  loading="lazy"
-                  onError={handleArticleImageError}
-                  className="h-full w-full object-cover grayscale-[20%] sepia-[10%] transition duration-700 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
-                <span className="absolute bottom-4 left-5 font-serif text-[11px] uppercase tracking-[0.2em] text-white/75">Executive Journal</span>
-              </div>
-              <div className="flex flex-1 flex-col p-7">
-                <div className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.14em] text-charcoal/50">
-                  <span className="font-semibold text-emerald-verify">{article.category}</span>
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap"><Clock3 size={12} /> {article.readTime}</span>
-                </div>
-                <h2 className="mt-5 font-serif text-xl font-semibold leading-snug text-ink group-hover:underline">{article.title}</h2>
-                <p className="mt-4 text-sm leading-relaxed text-charcoal/70">{article.summary}</p>
-                <button
-                  type="button"
-                  onClick={() => setSelected(article)}
-                  className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-semibold uppercase tracking-[0.14em] text-ink"
-                >
-                  Read full briefing <ArrowUpRight size={15} />
-                </button>
-              </div>
-            </motion.article>
-            </AuraStaggerItem>
-          ))}
-        </AuraStaggerGroup>
-        {filtered.length === 0 && (
-          <p className="mt-10 rounded-2xl border border-hairline bg-white p-8 text-sm text-charcoal/60">
-            No briefings are currently published in this category.
+          <p className="eyebrow">Executive market intelligence</p>
+          <h1 className="mt-4 max-w-5xl text-4xl font-semibold leading-[1.05] sm:text-6xl">
+            Search intelligence for leaders who need to move before the market opens.
+          </h1>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-charcoal/70">
+            Market benchmarks, retained-search tactics, and decision-grade frameworks for senior leaders targeting board, C-suite, and cross-border mandates.
           </p>
-        )}
-      </section>
+        </AuraReveal>
 
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="insights-dialog-title"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/75 p-4 backdrop-blur-sm"
-          >
-            <motion.article
-              initial={{ y: 24, opacity: 0, scale: 0.98 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 16, opacity: 0 }}
-              onClick={(event) => event.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
-            >
-              <button type="button" onClick={() => setSelected(null)} aria-label="Close article" className="absolute right-5 top-5 z-10 rounded-full border border-white/30 bg-ink/40 p-2 text-white backdrop-blur-sm">
-                <X size={17} />
-              </button>
-              <div className="relative h-64 overflow-hidden rounded-t-2xl">
+        <AuraReveal beat={2} variant="glide-right" className="mt-14">
+          <AuraCard className="overflow-hidden rounded-3xl bg-obsidian text-white">
+            <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
+              <div className="relative min-h-[290px] overflow-hidden border-b border-white/10 lg:border-b-0 lg:border-r">
                 <img
-                  src={selected.coverImage}
-                  alt=""
+                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"
+                  alt="Global executive financial district"
                   onError={handleArticleImageError}
-                  className="h-full w-full object-cover grayscale-[20%] sepia-[10%]"
+                  className="absolute inset-0 h-full w-full object-cover grayscale-[30%] sepia-[15%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
-                <span className="absolute bottom-5 left-7 font-serif text-xs uppercase tracking-[0.22em] text-white/70">Executive Journal</span>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-emerald-verify">Search intelligence briefing</p>
+                  <p className="mt-3 font-serif text-2xl leading-snug">Where mandate scarcity meets leadership evidence.</p>
+                </div>
               </div>
-              <div className="p-7 sm:p-10">
-                <p className="pr-12 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">
-                  {selected.category} · {selected.readTime}
-                </p>
-                <h2 id="insights-dialog-title" className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{selected.title}</h2>
-                <p className="mt-5 text-base leading-relaxed text-charcoal/70">{selected.summary}</p>
-                <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-charcoal/80">
-                  {selected.body.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              <div className="p-8 sm:p-10">
+                <div className="flex items-center gap-3">
+                  <span className="rounded-xl bg-emerald-verify/10 p-3 text-emerald-verify"><Globe2 size={21} /></span>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">Global executive search & hiring benchmarks</p>
+                    <h2 className="mt-1 text-2xl font-semibold">Choose a market to inspect the benchmark.</h2>
+                  </div>
                 </div>
-                <div className="mt-8 rounded-xl border border-emerald-verify/20 bg-emerald-verify/[0.045] p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-verify">Key takeaways</p>
-                  <ul className="mt-4 space-y-3">
-                    {selected.takeaways.map((takeaway, index) => (
-                      <li key={index} className="flex gap-3 text-sm leading-relaxed"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-verify" />{takeaway}</li>
-                    ))}
-                  </ul>
+
+                <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Executive search regions">
+                  {REGIONS.map((item, index) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeRegion === index}
+                      onClick={() => setActiveRegion(index)}
+                      className={`relative z-20 pointer-events-auto rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                        activeRegion === index
+                          ? 'border-emerald-verify bg-emerald-verify text-ink'
+                          : 'border-white/15 text-white/65 hover:border-white/45 hover:text-white'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
                 </div>
-                <ArticleReviews articleId={selected.id} />
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelected(null)
-                    openBooking()
-                  }}
-                  className="btn-primary mt-8"
+
+                <motion.div
+                  key={region.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  className="mt-8"
                 >
-                  Discuss Your Positioning <ArrowRight size={15} />
-                </button>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-verify">{region.location}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">{region.note}</p>
+                  <div className="mt-6 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2">
+                    <div className="bg-white/[0.035] p-5">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/40">Average search cycle</p>
+                      <p className="mt-2 font-serif text-2xl font-semibold">{region.cycle}</p>
+                    </div>
+                    <div className="bg-white/[0.035] p-5">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/40">Shortlist conversion</p>
+                      <p className="mt-2 font-serif text-2xl font-semibold">{region.conversion}</p>
+                    </div>
+                  </div>
+                  <div className="mt-6 grid gap-6 md:grid-cols-2">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/40">Board competencies in demand</p>
+                      <ul className="mt-3 space-y-2">
+                        {region.competencies.map((item) => (
+                          <li key={item} className="flex gap-2 text-sm text-white/70">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-verify" /> {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/40">Executive compensation mix</p>
+                      <p className="mt-3 text-sm leading-relaxed text-white/70">{region.compensation}</p>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
-            </motion.article>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+          </AuraCard>
+        </AuraReveal>
+      </section>
+
+      <section className="border-t border-hairline bg-alabaster py-24 sm:py-32">
+        <div className="container-x">
+          <AuraReveal beat={3} variant="glide-left">
+            <p className="eyebrow">Executive playbooks</p>
+            <h2 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] sm:text-5xl">
+              Tactical frameworks for the decisions that shape a mandate.
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-charcoal/70">
+              Expand each playbook to move from executive positioning to action without losing precision.
+            </p>
+          </AuraReveal>
+
+          <AuraStaggerGroup className="mt-12 grid gap-4 lg:grid-cols-2">
+            {PLAYBOOKS.map((playbook, index) => {
+              const Icon = playbook.icon
+              const open = openPlaybook === index
+              return (
+                <AuraStaggerItem key={playbook.title}>
+                  <AuraCard className={`rounded-2xl bg-white ${open ? 'border-emerald-verify/35' : ''}`}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenPlaybook(open ? null : index)}
+                      aria-expanded={open}
+                      className="relative z-20 pointer-events-auto flex w-full items-start gap-4 p-6 text-left sm:p-7"
+                    >
+                      <span className="rounded-xl bg-ink p-3 text-emerald-verify"><Icon size={21} /></span>
+                      <span className="flex-1">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-verify">{playbook.label}</span>
+                        <span className="mt-2 block font-serif text-xl font-semibold leading-snug">{playbook.title}</span>
+                        <span className="mt-3 block text-sm leading-relaxed text-charcoal/65">{playbook.summary}</span>
+                      </span>
+                      <ChevronDown size={18} className={`mt-1 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {open && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="border-t border-hairline px-6 pb-7 pt-5 sm:px-7">
+                            <ol className="space-y-4">
+                              {playbook.steps.map((step, stepIndex) => (
+                                <li key={step} className="flex gap-3 text-sm leading-relaxed text-charcoal/75">
+                                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-verify/10 text-[11px] font-bold text-emerald-verify">
+                                    {stepIndex + 1}
+                                  </span>
+                                  {step}
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </AuraCard>
+                </AuraStaggerItem>
+              )
+            })}
+          </AuraStaggerGroup>
+        </div>
+      </section>
+
+      <section className="bg-white py-24 sm:py-32">
+        <div className="container-x">
+          <AuraReveal beat={0} variant="glide-right">
+            <AuraCard className="grid overflow-hidden rounded-3xl bg-obsidian text-white lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="p-8 sm:p-12">
+                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">
+                  <BriefcaseBusiness size={15} /> From intelligence to execution
+                </div>
+                <h2 className="mt-5 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">
+                  Explore the full executive journal—or turn the strategy into your next mandate.
+                </h2>
+                <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/65">
+                  Long-form essays, editorial briefings, and published market analysis live in the Articles journal. For a confidential application of this intelligence to your own career, book a private executive audit.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link to="/articles" className="btn-primary bg-white !text-ink hover:bg-white/90">
+                    Read Full Articles <ArrowRight size={15} />
+                  </Link>
+                  <button type="button" onClick={() => openBooking()} className="btn-outline border-white/20 !bg-transparent !text-white hover:border-white/50">
+                    <ShieldCheck size={15} /> Book Private Executive Audit
+                  </button>
+                </div>
+              </div>
+              <div className="relative min-h-[300px] overflow-hidden border-t border-white/10 lg:border-l lg:border-t-0">
+                <img
+                  src="https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=1400&q=85"
+                  alt="Classic executive advisory architecture"
+                  onError={handleArticleImageError}
+                  className="absolute inset-0 h-full w-full object-cover grayscale-[30%] sepia-[14%]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/15 to-transparent" />
+                <div className="absolute bottom-6 left-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
+                  <Users size={16} className="text-emerald-verify" /> Private advisory desk
+                </div>
+              </div>
+            </AuraCard>
+          </AuraReveal>
+        </div>
+      </section>
     </div>
   )
 }

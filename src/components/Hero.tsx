@@ -4,8 +4,8 @@ import { BadgeCheck, ArrowRight, ShieldCheck } from 'lucide-react'
 import { useBooking } from '../BookingContext'
 import { caseStudies } from '../data/sampleResumes'
 
-const cards = caseStudies.map((c, index) => ({
-  template: ['CFO Dossier', 'VP Operations', 'Chief Product Officer'][index],
+const cards = caseStudies.map((c) => ({
+  id: c.id,
   person: c.name,
   name: c.roleLabel,
   score: c.atsAfter,
@@ -108,11 +108,11 @@ export default function Hero() {
                 const pose = cardPose(idx, activeIndex, isHovered)
                 return (
                   <motion.div
-                    key={c.template}
+                    key={c.id}
                     style={{ zIndex: pose.zIndex }}
                     role="button"
                     tabIndex={0}
-                    aria-label={`Bring ${c.template} resume template to the front`}
+                    aria-label={`Bring ${c.person} executive dossier to the front`}
                     aria-pressed={activeIndex === idx}
                     onClick={(event) => {
                       event.stopPropagation()
@@ -128,37 +128,43 @@ export default function Hero() {
                     transition={spring}
                     className="absolute left-1/2 top-[48%] h-[410px] w-[270px] -translate-x-1/2 -translate-y-1/2 sm:h-[430px] sm:w-[320px]"
                   >
-                    <div className={`relative z-30 h-full w-full cursor-pointer pointer-events-auto rounded-xl border bg-white p-5 text-left outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:p-6 ${
+                    <div className={`relative z-30 h-full w-full cursor-pointer pointer-events-auto rounded-xl border bg-white px-5 py-5 text-left outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:px-6 sm:py-6 ${
                       activeIndex === idx
                         ? 'border-emerald-verify/35 shadow-[0_38px_75px_-24px_rgba(10,10,10,0.38)]'
                         : 'border-hairline shadow-[0_26px_55px_-28px_rgba(10,10,10,0.32)]'
                     }`}>
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <h3 className="mt-2 text-xl font-semibold leading-tight">{c.person}</h3>
-                          <p className="mt-0.5 text-xs text-charcoal/65">{c.name}</p>
+                      <div className="flex items-start justify-between gap-3 border-b border-ink/15 pb-4">
+                        <div className="min-w-0">
+                          <h3 className="font-serif text-[22px] font-semibold leading-tight">{c.person}</h3>
+                          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal/65">{c.name}</p>
+                          <p className="mt-1 text-[9px] text-charcoal/45">{caseStudies[idx].location}</p>
                         </div>
-                        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-verify/10 px-2 py-1 text-[10px] font-bold text-emerald-verify">
+                        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-emerald-verify/20 bg-emerald-verify/[0.06] px-2 py-1 text-[9px] font-bold text-emerald-verify">
                           <BadgeCheck size={12} /> {c.score}% ATS Match
                         </span>
                       </div>
-                      <div className="mt-5 h-px w-full bg-hairline" />
-                      <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Executive Summary</p>
-                      <div className="mt-2 space-y-1.5">
-                        <div className="h-1.5 w-full rounded bg-ink/10" />
-                        <div className="h-1.5 w-11/12 rounded bg-ink/10" />
-                        <div className="h-1.5 w-4/5 rounded bg-ink/10" />
+                      <div className="mt-4">
+                        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/45">Executive Profile</p>
+                        <p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-charcoal/75">
+                          {caseStudies[idx].after.summary}
+                        </p>
                       </div>
-                      <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Selected Impact</p>
-                      <ul className="mt-3 space-y-3">
-                        {c.lines.map((l) => (
-                          <li key={l} className="flex gap-2 text-[13px] leading-snug text-charcoal">
-                            <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ink" />
-                            {l}
+                      <div className="mt-4 border-y border-hairline py-3">
+                        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/45">Board & P&L Scope</p>
+                        <p className="mt-1.5 line-clamp-2 text-[10px] leading-relaxed text-charcoal/70">
+                          {caseStudies[idx].after.boardSummary}
+                        </p>
+                      </div>
+                      <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/45">Selected Executive Impact</p>
+                      <ul className="mt-2 space-y-2">
+                        {c.lines.slice(0, 3).map((line) => (
+                          <li key={line} className="flex gap-2 text-[10px] leading-snug text-charcoal/80">
+                            <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-emerald-verify" />
+                            {line}
                           </li>
                         ))}
                       </ul>
-                      <div className="absolute inset-x-6 bottom-6">
+                      <div className="absolute inset-x-6 bottom-5">
                         <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
                           <motion.div
                             className="h-full rounded-full bg-emerald-verify"
@@ -175,28 +181,6 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          <div className="relative z-30 mt-3 flex flex-wrap justify-center gap-2 pointer-events-auto" aria-label="Resume template switcher">
-            {cards.map((card, idx) => (
-              <button
-                key={card.template}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-pressed={activeIndex === idx}
-                className={`relative z-30 pointer-events-auto overflow-hidden rounded-full border px-4 py-2 text-xs font-semibold transition ${
-                  activeIndex === idx ? 'border-ink text-white' : 'border-hairline bg-white text-charcoal hover:border-ink'
-                }`}
-              >
-                {activeIndex === idx && (
-                  <motion.span
-                    layoutId="activeHeroPill"
-                    className="absolute inset-0 rounded-full bg-ink"
-                    transition={spring}
-                  />
-                )}
-                <span className="relative z-10">{card.template}</span>
-              </button>
-            ))}
-          </div>
         </div>
       </div>
     </section>

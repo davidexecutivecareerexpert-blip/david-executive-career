@@ -27,6 +27,26 @@ export default function Home() {
     { id: 'faq', content: <AuraReveal beat={3} variant="glide-left"><FAQ limit={4} /></AuraReveal> },
     { id: 'concierge', ctaInline: true, content: <AuraReveal beat={0} variant="glide-right"><HomeConciergeBanner config={page.sections.concierge} /></AuraReveal> },
     {
+      id: 'case-highlights',
+      content: (
+        <AuraReveal beat={1} variant="glide-left">
+          <section className="container-x py-12 md:py-16">
+            <div className="rounded-3xl border border-hairline bg-white p-8 md:p-12">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+                {page.sections['case-highlights']?.eyebrow || 'Proven career transformation'}
+              </span>
+              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+                {page.sections['case-highlights']?.heading || 'Documented executive impact across global markets.'}
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/75">
+                {page.sections['case-highlights']?.body || 'Rigorous evidence engineered for board-level evaluation and executive search committees.'}
+              </p>
+            </div>
+          </section>
+        </AuraReveal>
+      ),
+    },
+    {
       id: 'confidentiality',
       content: (
         <AuraReveal beat={0} variant="glide-right">

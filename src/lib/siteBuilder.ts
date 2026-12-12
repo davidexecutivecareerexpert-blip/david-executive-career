@@ -23,6 +23,14 @@ export interface SiteBuilderSectionConfig {
   ctaIntent?: string
   showInteractive?: boolean
 }
+export interface CustomSectionPayload {
+  sectionId: string
+  heading?: string
+  body?: string
+  ctaText?: string
+  markup?: string
+}
+
 export interface BuilderSectionItem extends Pick<SiteBuilderSectionConfig, 'visible' | 'heading' | 'ctaText'> {
   id: string
   label: string
@@ -87,6 +95,17 @@ export const SITE_BUILDER_PAGES: Record<SiteBuilderPageId, { label: string; sect
           ctaText: 'Start Your Executive Audit',
           ctaTarget: 'consultation',
           ctaIntent: 'Executive career audit',
+        },
+      }),
+      section('case-highlights', 'Case highlights & evidence', {
+        copyEditable: true,
+        defaults: {
+          eyebrow: 'Proven career transformation',
+          heading: 'Documented executive impact across global markets.',
+          body: 'Rigorous evidence engineered for board-level evaluation and executive search committees.',
+          ctaText: 'Review Transformation Proof',
+          ctaTarget: '/transformations',
+          ctaIntent: 'View case studies',
         },
       }),
       section('confidentiality', 'Confidentiality assurance'),

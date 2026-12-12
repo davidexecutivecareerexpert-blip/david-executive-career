@@ -1,11 +1,16 @@
-import { useState } from 'react'
-import { Check, RotateCcw, Shield, Globe, Mail, Sliders } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { CalendarClock, Check, RotateCcw, Shield, Globe, Mail, Newspaper, Sliders } from 'lucide-react'
 import { DEFAULT_SETTINGS, useSiteSettings } from '../../lib/siteSettings'
+import { publishNextScheduledArticle } from '../../lib/autoArticleEngine'
 
 export default function SettingsTab() {
   const { settings, updateSettings } = useSiteSettings()
   const [form, setForm] = useState(settings)
   const [saved, setSaved] = useState(false)
+  const [publishing, setPublishing] = useState(false)
+  const [publishMessage, setPublishMessage] = useState('')
+
+  useEffect(() => setForm(settings), [settings])
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault()
@@ -20,6 +25,35 @@ export default function SettingsTab() {
     setSaved(true)
     setTimeout(() => setSaved(false), 2500)
   }
+
+  const publishNow = async () => {
+    setPublishing(true)
+    setPublishMessage('')
+    updateSettings({
+      autoPublishConfig: {
+        ...form.autoPublishConfig,
+        enabled: form.autoPublishConfig.enabled,
+      },
+    })
+    try {
+      const article = await publishNextScheduledArticle(form.autoPublishConfig.focusCategory)
+      setPublishMessage(article ? `"${article.title}" published live.` : 'Every briefing in this focus is already published.')
+    } catch (error) {
+      setPublishMessage(error instanceof Error ? error.message : 'Unable to publish the next briefing.')
+    } finally {
+      setPublishing(false)
+    }
+  }
+
+  const lastPublished = form.autoPublishConfig.lastAutoPublishedAt
+    ? new Date(form.autoPublishConfig.lastAutoPublishedAt).toLocaleString()
+    : 'Not published yet'
+  const nextScheduled = form.autoPublishConfig.lastAutoPublishedAt
+    ? new Date(
+        new Date(form.autoPublishConfig.lastAutoPublishedAt).getTime()
+          + form.autoPublishConfig.intervalDays * 24 * 60 * 60 * 1000,
+      ).toLocaleDateString()
+    : 'Ready now'
 
   return (
     <form onSubmit={handleSave} className="space-y-8">
@@ -141,7 +175,105 @@ export default function SettingsTab() {
         </div>
       </div>
 
-      {/* 3. Hero Copy & Security */}
+      {/* 3. Automated Article Publishing */}
+      <div className="rounded-2xl border border-hairline bg-white p-6">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal/55">
+          <Newspaper size={14} /> Automated Article Publishing
+        </div>
+        <div className="mt-1 flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h3 className="font-serif text-xl font-semibold text-ink">Executive Briefing Engine</h3>
+            <p className="mt-1 text-sm text-charcoal/70">Publishes authoritative executive career briefings every 2–3 days.</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={form.autoPublishConfig.enabled}
+            onClick={() =>
+              setForm({
+                ...form,
+                autoPublishConfig: {
+                  ...form.autoPublishConfig,
+                  enabled: !form.autoPublishConfig.enabled,
+                },
+              })
+            }
+            className={`relative h-7 w-12 rounded-full transition ${form.autoPublishConfig.enabled ? 'bg-emerald-verify' : 'bg-charcoal/25'}`}
+          >
+            <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition ${form.autoPublishConfig.enabled ? 'left-6' : 'left-1'}`} />
+            <span className="sr-only">{form.autoPublishConfig.enabled ? 'Pause automated publishing' : 'Enable automated publishing'}</span>
+          </button>
+        </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
+            Publishing cadence
+            <select
+              value={form.autoPublishConfig.intervalDays}
+              onChange={(event) =>
+                setForm({
+                  ...form,
+                  autoPublishConfig: {
+                    ...form.autoPublishConfig,
+                    intervalDays: Number(event.target.value) as 2 | 3,
+                  },
+                })
+              }
+              className="mt-1.5 w-full rounded-xl border border-hairline bg-alabaster/50 px-4 py-2.5 text-sm normal-case tracking-normal text-ink focus:border-ink focus:bg-white focus:outline-none"
+            >
+              <option value={2}>Every 2 Days</option>
+              <option value={3}>Every 3 Days</option>
+            </select>
+          </label>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
+            Editorial topic focus
+            <select
+              value={form.autoPublishConfig.focusCategory}
+              onChange={(event) =>
+                setForm({
+                  ...form,
+                  autoPublishConfig: {
+                    ...form.autoPublishConfig,
+                    focusCategory: event.target.value as typeof form.autoPublishConfig.focusCategory,
+                  },
+                })
+              }
+              className="mt-1.5 w-full rounded-xl border border-hairline bg-alabaster/50 px-4 py-2.5 text-sm normal-case tracking-normal text-ink focus:border-ink focus:bg-white focus:outline-none"
+            >
+              <option value="All">All Executive Topics</option>
+              <option value="C-Suite Positioning">C-Suite Positioning</option>
+              <option value="Executive Search">Executive Search</option>
+              <option value="Board & Compensation">Board &amp; Compensation</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="mt-5 grid gap-3 rounded-xl bg-alabaster p-4 sm:grid-cols-2">
+          <div className="flex gap-3">
+            <CalendarClock size={17} className="mt-0.5 shrink-0 text-emerald-verify" />
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-charcoal/50">Last published</p>
+              <p className="mt-1 text-sm font-medium text-ink">{lastPublished}</p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <CalendarClock size={17} className="mt-0.5 shrink-0 text-emerald-verify" />
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-charcoal/50">Next scheduled</p>
+              <p className="mt-1 text-sm font-medium text-ink">{form.autoPublishConfig.enabled ? nextScheduled : 'Paused'}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button type="button" disabled={publishing} onClick={() => void publishNow()} className="btn-primary disabled:opacity-60">
+            <Newspaper size={15} /> {publishing ? 'Publishing…' : 'Publish Next Briefing Now'}
+          </button>
+          {publishMessage && <p role="status" className="text-xs font-medium text-charcoal/65">{publishMessage}</p>}
+        </div>
+      </div>
+
+      {/* 4. Hero Copy & Security */}
       <div className="rounded-2xl border border-hairline bg-white p-6">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal/55">
           <Sliders size={14} /> Brand Copy &amp; Security

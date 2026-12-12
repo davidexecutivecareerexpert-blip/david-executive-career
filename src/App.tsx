@@ -7,6 +7,7 @@ import AboutPage from './pages/AboutPage'
 import InsightsPage from './pages/InsightsPage'
 import ArticlesPage from './pages/ArticlesPage'
 import BookPage from './pages/BookPage'
+import { checkAndRunAutoPublish } from './lib/autoArticleEngine'
 
 const Admin = lazy(() => import('./pages/Admin'))
 
@@ -19,6 +20,10 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  useEffect(() => {
+    void checkAndRunAutoPublish()
+  }, [])
+
   return (
     <>
       <ScrollToTop />

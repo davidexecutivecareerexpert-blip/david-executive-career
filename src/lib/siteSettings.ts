@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { AutoPublishConfig } from './autoArticleEngine'
 
 export interface SiteSettings {
   availabilityStatus: 'accepting' | 'waitlist'
@@ -9,6 +10,7 @@ export interface SiteSettings {
   heroHeadline: string
   heroSubheadline: string
   adminPasscode: string
+  autoPublishConfig: AutoPublishConfig
 }
 
 const STORAGE_KEY = 'dec_site_settings_v1'
@@ -23,6 +25,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   heroSubheadline:
     'We transform career histories for Directors, VPs, and C-Suite leaders into high-impact, ATS-proof executive narratives that land interviews at top global firms.',
   adminPasscode: 'david-admin-preview',
+  autoPublishConfig: {
+    enabled: false,
+    intervalDays: 3,
+    focusCategory: 'All',
+    lastAutoPublishedAt: '',
+  },
 }
 
 export function getSiteSettings(): SiteSettings {

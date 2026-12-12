@@ -6,6 +6,7 @@ import {
   useArticles,
   type ExecutiveArticle,
 } from '../../lib/articlesStore'
+import { useSiteSettings } from '../../lib/siteSettings'
 
 const CATEGORIES: ExecutiveArticle['category'][] = [
   'C-Suite Positioning',
@@ -29,6 +30,7 @@ const inputClass = 'mt-1.5 w-full rounded-xl border border-hairline bg-white px-
 
 export default function ArticlesTab() {
   const articles = useArticles()
+  const { settings } = useSiteSettings()
   const [selectedId, setSelectedId] = useState<string | null>(DEFAULT_ARTICLES[0].id)
   const [draft, setDraft] = useState<ExecutiveArticle>(DEFAULT_ARTICLES[0])
   const [busy, setBusy] = useState(false)
@@ -121,6 +123,34 @@ export default function ArticlesTab() {
         <button type="button" onClick={startNew} className="btn-primary">
           <Plus size={15} /> New Article
         </button>
+      </div>
+
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-white px-5 py-4 text-sm shadow-sm">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal/50">Automated briefing engine</p>
+          <p className="mt-1 font-medium text-ink">
+            {settings.autoPublishConfig.enabled
+              ? `Active · every ${settings.autoPublishConfig.intervalDays} days · ${settings.autoPublishConfig.focusCategory}`
+              : 'Paused'}
+          </p>
+        </div>
+        <div className="text-right text-xs text-charcoal/55">
+          <p>
+            {settings.autoPublishConfig.lastAutoPublishedAt
+              ? `Last published ${new Date(settings.autoPublishConfig.lastAutoPublishedAt).toLocaleString()}`
+              : 'No automated briefing published yet'}
+          </p>
+          <p className="mt-1">
+            {settings.autoPublishConfig.enabled
+              ? `Next scheduled ${settings.autoPublishConfig.lastAutoPublishedAt
+                  ? new Date(
+                      new Date(settings.autoPublishConfig.lastAutoPublishedAt).getTime()
+                        + settings.autoPublishConfig.intervalDays * 24 * 60 * 60 * 1000,
+                    ).toLocaleDateString()
+                  : 'now'}`
+              : 'Scheduler paused'}
+          </p>
+        </div>
       </div>
 
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(380px,0.82fr)]">

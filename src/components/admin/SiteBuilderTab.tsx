@@ -1451,10 +1451,38 @@ export default function SiteBuilderTab() {
                                 <option value="split-dossier">Split Dossier (Hero + Side Deliverables)</option>
                               </select>
                             </div>
-                            <div>
-                              <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
-                                Focus Page Bullet Points (1 per line)
-                              </label>
+                            {/* Focus Bullet Order & Reset Controls */}
+                            <div className="space-y-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
+                                  Focus Page Bullet Points (1 per line)
+                                </label>
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      updateSection(def.id, {
+                                        focusDeliverables: [
+                                          'Board-ready executive narrative',
+                                          'Compensation & equity benchmarking',
+                                          '90-day leadership onboarding roadmap',
+                                        ],
+                                      })
+                                    }
+                                    className="rounded border border-hairline bg-white px-2 py-0.5 text-[11px] font-medium text-charcoal/80 hover:border-ink hover:text-ink"
+                                  >
+                                    Reset Defaults
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={(sectionData.focusDeliverables ?? []).length === 0}
+                                    onClick={() => updateSection(def.id, { focusDeliverables: [] })}
+                                    className="rounded border border-hairline bg-white px-2 py-0.5 text-[11px] font-medium text-charcoal/70 hover:border-red-300 hover:text-red-700 disabled:opacity-40"
+                                  >
+                                    Clear
+                                  </button>
+                                </div>
+                              </div>
                               <textarea
                                 rows={3}
                                 value={(sectionData.focusDeliverables ?? []).join('\n')}
@@ -1466,8 +1494,56 @@ export default function SiteBuilderTab() {
                                   })
                                 }
                                 placeholder={"Board-ready executive narrative\nCompensation & equity benchmarking\n90-day leadership onboarding roadmap"}
-                                className={`mt-1.5 ${inputStyle}`}
+                                className={`${inputStyle}`}
                               />
+                              {(sectionData.focusDeliverables ?? []).filter((b) => b.trim().length > 0).length > 0 && (
+                                <div className="space-y-1 pt-1">
+                                  {(sectionData.focusDeliverables ?? [])
+                                    .map((raw, rawIndex) => ({ raw, rawIndex }))
+                                    .filter(({ raw }) => raw.trim().length > 0)
+                                    .map(({ raw, rawIndex }, displayIdx, arr) => (
+                                      <div
+                                        key={`${rawIndex}-${raw}`}
+                                        className="flex items-center justify-between gap-2 rounded border border-hairline/80 bg-white px-2.5 py-1 text-xs text-ink"
+                                      >
+                                        <span className="truncate">
+                                          <strong className="mr-1.5 text-charcoal/60">{displayIdx + 1}.</strong>
+                                          {raw}
+                                        </span>
+                                        <div className="flex shrink-0 items-center gap-1">
+                                          <button
+                                            type="button"
+                                            disabled={displayIdx === 0}
+                                            onClick={() => {
+                                              const next = [...(sectionData.focusDeliverables ?? [])]
+                                              const prevIdx = arr[displayIdx - 1].rawIndex
+                                              ;[next[prevIdx], next[rawIndex]] = [next[rawIndex], next[prevIdx]]
+                                              updateSection(def.id, { focusDeliverables: next })
+                                            }}
+                                            title="Move bullet up"
+                                            className="rounded border border-hairline px-1.5 py-0.5 text-[11px] text-charcoal/75 hover:bg-alabaster disabled:opacity-35"
+                                          >
+                                            ↑
+                                          </button>
+                                          <button
+                                            type="button"
+                                            disabled={displayIdx === arr.length - 1}
+                                            onClick={() => {
+                                              const next = [...(sectionData.focusDeliverables ?? [])]
+                                              const nextIdx = arr[displayIdx + 1].rawIndex
+                                              ;[next[rawIndex], next[nextIdx]] = [next[nextIdx], next[rawIndex]]
+                                              updateSection(def.id, { focusDeliverables: next })
+                                            }}
+                                            title="Move bullet down"
+                                            className="rounded border border-hairline px-1.5 py-0.5 text-[11px] text-charcoal/75 hover:bg-alabaster disabled:opacity-35"
+                                          >
+                                            ↓
+                                          </button>
+                                        </div>
+                                      </div>
+                                    ))}
+                                </div>
+                              )}
                             </div>
                           </div>
                           {/* Live Focus Preview */}

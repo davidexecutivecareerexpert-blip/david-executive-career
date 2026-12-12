@@ -70,7 +70,7 @@ export default function Footer() {
               style={{ filter: 'drop-shadow(0 0 14px rgba(16,185,129,0.24))' }}
               className="inline-block origin-left"
             >
-              <Logo className="h-12 brightness-0 invert" />
+              <Logo className="h-12 brightness-0 invert" animateInterval />
             </motion.div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
               Global executive resume architecture and career positioning for Directors, Vice Presidents, and C-Suite leaders.

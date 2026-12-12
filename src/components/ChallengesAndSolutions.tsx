@@ -72,7 +72,7 @@ export default function ChallengesAndSolutions() {
     setExpanded(allExpanded ? new Set() : new Set(CHALLENGES.map(({ number }) => number)))
 
   return (
-    <section className="border-t border-hairline bg-alabaster py-24 sm:py-32">
+    <section className="border-t border-hairline bg-alabaster py-12 md:py-16">
       <div className="container-x">
         <AuraReveal beat={1} variant="glide-left" className="mx-auto max-w-4xl text-center">
           <p className="eyebrow">Executive diagnostic</p>

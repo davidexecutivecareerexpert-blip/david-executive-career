@@ -60,7 +60,7 @@ export default function ExecutiveOrbitDial() {
     setActive((current) => (current + direction + STAGES.length) % STAGES.length)
 
   return (
-    <section className="border-t border-hairline bg-obsidian py-24 text-white sm:py-32">
+    <section className="border-t border-hairline bg-obsidian py-12 text-white md:py-16">
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow text-white/45">The executive positioning system</p>
@@ -72,7 +72,7 @@ export default function ExecutiveOrbitDial() {
           </p>
         </div>
 
-        <div className="mt-16 grid items-center gap-14 lg:grid-cols-[0.88fr_1.12fr]">
+        <div className="mt-8 grid items-center gap-8 md:mt-10 lg:grid-cols-[0.88fr_1.12fr]">
           <div className="relative z-20 pointer-events-auto mx-auto flex w-full max-w-[470px] flex-col items-center">
             <div className="relative h-[340px] w-[340px] sm:h-[380px] sm:w-[380px]">
               <div className="absolute inset-[-18px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.16),rgba(16,185,129,0.04)_42%,transparent_68%)] blur-xl" />

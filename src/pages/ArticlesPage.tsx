@@ -41,7 +41,7 @@ function ArticlesContent() {
   }, [selected])
 
   return (
-    <div className="pt-28 pb-24">
+    <div className="pt-24 pb-12 md:pt-28 md:pb-16">
       <section className="container-x">
         <AuraReveal beat={1} variant="glide-left">
         <div className="max-w-4xl">
@@ -56,7 +56,7 @@ function ArticlesContent() {
         </AuraReveal>
 
         {featured && (
-          <AuraReveal beat={2} variant="glide-right" className="mt-14">
+          <AuraReveal beat={2} variant="glide-right" className="mt-8 md:mt-10">
           <AuraCard className="overflow-hidden rounded-3xl bg-obsidian text-white shadow-[0_35px_90px_-55px_rgba(10,10,10,0.65)]">
           <article>
             <div className="grid lg:grid-cols-[0.72fr_1.15fr_0.78fr]">
@@ -100,7 +100,7 @@ function ArticlesContent() {
         )}
 
         <AuraReveal beat={3} variant="glide-left">
-        <div className="mt-16 flex flex-wrap gap-2" aria-label="Filter articles">
+        <div className="mt-8 flex flex-wrap gap-2 md:mt-10" aria-label="Filter articles">
           {FILTERS.map((item) => (
             <button
               key={item}
@@ -165,7 +165,7 @@ function ArticlesContent() {
         )}
 
         <AuraReveal beat={0} variant="glide-right">
-        <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-hairline bg-white p-8 sm:flex-row sm:items-center sm:p-10">
+        <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl border border-hairline bg-white p-8 sm:flex-row sm:items-center sm:p-10 md:mt-10">
           <div className="max-w-2xl">
             <p className="eyebrow">Private executive consultation</p>
             <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">Turn the strategy into your next career move.</h2>

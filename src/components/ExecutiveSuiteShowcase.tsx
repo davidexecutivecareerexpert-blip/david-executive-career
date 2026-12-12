@@ -11,7 +11,7 @@ export default function ExecutiveSuiteShowcase() {
   const { openBooking } = useBooking()
 
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-12 md:py-16">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>

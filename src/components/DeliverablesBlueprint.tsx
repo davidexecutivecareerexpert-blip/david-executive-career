@@ -37,7 +37,7 @@ const DELIVERABLES = [
 
 export default function DeliverablesBlueprint() {
   return (
-    <section className="border-t border-hairline bg-obsidian py-24 text-white sm:py-32">
+    <section className="border-t border-hairline bg-obsidian py-12 text-white md:py-16">
       <div className="container-x">
         <Reveal className="max-w-3xl">
           <p className="eyebrow text-white/55">Executive advisory blueprint</p>
@@ -47,7 +47,7 @@ export default function DeliverablesBlueprint() {
           </p>
         </Reveal>
 
-        <AuraStaggerGroup className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 md:grid-cols-2 lg:grid-cols-5">
+        <AuraStaggerGroup className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 md:mt-10 md:grid-cols-2 lg:grid-cols-5">
           {DELIVERABLES.map(({ number, title, description, Icon }) => (
             <AuraStaggerItem key={title} className="h-full">
               <AuraCard className="flex h-full min-h-[330px] flex-col rounded-xl bg-obsidian p-6 sm:p-7">

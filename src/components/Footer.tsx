@@ -55,7 +55,7 @@ export default function Footer() {
       </motion.svg>
 
       <div className="container-x relative py-16 sm:py-20">
-        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="grid gap-6 md:gap-8 md:grid-cols-[1.3fr_1fr_1fr]">
           <motion.div {...reveal}>
             <motion.div
               initial={{ opacity: 0, x: -18, scale: 0.94, rotateY: 8 }}
@@ -139,7 +139,7 @@ export default function Footer() {
         <motion.div
           {...reveal}
           transition={{ ...reveal.transition, delay: 0.3 }}
-          className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40"
+          className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40 md:mt-10"
         >
           <p>© {new Date().getFullYear()} David Executive Career. All rights reserved. Strict NDA Protected.</p>
           <div className="flex flex-wrap items-center gap-4">

@@ -5,14 +5,14 @@ export default function PrivacyPage() {
   return (
     <PageShell>
       <SeoHead title="Privacy & Confidentiality | David Executive Career" description="How David Executive Career protects executive career information and confidential documents." path="/privacy" />
-      <div className="pt-28 pb-24">
+      <div className="pt-24 pb-12 md:pt-28 md:pb-16">
         <section className="container-x max-w-4xl">
           <p className="eyebrow">Legal & confidentiality</p>
           <h1 className="mt-4 text-4xl font-semibold sm:text-5xl">Executive Privacy & Confidentiality</h1>
           <p className="mt-5 text-lg leading-relaxed text-charcoal/70">
             Confidentiality is a core advisory standard. This policy explains how personal career information is handled when you request an executive consultation or submit a dossier.
           </p>
-          <div className="mt-12 space-y-8 rounded-3xl border border-hairline bg-white p-8 sm:p-10">
+          <div className="mt-8 space-y-8 rounded-3xl border border-hairline bg-white p-8 sm:p-10 md:mt-10">
             <section>
               <h2 className="text-2xl font-semibold">Strict executive confidentiality</h2>
               <p className="mt-3 text-sm leading-relaxed text-charcoal/70">

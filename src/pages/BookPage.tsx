@@ -17,7 +17,7 @@ function BookContent() {
   const { settings } = useSiteSettings()
 
   return (
-    <div className="pt-28 pb-24">
+    <div className="pt-24 pb-12 md:pt-28 md:pb-16">
       <section className="container-x">
         <div className="grid items-start gap-10 lg:grid-cols-[0.72fr_1.28fr]">
           <AuraReveal beat={1} variant="glide-left" className="lg:sticky lg:top-28">

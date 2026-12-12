@@ -32,7 +32,7 @@ const PILLARS = [
 
 export default function ExecutiveEdgeSection() {
   return (
-    <section className="border-t border-hairline bg-white py-24 sm:py-32">
+    <section className="border-t border-hairline bg-white py-12 md:py-16">
       <div className="container-x">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">The executive edge</p>
@@ -44,7 +44,7 @@ export default function ExecutiveEdgeSection() {
           </p>
         </Reveal>
 
-        <Reveal className="mt-14">
+        <Reveal className="mt-8 md:mt-10">
           <AuraCard className="grid overflow-hidden rounded-2xl bg-obsidian text-white lg:grid-cols-[0.72fr_1.28fr]">
             <div className="relative min-h-[240px] overflow-hidden">
               <img

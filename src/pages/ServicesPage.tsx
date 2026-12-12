@@ -13,9 +13,9 @@ export default function ServicesPage() {
   return (
     <PageShell>
       <SeoHead title="Executive Advisory & Process | David Executive Career" description="Bespoke executive career architecture, positioning, and advisory methodology." path="/services" />
-      <div className="pt-28">
+      <div className="pt-24 pb-12 md:pt-28 md:pb-16">
         <AuraReveal beat={1} variant="glide-left">
-        <section className="container-x pb-6">
+        <section className="container-x">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
             Advisory &amp; Methodology
           </span>

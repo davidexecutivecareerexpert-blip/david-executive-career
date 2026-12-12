@@ -40,7 +40,7 @@ export default function SearchIntelligenceSection() {
   const ActiveIcon = pillar.Icon
 
   return (
-    <section className="border-t border-hairline bg-alabaster py-24 sm:py-32">
+    <section className="border-t border-hairline bg-alabaster py-12 md:py-16">
       <div className="container-x">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">Search intelligence</p>
@@ -52,7 +52,7 @@ export default function SearchIntelligenceSection() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
+        <div className="mt-8 grid gap-6 md:mt-10 md:gap-8 lg:grid-cols-[0.78fr_1.22fr]">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {PILLARS.map(({ title, Icon }, index) => (
               <button

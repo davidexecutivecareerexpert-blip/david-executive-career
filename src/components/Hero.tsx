@@ -42,9 +42,9 @@ export default function Hero() {
     setOrder((o) => [idx, ...o.filter((i) => i !== idx)])
 
   return (
-    <section id="top" className="relative overflow-hidden pt-28 sm:pt-32">
+    <section id="top" className="relative overflow-hidden pt-24 pb-12 md:pt-28 md:pb-16">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_75%_30%,rgba(17,24,39,0.06),transparent_70%)]" />
-      <div className="container-x grid items-center gap-14 pb-20 lg:grid-cols-2 lg:pb-28">
+      <div className="container-x grid items-center gap-8 lg:grid-cols-2">
         <div>
           <motion.span
             initial={{ opacity: 0, y: 12 }}

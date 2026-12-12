@@ -20,7 +20,7 @@ function Counter({ to, prefix = '', suffix = '', format }: { to: number; prefix?
 export default function Metrics() {
   const metrics = useContent('metrics')
   return (
-    <section className="bg-alabaster py-24 sm:py-32">
+    <section className="bg-alabaster py-12 md:py-16">
       <div className="container-x">
         <Reveal className="max-w-3xl">
           <p className="eyebrow">Executive impact</p>
@@ -35,7 +35,7 @@ export default function Metrics() {
           </p>
         </Reveal>
 
-        <AuraStaggerGroup className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-3">
+        <AuraStaggerGroup className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:mt-10 md:grid-cols-3">
           {metrics.map((m, i) => (
             <AuraStaggerItem key={m.id} className="h-full">
               <div className={`flex h-full min-h-[260px] flex-col justify-between p-8 sm:p-10 ${i === 1 ? 'bg-obsidian text-white' : 'bg-white'}`}>

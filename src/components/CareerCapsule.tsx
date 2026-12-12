@@ -21,7 +21,7 @@ export default function CareerCapsule() {
   const pick = (id: string) => { setSel(id); setRun((r) => r + 1) }
 
   return (
-    <section id="packages" className="border-t border-hairline bg-white py-24 sm:py-32">
+    <section id="packages" className="border-t border-hairline bg-white py-12 md:py-16">
       <div className="container-x">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">Executive Career Capsule</p>
@@ -29,7 +29,7 @@ export default function CareerCapsule() {
           <p className="mt-5 text-charcoal/75">Every engagement is custom. Packages are available by consultation only.</p>
         </Reveal>
 
-        <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+        <div className="mt-8 grid items-center gap-6 md:mt-10 md:gap-8 lg:grid-cols-[1fr_1.1fr]">
           <div className="space-y-3" role="radiogroup" aria-label="Engagement tier">
             {TIERS.map((t) => (
               <button

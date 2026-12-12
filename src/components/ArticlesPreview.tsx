@@ -36,7 +36,7 @@ export default function ArticlesPreview({
   }, [selected])
 
   return (
-    <section className="border-t border-hairline bg-obsidian py-24 text-white sm:py-32">
+    <section className="border-t border-hairline bg-obsidian py-12 text-white md:py-16">
       <div className="container-x">
         <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-3xl">

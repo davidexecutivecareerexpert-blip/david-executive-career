@@ -8,14 +8,14 @@ const SHOW_SAMPLE_NOTICE = false
 export default function Wins() {
   const wins = useContent('testimonials')
   return (
-    <section id="wins" className="border-t border-hairline bg-alabaster py-24 sm:py-32">
+    <section id="wins" className="border-t border-hairline bg-alabaster py-12 md:py-16">
       <div className="container-x">
         <Reveal className="max-w-3xl">
           <p className="eyebrow">NDA-protected client wins</p>
           <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">Leaders who moved up, and where they landed.</h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-2 md:gap-8">
           {wins.map((w, i) => (
             <Reveal key={w.id} delay={(i % 2) * 0.1}>
               <figure className="flex h-full flex-col justify-between rounded-2xl border border-hairline bg-white p-8">

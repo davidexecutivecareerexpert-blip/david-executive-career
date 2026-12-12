@@ -30,9 +30,9 @@ const COMPONENTS = [
 
 export default function NegotiationLeverageSection() {
   return (
-    <section className="border-t border-hairline bg-white py-24 sm:py-32">
+    <section className="border-t border-hairline bg-white py-12 md:py-16">
       <div className="container-x">
-        <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
+        <div className="grid gap-6 md:gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
           <Reveal className="lg:sticky lg:top-28">
             <p className="eyebrow">Compensation leverage</p>
             <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">Position the mandate. Then negotiate the full value.</h2>

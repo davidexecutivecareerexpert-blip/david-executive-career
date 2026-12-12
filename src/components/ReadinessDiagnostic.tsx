@@ -76,7 +76,7 @@ export default function ReadinessDiagnostic() {
   const active = QUESTIONS[step]
 
   return (
-    <section id="diagnostic" className="py-20 md:py-28">
+    <section id="diagnostic" className="py-12 md:py-16">
       <div className="container-x">
         <div className="mx-auto max-w-4xl rounded-3xl border border-hairline bg-white/95 p-6 shadow-sm backdrop-blur-sm md:p-12">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-6">

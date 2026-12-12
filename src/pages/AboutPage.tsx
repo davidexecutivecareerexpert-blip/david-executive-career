@@ -30,10 +30,10 @@ function AboutContent() {
   const { openBooking } = useBooking()
 
   return (
-    <div className="pt-28">
+    <div className="pt-24 pb-12 md:pt-28 md:pb-16">
       <AuraReveal beat={1} variant="glide-left">
-      <section className="container-x pb-12">
-        <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+      <section className="container-x">
+        <div className="grid items-start gap-6 md:gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <AuraCard className="rounded-3xl bg-white p-8 shadow-sm">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -112,7 +112,7 @@ function AboutContent() {
           </motion.div>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-8 md:mt-10">
           <ConfidentialityBadge />
         </div>
       </section>

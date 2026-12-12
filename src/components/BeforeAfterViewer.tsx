@@ -90,14 +90,14 @@ export default function BeforeAfterViewer() {
   const ActiveIcon = activePin ? KIND[activePin.kind].Icon : Search
 
   return (
-    <section id="transformations" className="border-t border-hairline bg-white py-24 sm:py-32">
+    <section id="transformations" className="border-t border-hairline bg-white py-12 md:py-16">
       <div className="container-x">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">Transformations</p>
           <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">See the same career, rewritten for the boardroom.</h2>
         </Reveal>
 
-        <div className="mt-12 flex flex-col items-center gap-5">
+        <div className="mt-8 flex flex-col items-center gap-5 md:mt-10">
           <div role="tablist" aria-label="Resume template" className="relative z-30 pointer-events-auto inline-flex flex-wrap justify-center rounded-full border border-hairline bg-alabaster p-1">
             {caseStudies.map((c) => (
               <button
@@ -131,7 +131,7 @@ export default function BeforeAfterViewer() {
           </div>
         </div>
 
-        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <div className="mt-8 grid items-start gap-6 md:mt-10 md:gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div className="relative z-30 pointer-events-auto mx-auto w-full max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div

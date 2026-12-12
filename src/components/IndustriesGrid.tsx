@@ -36,7 +36,7 @@ const SECTORS = [
 
 export default function IndustriesGrid() {
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-12 md:py-16">
       <div className="container-x">
         <div className="max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
@@ -50,7 +50,7 @@ export default function IndustriesGrid() {
           </p>
         </div>
 
-        <AuraStaggerGroup className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+        <AuraStaggerGroup className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline md:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {SECTORS.map((s) => {
             const Icon = s.icon
             return (

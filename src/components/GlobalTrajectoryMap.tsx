@@ -14,7 +14,7 @@ const HUBS = [
 
 export default function GlobalTrajectoryMap() {
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-12 md:py-16">
       <div className="container-x">
         <div className="rounded-3xl border border-hairline bg-ink p-8 text-white shadow-xl md:p-12">
           <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-8">

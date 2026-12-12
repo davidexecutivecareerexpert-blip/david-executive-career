@@ -31,7 +31,7 @@ export default function Home() {
       <AuraReveal beat={3} variant="glide-left"><ExecutiveEdgeSection /></AuraReveal>
       <AuraReveal beat={0} variant="glide-right"><BeforeAfterViewer /></AuraReveal>
       <AuraReveal beat={1} variant="glide-left">
-        <section className="container-x pb-24">
+        <section className="container-x pb-12 md:pb-16">
           <DossierLeadMagnet />
         </section>
       </AuraReveal>
@@ -48,7 +48,7 @@ export default function Home() {
       <AuraReveal beat={2} variant="glide-right"><ArticlesPreview /></AuraReveal>
       <AuraReveal beat={3} variant="glide-left"><FAQ /></AuraReveal>
       <AuraReveal beat={0} variant="glide-right">
-        <section className="container-x pb-20">
+        <section className="container-x pb-12 md:pb-16">
           <ConfidentialityBadge />
         </section>
       </AuraReveal>

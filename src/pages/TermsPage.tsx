@@ -5,14 +5,14 @@ export default function TermsPage() {
   return (
     <PageShell>
       <SeoHead title="Terms of Advisory Engagement | David Executive Career" description="Terms governing executive career advisory engagements and final document ownership." path="/terms" />
-      <div className="pt-28 pb-24">
+      <div className="pt-24 pb-12 md:pt-28 md:pb-16">
         <section className="container-x max-w-4xl">
           <p className="eyebrow">Legal & engagement</p>
           <h1 className="mt-4 text-4xl font-semibold sm:text-5xl">Terms of Advisory Engagement</h1>
           <p className="mt-5 text-lg leading-relaxed text-charcoal/70">
             These terms define the scope and standards of executive career advisory engagements.
           </p>
-          <div className="mt-12 space-y-8 rounded-3xl border border-hairline bg-white p-8 sm:p-10">
+          <div className="mt-8 space-y-8 rounded-3xl border border-hairline bg-white p-8 sm:p-10 md:mt-10">
             <section>
               <h2 className="text-2xl font-semibold">Advisory scope</h2>
               <p className="mt-3 text-sm leading-relaxed text-charcoal/70">

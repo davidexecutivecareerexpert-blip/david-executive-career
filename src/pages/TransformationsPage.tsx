@@ -12,9 +12,9 @@ function TransformationsContent() {
   const { openBooking } = useBooking()
 
   return (
-    <div className="pt-28">
+    <div className="pt-24 pb-12 md:pt-28 md:pb-16">
       <AuraReveal beat={1} variant="glide-left">
-      <section className="container-x pb-8">
+      <section className="container-x">
         <ConfidentialityBadge compact />
         <h1 className="mt-4 max-w-3xl font-serif text-4xl font-semibold tracking-tight text-ink md:text-5xl">
           Executive Resume Transformations &amp; Before/After Lab
@@ -29,13 +29,13 @@ function TransformationsContent() {
       <AuraReveal beat={3} variant="glide-left"><ReadinessDiagnostic /></AuraReveal>
 
       <AuraReveal beat={0} variant="glide-right">
-        <section className="container-x pb-24">
+        <section className="container-x">
           <DossierLeadMagnet />
         </section>
       </AuraReveal>
 
       <AuraReveal beat={0} variant="glide-right">
-      <section className="container-x pb-24">
+      <section className="container-x">
         <AuraCard className="rounded-3xl bg-white p-8 text-center md:p-12">
           <h2 className="font-serif text-2xl font-semibold text-ink md:text-3xl">
             Ready to Transform Your Executive Narrative?

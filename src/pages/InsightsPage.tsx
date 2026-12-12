@@ -130,7 +130,7 @@ function InsightsContent() {
   const region = REGIONS[activeRegion]
 
   return (
-    <div className="pt-28 pb-24">
+    <div className="pt-24 pb-12 md:pt-28 md:pb-16">
       <section className="container-x">
         <AuraReveal beat={1} variant="glide-left">
           <p className="eyebrow">Executive market intelligence</p>
@@ -142,7 +142,7 @@ function InsightsContent() {
           </p>
         </AuraReveal>
 
-        <AuraReveal beat={2} variant="glide-right" className="mt-14">
+        <AuraReveal beat={2} variant="glide-right" className="mt-8 md:mt-10">
           <AuraCard className="overflow-hidden rounded-3xl bg-obsidian text-white">
             <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
               <div className="relative min-h-[290px] overflow-hidden border-b border-white/10 lg:border-b-0 lg:border-r">
@@ -228,7 +228,7 @@ function InsightsContent() {
         </AuraReveal>
       </section>
 
-      <section className="border-t border-hairline bg-alabaster py-24 sm:py-32">
+      <section className="border-t border-hairline bg-alabaster py-12 md:py-16">
         <div className="container-x">
           <AuraReveal beat={3} variant="glide-left">
             <p className="eyebrow">Executive playbooks</p>
@@ -240,7 +240,7 @@ function InsightsContent() {
             </p>
           </AuraReveal>
 
-          <AuraStaggerGroup className="mt-12 grid gap-4 lg:grid-cols-2">
+          <AuraStaggerGroup className="mt-8 grid gap-6 md:mt-10 lg:grid-cols-2">
             {PLAYBOOKS.map((playbook, index) => {
               const Icon = playbook.icon
               const open = openPlaybook === index
@@ -293,7 +293,7 @@ function InsightsContent() {
         </div>
       </section>
 
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-12 md:py-16">
         <div className="container-x">
           <AuraReveal beat={0} variant="glide-right">
             <AuraCard className="grid overflow-hidden rounded-3xl bg-obsidian text-white lg:grid-cols-[1.1fr_0.9fr]">

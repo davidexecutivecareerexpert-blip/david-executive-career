@@ -8,8 +8,8 @@ export default function FAQ() {
   const faqs = useContent('faqs')
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="border-t border-hairline bg-white py-24 sm:py-32">
-      <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+    <section id="faq" className="border-t border-hairline bg-white py-12 md:py-16">
+      <div className="container-x grid gap-6 md:gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
           <p className="eyebrow">FAQ</p>
           <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">Questions, answered plainly.</h2>

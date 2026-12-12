@@ -7,7 +7,7 @@ export default function NotFoundPage() {
   return (
     <PageShell>
       <SeoHead title="Page Not Found | David Executive Career" description="The requested page could not be found." path="/404" />
-      <section className="flex min-h-[78vh] items-center bg-[#EAE6DC] py-28">
+      <section className="flex min-h-[78vh] items-center bg-[#EAE6DC] py-12 md:py-16">
         <div className="container-x">
           <div className="mx-auto max-w-3xl rounded-3xl border border-hairline bg-white/90 p-8 text-center shadow-[0_35px_90px_-60px_rgba(10,10,10,0.55)] backdrop-blur-sm sm:p-12">
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-verify/20 bg-emerald-verify/10 text-emerald-verify">

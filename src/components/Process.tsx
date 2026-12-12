@@ -72,7 +72,7 @@ const steps: Record<Track, { n: string; title: string; body: string; icon: JSX.E
 export default function Process() {
   const [track, setTrack] = useState<Track>('Resume & CV Overhaul')
   return (
-    <section id="process" className="border-t border-hairline bg-alabaster py-24 sm:py-32">
+    <section id="process" className="border-t border-hairline bg-alabaster py-12 md:py-16">
       <div className="container-x">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">The process</p>
@@ -98,7 +98,7 @@ export default function Process() {
         <AnimatePresence mode="wait">
           <AuraStaggerGroup
             key={track}
-            className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-3"
+            className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:mt-10 md:grid-cols-3"
           >
             {steps[track].map((s) => (
               <AuraStaggerItem key={s.n} className="group bg-white p-8 transition hover:bg-alabaster">

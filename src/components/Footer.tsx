@@ -58,8 +58,16 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
           <motion.div {...reveal}>
             <motion.div
-              animate={{ scale: [1, 1.025, 1], opacity: [0.88, 1, 0.88], filter: ['drop-shadow(0 0 0 rgba(16,185,129,0))', 'drop-shadow(0 0 14px rgba(16,185,129,0.32))', 'drop-shadow(0 0 0 rgba(16,185,129,0))'] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              initial={{ opacity: 0, x: -18, scale: 0.94, rotateY: 8 }}
+              whileInView={{ opacity: 1, x: 0, scale: [1, 1.025, 1], rotateY: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                opacity: { duration: 1.6, ease: [0.16, 1, 0.3, 1] },
+                x: { duration: 1.6, ease: [0.16, 1, 0.3, 1] },
+                scale: { duration: 3, repeat: Infinity, ease: 'easeInOut', times: [0, 0.5, 1] },
+                rotateY: { duration: 1.6, ease: [0.16, 1, 0.3, 1] },
+              }}
+              style={{ filter: 'drop-shadow(0 0 14px rgba(16,185,129,0.24))' }}
               className="inline-block origin-left"
             >
               <Logo className="h-12 brightness-0 invert" />

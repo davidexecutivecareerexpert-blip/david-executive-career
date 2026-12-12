@@ -1503,13 +1503,23 @@ export default function SiteBuilderTab() {
                                     .filter(({ raw }) => raw.trim().length > 0)
                                     .map(({ raw, rawIndex }, displayIdx, arr) => (
                                       <div
-                                        key={`${rawIndex}-${raw}`}
+                                        key={rawIndex}
                                         className="flex items-center justify-between gap-2 rounded border border-hairline/80 bg-white px-2.5 py-1 text-xs text-ink"
                                       >
-                                        <span className="truncate">
-                                          <strong className="mr-1.5 text-charcoal/60">{displayIdx + 1}.</strong>
-                                          {raw}
-                                        </span>
+                                        <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                                          <strong className="shrink-0 text-charcoal/60">{displayIdx + 1}.</strong>
+                                          <input
+                                            type="text"
+                                            value={raw}
+                                            onChange={(e) => {
+                                              const next = [...(sectionData.focusDeliverables ?? [])]
+                                              next[rawIndex] = e.target.value.replace(/^[-*•]\s*/, '')
+                                              updateSection(def.id, { focusDeliverables: next })
+                                            }}
+                                            aria-label={`Edit deliverable bullet ${displayIdx + 1}`}
+                                            className="min-w-0 flex-1 rounded border border-transparent bg-transparent px-1 py-0.5 text-xs text-ink focus:border-hairline focus:bg-alabaster/60 focus:outline-none"
+                                          />
+                                        </div>
                                         <div className="flex shrink-0 items-center gap-1">
                                           <button
                                             type="button"
@@ -1538,6 +1548,18 @@ export default function SiteBuilderTab() {
                                             className="rounded border border-hairline px-1.5 py-0.5 text-[11px] text-charcoal/75 hover:bg-alabaster disabled:opacity-35"
                                           >
                                             ↓
+                                          </button>
+                                          <button
+                                            type="button"
+                                            onClick={() => {
+                                              const next = (sectionData.focusDeliverables ?? []).filter((_, i) => i !== rawIndex)
+                                              updateSection(def.id, { focusDeliverables: next })
+                                            }}
+                                            title="Delete bullet"
+                                            aria-label={`Delete deliverable bullet ${displayIdx + 1}`}
+                                            className="rounded border border-hairline px-1.5 py-0.5 text-[11px] text-charcoal/75 hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                                          >
+                                            ×
                                           </button>
                                         </div>
                                       </div>

@@ -29,14 +29,9 @@ export default function SettingsTab() {
   const publishNow = async () => {
     setPublishing(true)
     setPublishMessage('')
-    updateSettings({
-      autoPublishConfig: {
-        ...form.autoPublishConfig,
-        enabled: form.autoPublishConfig.enabled,
-      },
-    })
+    updateSettings(form)
     try {
-      const article = await publishNextScheduledArticle(form.autoPublishConfig.focusCategory)
+      const article = await publishNextScheduledArticle(form.autoPublishConfig.focusCategory, false)
       setPublishMessage(article ? `"${article.title}" published live.` : 'Every briefing in this focus is already published.')
     } catch (error) {
       setPublishMessage(error instanceof Error ? error.message : 'Unable to publish the next briefing.')
@@ -183,7 +178,9 @@ export default function SettingsTab() {
         <div className="mt-1 flex flex-wrap items-start justify-between gap-4">
           <div>
             <h3 className="font-serif text-xl font-semibold text-ink">Executive Briefing Engine</h3>
-            <p className="mt-1 text-sm text-charcoal/70">Publishes authoritative executive career briefings every 2–3 days.</p>
+            <p className="mt-1 text-sm text-charcoal/70">
+              Publishes authoritative executive career briefings every 2–3 days. Save settings to activate or pause the schedule.
+            </p>
           </div>
           <div className="flex items-center gap-3">
             <span className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
@@ -277,6 +274,7 @@ export default function SettingsTab() {
             <Newspaper size={15} /> {publishing ? 'Publishing…' : 'Publish Next Briefing Now'}
           </button>
           {publishMessage && <p role="status" className="text-xs font-medium text-charcoal/65">{publishMessage}</p>}
+          <p className="text-[11px] text-charcoal/50">Manual publishing does not change the automatic schedule.</p>
         </div>
       </div>
 

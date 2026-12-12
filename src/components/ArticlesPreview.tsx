@@ -21,7 +21,9 @@ export default function ArticlesPreview({
   const [filter, setFilter] = useState<Filter>('All Briefings')
   const [selected, setSelected] = useState<ExecutiveArticle | null>(null)
   const visible = useMemo(
-    () => (filter === 'All Briefings' ? articles.filter((article) => article.featured !== false) : articles.filter((article) => article.category === filter)).slice(0, 3),
+    () => filter === 'All Briefings'
+      ? articles
+      : articles.filter((article) => article.category === filter),
     [articles, filter],
   )
 

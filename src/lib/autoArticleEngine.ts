@@ -196,7 +196,10 @@ const BRIEFING_BANK: BriefingTemplate[] = [
 const slug = (title: string) =>
   title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export function publishNextScheduledArticle(focusCategory?: AutoPublishConfig['focusCategory']): Promise<ExecutiveArticle | null> {
+export function publishNextScheduledArticle(
+  focusCategory?: AutoPublishConfig['focusCategory'],
+  recordSchedule = true,
+): Promise<ExecutiveArticle | null> {
   return (async () => {
     const settings = getSiteSettings()
     const focus = focusCategory ?? settings.autoPublishConfig.focusCategory
@@ -218,13 +221,15 @@ export function publishNextScheduledArticle(focusCategory?: AutoPublishConfig['f
       publishedDate: publishedAt.slice(0, 10),
     }
     await saveArticles([article, ...existing])
-    saveSiteSettings({
-      ...settings,
-      autoPublishConfig: {
-        ...settings.autoPublishConfig,
-        lastAutoPublishedAt: publishedAt,
-      },
-    })
+    if (recordSchedule) {
+      saveSiteSettings({
+        ...settings,
+        autoPublishConfig: {
+          ...settings.autoPublishConfig,
+          lastAutoPublishedAt: publishedAt,
+        },
+      })
+    }
     return article
   })()
 }

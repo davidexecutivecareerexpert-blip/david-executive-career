@@ -19,8 +19,11 @@ function ArticlesContent() {
 
   const featured = articles.find((article) => article.featured) ?? articles[0]
   const filtered = useMemo(
-    () => filter === 'All Articles' ? articles : articles.filter((article) => article.category === filter),
-    [articles, filter],
+    () =>
+      articles.filter((article) =>
+        article.id !== featured?.id && (filter === 'All Articles' || article.category === filter),
+      ),
+    [articles, featured?.id, filter],
   )
 
   useEffect(() => {

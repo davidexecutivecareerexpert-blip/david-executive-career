@@ -46,7 +46,7 @@ const spring = { type: 'spring' as const, stiffness: 90, damping: 22, mass: 1.1 
 export default function ExecutiveOrbitDial() {
   const { openBooking } = useBooking()
   const [active, setActive] = useState(0)
-  const [autoRoll, setAutoRoll] = useState(false)
+  const [autoRoll, setAutoRoll] = useState(true)
   const stage = STAGES[active]
   const ringAngle = useMemo(() => -active * 72, [active])
 
@@ -54,7 +54,7 @@ export default function ExecutiveOrbitDial() {
     if (!autoRoll) return
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % STAGES.length)
-    }, 4200)
+    }, 3000)
     return () => window.clearInterval(timer)
   }, [autoRoll])
 

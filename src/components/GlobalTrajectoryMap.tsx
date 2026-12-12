@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Globe2, ArrowUpRight } from 'lucide-react'
+import { AuraStaggerGroup, AuraStaggerItem } from './AuraReveal'
 
 const GRID_LINES = [20, 40, 60, 80]
 
@@ -109,9 +110,9 @@ export default function GlobalTrajectoryMap() {
             </div>
 
             {/* Hub Breakdown List */}
-            <div className="space-y-3.5">
+            <AuraStaggerGroup className="space-y-3.5">
               {HUBS.map((hub) => (
-                <div
+                <AuraStaggerItem
                   key={hub.city}
                   className="flex items-start justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-white/25"
                 >
@@ -125,9 +126,9 @@ export default function GlobalTrajectoryMap() {
                     <div className="mt-0.5 text-xs text-white/65">{hub.focus}</div>
                   </div>
                   <ArrowUpRight size={16} className="shrink-0 text-white/40" />
-                </div>
+                </AuraStaggerItem>
               ))}
-            </div>
+            </AuraStaggerGroup>
           </div>
         </div>
       </div>

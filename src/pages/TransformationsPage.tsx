@@ -11,7 +11,7 @@ function TransformationsContent() {
 
   return (
     <div className="pt-28">
-      <AuraReveal>
+      <AuraReveal beat={1} variant="glide-left">
       <section className="container-x pb-8">
         <ConfidentialityBadge compact />
         <h1 className="mt-4 max-w-3xl font-serif text-4xl font-semibold tracking-tight text-ink md:text-5xl">
@@ -23,10 +23,10 @@ function TransformationsContent() {
       </section>
       </AuraReveal>
 
-      <AuraReveal><BeforeAfterViewer /></AuraReveal>
-      <AuraReveal><ReadinessDiagnostic /></AuraReveal>
+      <AuraReveal beat={2} variant="glide-right"><BeforeAfterViewer /></AuraReveal>
+      <AuraReveal beat={3} variant="glide-left"><ReadinessDiagnostic /></AuraReveal>
 
-      <AuraReveal>
+      <AuraReveal beat={0} variant="glide-right">
       <section className="container-x pb-24">
         <AuraCard className="rounded-3xl bg-white p-8 text-center md:p-12">
           <h2 className="font-serif text-2xl font-semibold text-ink md:text-3xl">

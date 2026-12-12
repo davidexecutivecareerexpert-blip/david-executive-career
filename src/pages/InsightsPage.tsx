@@ -5,6 +5,7 @@ import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
 import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
 import ArticleReviews from '../components/ArticleReviews'
+import { AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
 
 const FILTERS = ['All Briefings', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
@@ -34,6 +35,7 @@ function InsightsContent() {
   return (
     <div className="pt-28 pb-24">
       <section className="container-x">
+        <AuraReveal beat={1} variant="glide-left">
         <span className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
           Executive Briefings &amp; Insights
         </span>
@@ -43,7 +45,9 @@ function InsightsContent() {
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/75 md:text-lg">
           Strategic perspectives on boardroom hiring, P&amp;L authority, executive search, and compensation architecture.
         </p>
+        </AuraReveal>
 
+        <AuraReveal beat={2} variant="glide-right">
         <div className="mt-10 flex flex-wrap gap-2" aria-label="Filter executive briefings">
           {FILTERS.map((item) => (
             <button
@@ -59,11 +63,12 @@ function InsightsContent() {
             </button>
           ))}
         </div>
+        </AuraReveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <AuraStaggerGroup className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((article, index) => (
+            <AuraStaggerItem key={article.id}>
             <motion.article
-              key={article.id}
               layout
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -97,8 +102,9 @@ function InsightsContent() {
                 </button>
               </div>
             </motion.article>
+            </AuraStaggerItem>
           ))}
-        </div>
+        </AuraStaggerGroup>
         {filtered.length === 0 && (
           <p className="mt-10 rounded-2xl border border-hairline bg-white p-8 text-sm text-charcoal/60">
             No briefings are currently published in this category.

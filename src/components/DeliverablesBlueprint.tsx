@@ -1,6 +1,6 @@
 import { FileSignature, Landmark, MessageSquareText, Search, UserRoundCheck } from 'lucide-react'
 import Reveal from './Reveal'
-import { AuraCard } from './AuraReveal'
+import { AuraCard, AuraStaggerGroup, AuraStaggerItem } from './AuraReveal'
 
 const DELIVERABLES = [
   {
@@ -47,9 +47,9 @@ export default function DeliverablesBlueprint() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 md:grid-cols-2 lg:grid-cols-5">
-          {DELIVERABLES.map(({ number, title, description, Icon }, index) => (
-            <Reveal key={title} delay={index * 0.08} className="h-full">
+        <AuraStaggerGroup className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 md:grid-cols-2 lg:grid-cols-5">
+          {DELIVERABLES.map(({ number, title, description, Icon }) => (
+            <AuraStaggerItem key={title} className="h-full">
               <AuraCard className="flex h-full min-h-[330px] flex-col rounded-xl bg-obsidian p-6 sm:p-7">
                 <div className="flex items-center justify-between">
                   <span className="font-serif text-3xl text-white/20">{number}</span>
@@ -61,9 +61,9 @@ export default function DeliverablesBlueprint() {
                   <span className="block h-px w-10 bg-emerald-verify" />
                 </div>
               </AuraCard>
-            </Reveal>
+            </AuraStaggerItem>
           ))}
-        </div>
+        </AuraStaggerGroup>
       </div>
     </section>
   )

@@ -4,6 +4,7 @@ import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import ExecutiveIntakeForm from '../components/ExecutiveIntakeForm'
 import { useSiteSettings } from '../lib/siteSettings'
 import { handleArticleImageError } from '../lib/articlesStore'
+import { AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
 
 const STEPS = [
   'Submit your current resume or LinkedIn profile for confidential review.',
@@ -18,7 +19,8 @@ function BookContent() {
     <div className="pt-28 pb-24">
       <section className="container-x">
         <div className="grid items-start gap-10 lg:grid-cols-[0.72fr_1.28fr]">
-          <aside className="lg:sticky lg:top-28">
+          <AuraReveal beat={1} variant="glide-left" className="lg:sticky lg:top-28">
+          <aside>
             <div className="rounded-2xl border border-hairline bg-ink p-7 text-white shadow-xl sm:p-9">
               <div className="relative -mx-7 -mt-7 mb-8 h-44 overflow-hidden rounded-t-2xl sm:-mx-9 sm:-mt-9">
                 <img
@@ -60,16 +62,18 @@ function BookContent() {
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/55">
                   <ClipboardCheck size={16} className="text-emerald-verify" /> 3-step audit agenda
                 </div>
-                <div className="mt-5 space-y-4">
+                <AuraStaggerGroup className="mt-5 space-y-4">
                   {STEPS.map((step, index) => (
-                    <div key={step} className="flex gap-3 text-sm leading-relaxed text-white/70">
+                    <AuraStaggerItem key={step}>
+                    <div className="flex gap-3 text-sm leading-relaxed text-white/70">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 text-[11px] font-semibold text-white">
                         {index + 1}
                       </span>
                       <span>{step}</span>
                     </div>
+                    </AuraStaggerItem>
                   ))}
-                </div>
+                </AuraStaggerGroup>
               </div>
 
               <div className="mt-8">
@@ -77,10 +81,11 @@ function BookContent() {
               </div>
             </div>
           </aside>
+          </AuraReveal>
 
-          <div className="rounded-2xl border border-hairline bg-white p-7 shadow-sm sm:p-10">
+          <AuraReveal beat={2} variant="glide-right" className="rounded-2xl border border-hairline bg-white p-7 shadow-sm sm:p-10">
             <ExecutiveIntakeForm />
-          </div>
+          </AuraReveal>
         </div>
       </section>
     </div>

@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 import Reveal from './Reveal'
 import { handleArticleImageError } from '../lib/articlesStore'
+import { AuraStaggerGroup, AuraStaggerItem } from './AuraReveal'
 
 type Track = 'Resume & CV Overhaul' | 'Full Executive Branding'
 const tracks: Track[] = ['Resume & CV Overhaul', 'Full Executive Branding']
@@ -95,16 +96,12 @@ export default function Process() {
         </div>
 
         <AnimatePresence mode="wait">
-          <motion.div
+          <AuraStaggerGroup
             key={track}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35 }}
             className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-3"
           >
             {steps[track].map((s) => (
-              <div key={s.n} className="group bg-white p-8 transition hover:bg-alabaster">
+              <AuraStaggerItem key={s.n} className="group bg-white p-8 transition hover:bg-alabaster">
                 <div className="relative h-44 overflow-hidden rounded-xl border border-hairline bg-alabaster">
                   <img src={s.image} alt="" onError={handleArticleImageError} className="h-full w-full object-cover grayscale-[30%] sepia-[14%] transition duration-700 group-hover:grayscale-0 group-hover:sepia-0" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent" />
@@ -113,9 +110,9 @@ export default function Process() {
                 <p className="mt-6 font-serif text-sm text-charcoal/50">{s.n}</p>
                 <h3 className="mt-1 text-2xl font-semibold leading-tight">{s.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-charcoal/75">{s.body}</p>
-              </div>
+              </AuraStaggerItem>
             ))}
-          </motion.div>
+          </AuraStaggerGroup>
         </AnimatePresence>
       </div>
     </section>

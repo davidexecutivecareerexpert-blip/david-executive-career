@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion'
 import { Building2, Cpu, Zap, HeartPulse, Globe2, Briefcase } from 'lucide-react'
+import { AuraStaggerGroup, AuraStaggerItem } from './AuraReveal'
 
 const SECTORS = [
   {
@@ -50,16 +50,12 @@ export default function IndustriesGrid() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-          {SECTORS.map((s, i) => {
+        <AuraStaggerGroup className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+          {SECTORS.map((s) => {
             const Icon = s.icon
             return (
-              <motion.div
+              <AuraStaggerItem
                 key={s.title}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
                 className="group bg-white p-8 transition-colors hover:bg-alabaster/90"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-alabaster text-ink transition-colors group-hover:border-ink">
@@ -67,10 +63,10 @@ export default function IndustriesGrid() {
                 </div>
                 <h3 className="mt-5 font-serif text-lg font-semibold text-ink">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{s.desc}</p>
-              </motion.div>
+              </AuraStaggerItem>
             )
           })}
-        </div>
+        </AuraStaggerGroup>
       </div>
     </section>
   )

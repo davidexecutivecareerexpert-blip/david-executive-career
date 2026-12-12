@@ -5,7 +5,7 @@ import IndustriesGrid from '../components/IndustriesGrid'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { useBooking } from '../BookingContext'
 import { handleArticleImageError } from '../lib/articlesStore'
-import { AuraCard, AuraReveal } from '../components/AuraReveal'
+import { AuraCard, AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
 
 const PILLARS = [
   {
@@ -30,7 +30,7 @@ function AboutContent() {
 
   return (
     <div className="pt-28">
-      <AuraReveal>
+      <AuraReveal beat={1} variant="glide-left">
       <section className="container-x pb-12">
         <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <AuraCard className="rounded-3xl bg-white p-8 shadow-sm">
@@ -90,11 +90,12 @@ function AboutContent() {
             <h2 className="mt-2 font-serif text-2xl font-semibold text-ink">
               Why Senior Leaders Trust Our Practice
             </h2>
-            <div className="mt-6 space-y-6">
+            <AuraStaggerGroup className="mt-6 space-y-6">
               {PILLARS.map((p) => {
                 const Icon = p.icon
                 return (
-                  <div key={p.title} className="flex gap-4">
+                  <AuraStaggerItem key={p.title} className="flex gap-4">
+                  <div className="flex gap-4">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-alabaster text-ink">
                       <Icon size={18} />
                     </div>
@@ -103,9 +104,10 @@ function AboutContent() {
                       <p className="mt-1 text-sm leading-relaxed text-charcoal/70">{p.desc}</p>
                     </div>
                   </div>
+                  </AuraStaggerItem>
                 )
               })}
-            </div>
+            </AuraStaggerGroup>
           </motion.div>
         </div>
 
@@ -115,7 +117,7 @@ function AboutContent() {
       </section>
       </AuraReveal>
 
-      <AuraReveal><IndustriesGrid /></AuraReveal>
+      <AuraReveal beat={2} variant="glide-right"><IndustriesGrid /></AuraReveal>
     </div>
   )
 }

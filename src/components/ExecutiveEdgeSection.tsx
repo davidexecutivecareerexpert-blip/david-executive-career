@@ -1,7 +1,7 @@
 import { BadgeDollarSign, Compass, Landmark, Network } from 'lucide-react'
 import Reveal from './Reveal'
 import { handleArticleImageError } from '../lib/articlesStore'
-import { AuraCard } from './AuraReveal'
+import { AuraCard, AuraStaggerGroup, AuraStaggerItem } from './AuraReveal'
 
 const PILLARS = [
   {
@@ -64,7 +64,7 @@ export default function ExecutiveEdgeSection() {
           </AuraCard>
         </Reveal>
 
-        <div className="mt-8 overflow-hidden rounded-2xl border border-hairline bg-hairline shadow-[0_30px_80px_-50px_rgba(10,10,10,0.45)]">
+        <AuraStaggerGroup className="mt-8 overflow-hidden rounded-2xl border border-hairline bg-hairline shadow-[0_30px_80px_-50px_rgba(10,10,10,0.45)]">
           <div className="grid bg-ink text-white md:grid-cols-[0.28fr_0.36fr_0.36fr]">
             <div className="p-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">Architecture pillar</div>
             <div className="border-t border-white/10 p-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55 md:border-l md:border-t-0">
@@ -75,8 +75,8 @@ export default function ExecutiveEdgeSection() {
             </div>
           </div>
 
-          {PILLARS.map(({ title, standard, dossier, Icon }, index) => (
-            <Reveal key={title} delay={index * 0.08}>
+          {PILLARS.map(({ title, standard, dossier, Icon }) => (
+            <AuraStaggerItem key={title}>
               <div className="grid bg-white md:grid-cols-[0.28fr_0.36fr_0.36fr]">
                 <div className="flex items-start gap-3 p-6 md:p-7">
                   <span className="rounded-lg border border-hairline p-2 text-charcoal/70"><Icon size={18} /></span>
@@ -89,9 +89,9 @@ export default function ExecutiveEdgeSection() {
                   {dossier}
                 </div>
               </div>
-            </Reveal>
+            </AuraStaggerItem>
           ))}
-        </div>
+        </AuraStaggerGroup>
       </div>
     </section>
   )

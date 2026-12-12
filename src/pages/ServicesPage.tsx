@@ -10,7 +10,7 @@ export default function ServicesPage() {
   return (
     <PageShell>
       <div className="pt-28">
-        <AuraReveal>
+        <AuraReveal beat={1} variant="glide-left">
         <section className="container-x pb-6">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/55">
             Advisory &amp; Methodology
@@ -27,10 +27,10 @@ export default function ServicesPage() {
         </section>
         </AuraReveal>
 
-        <AuraReveal><CareerCapsule /></AuraReveal>
-        <AuraReveal><DeliverablesBlueprint /></AuraReveal>
-        <AuraReveal><Process /></AuraReveal>
-        <FAQ />
+        <AuraReveal beat={2} variant="glide-right"><CareerCapsule /></AuraReveal>
+        <AuraReveal beat={3} variant="glide-left"><DeliverablesBlueprint /></AuraReveal>
+        <AuraReveal beat={0} variant="glide-right"><Process /></AuraReveal>
+        <AuraReveal beat={1} variant="glide-left"><FAQ /></AuraReveal>
       </div>
     </PageShell>
   )

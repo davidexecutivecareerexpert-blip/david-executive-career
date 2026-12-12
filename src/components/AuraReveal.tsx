@@ -5,28 +5,43 @@ type AuraRevealProps = {
   children: ReactNode
   className?: string
   delay?: number
+  beat?: 0 | 1 | 2 | 3
+  variant?: 'rise' | 'glide-left' | 'glide-right'
 }
 
 const revealTransition = {
-  duration: 0.85,
+  duration: 0.8,
   ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
 }
 
-export function AuraReveal({ children, className = '', delay = 0 }: AuraRevealProps) {
+const variants = {
+  rise: { x: 0, y: 36 },
+  'glide-left': { x: 34, y: 20 },
+  'glide-right': { x: -34, y: 20 },
+}
+
+export function AuraReveal({
+  children,
+  className = '',
+  delay = 0,
+  beat = 0,
+  variant = 'rise',
+}: AuraRevealProps) {
+  const offset = variants[variant]
   return (
     <motion.div
-      initial={{ opacity: 0, y: 44, scale: 0.96, rotateX: 6 }}
+      initial={{ opacity: 0, x: offset.x, y: offset.y, scale: 0.965, rotateX: 5 }}
       whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-      viewport={{ once: true, margin: '-10%' }}
-      transition={{ ...revealTransition, delay }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ ...revealTransition, delay: delay + beat * 0.12 }}
       className={`relative isolate perspective-[1400px] ${className}`}
     >
       <motion.div
         aria-hidden="true"
         initial={{ x: '-130%', opacity: 0 }}
         whileInView={{ x: '130%', opacity: [0, 1, 0] }}
-        viewport={{ once: true, margin: '-10%' }}
-        transition={{ duration: 1.15, delay: delay + 0.15, ease: 'easeInOut' }}
+        viewport={{ once: true, amount: 0.14 }}
+        transition={{ duration: 0.8, delay: delay + beat * 0.12 + 0.12, ease: 'easeInOut' }}
         className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px"
         style={{
           background:
@@ -37,6 +52,38 @@ export function AuraReveal({ children, className = '', delay = 0 }: AuraRevealPr
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-[12%] top-[-10%] -z-10 h-40 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.12),rgba(10,10,10,0.08)_45%,transparent_72%)] blur-2xl"
       />
+      {children}
+    </motion.div>
+  )
+}
+
+export function AuraStaggerGroup({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.14 }}
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: 0.11 } },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+export function AuraStaggerItem({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 36, scale: 0.965, rotateX: 5 },
+        visible: { opacity: 1, y: 0, scale: 1, rotateX: 0 },
+      }}
+      transition={revealTransition}
+      className={`relative z-10 pointer-events-auto ${className}`}
+    >
       {children}
     </motion.div>
   )

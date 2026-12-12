@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { animate, useInView } from 'framer-motion'
 import Reveal from './Reveal'
 import { useContent } from '../lib/useContent'
+import { AuraStaggerGroup, AuraStaggerItem } from './AuraReveal'
 
 function Counter({ to, prefix = '', suffix = '', format }: { to: number; prefix?: string; suffix?: string; format?: (n: number) => string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -34,9 +35,9 @@ export default function Metrics() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-3">
+        <AuraStaggerGroup className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-3">
           {metrics.map((m, i) => (
-            <Reveal key={m.id} delay={i * 0.12} y={40} className="h-full">
+            <AuraStaggerItem key={m.id} className="h-full">
               <div className={`flex h-full min-h-[260px] flex-col justify-between p-8 sm:p-10 ${i === 1 ? 'bg-obsidian text-white' : 'bg-white'}`}>
                 <span className={`text-6xl font-semibold tracking-tight sm:text-7xl font-serif ${i === 1 ? 'text-white' : 'text-ink'}`}>
                   <Counter key={m.value + m.prefix + m.suffix} to={m.value} prefix={m.prefix} suffix={m.suffix} />
@@ -45,9 +46,9 @@ export default function Metrics() {
                   {m.label}
                 </p>
               </div>
-            </Reveal>
+            </AuraStaggerItem>
           ))}
-        </div>
+        </AuraStaggerGroup>
         <p className="mt-4 text-xs text-charcoal/50">Figures reflect aggregate client outcomes.</p>
       </div>
     </section>

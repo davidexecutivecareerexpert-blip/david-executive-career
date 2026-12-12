@@ -23,6 +23,13 @@ export interface SiteBuilderSectionConfig {
   ctaIntent?: string
   showInteractive?: boolean
 }
+export interface BuilderSectionItem extends Pick<SiteBuilderSectionConfig, 'visible' | 'heading' | 'ctaText'> {
+  id: string
+  label: string
+}
+
+
+
 
 export interface SiteBuilderPageConfig {
   sections: Record<string, SiteBuilderSectionConfig>

@@ -70,6 +70,12 @@ const ARTICLE_COVER_LIBRARY = [
   'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=85',
   'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=85',
   'https://images.unsplash.com/photo-1521783593447-3a6c4d03b4d3?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=85',
+  'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1400&q=85',
 ] as const
 
 const stableIndex = (value: string) =>
@@ -202,14 +208,129 @@ export const DEFAULT_ARTICLES: ExecutiveArticle[] = [
     featured: false,
     coverImage: 'https://images.unsplash.com/photo-1521783593447-3a6c4d03b4d3?auto=format&fit=crop&w=1400&q=85',
   },
+  {
+    id: 'boardroom-executive-judgment',
+    title: 'Boardroom Governance: How Directors Read Executive Judgment',
+    category: 'C-Suite Positioning',
+    readTime: '8 min read',
+    publishedDate: '2026-12-11',
+    summary:
+      'Directors assess judgment through the quality of decisions, the clarity of risk ownership, and the discipline of enterprise stewardship.',
+    takeaways: [
+      'Show the decision, not merely the committee attendance.',
+      'Make risk ownership and trade-offs explicit.',
+      'Connect governance behavior to durable enterprise value.',
+    ],
+    body:
+      'Boardroom credibility is not established by listing committee memberships. Directors look for evidence that an executive can frame consequential choices, distinguish signal from noise, and make trade-offs with an honest account of risk.\n\nA credible governance narrative names the decision context, the alternatives considered, the assumptions that mattered, and the outcome. It shows how the leader prepared the board, surfaced uncertainty, and retained accountability after the decision was made.\n\nThe strongest executives also demonstrate restraint. They do not present every issue as a crisis or every result as a triumph. They communicate enough context for directors to act, explain the downside without exaggeration, and make clear what they learned when conditions changed.\n\nThis is the standard of judgment that boards remember. It is not a language of titles or governance theory; it is evidence of how a leader protects long-term value while acting decisively in the present.',
+    featured: false,
+    coverImage: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=85',
+  },
+  {
+    id: 'executive-first-100-days',
+    title: 'The Executive First 100 Days: Establishing Authority Without Overreach',
+    category: 'C-Suite Positioning',
+    readTime: '9 min read',
+    publishedDate: '2026-12-12',
+    summary:
+      'The opening phase of a mandate should establish fact-based authority, clarify priorities, and build trust without mistaking speed for judgment.',
+    takeaways: [
+      'Earn decision rights through facts and early alignment.',
+      'Separate urgent stabilization from long-term transformation.',
+      'Build a coalition that can carry the agenda after the first 100 days.',
+    ],
+    body:
+      'The first 100 days of an executive mandate are often treated as a performance of speed. The more durable objective is to establish authority: the right to make consequential decisions because the leader has created clarity, earned trust, and understood the enterprise deeply enough to act.\n\nThe opening phase should begin with a disciplined fact base. Leaders need to understand the economics, operating model, talent, stakeholder expectations, and hidden risks before committing the organization to a broad transformation. Early listening is not passivity; it is the foundation of credible action.\n\nPriorities then need to be separated by horizon. Some issues require immediate stabilization, others need deliberate design, and others should remain open until evidence is stronger. This distinction prevents an executive from confusing activity with progress.\n\nThe final measure is institutionalization. A leader who relies on personal energy alone has not established authority. The agenda must be translated into decision rights, accountability, and a coalition that can sustain execution after the initial period.',
+    featured: false,
+    coverImage: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85',
+  },
+  {
+    id: 'search-ready-executive-linkedin',
+    title: 'Search-Ready LinkedIn: Translating Executive Proof into Market Visibility',
+    category: 'Executive Search',
+    readTime: '7 min read',
+    publishedDate: '2026-12-13',
+    summary:
+      'A high-performing executive profile translates scope, evidence, and leadership taxonomy into a searchable narrative that recruiters can understand quickly.',
+    takeaways: [
+      'Use the headline to define mandate relevance.',
+      'Translate achievements into search-ready evidence.',
+      'Keep every channel aligned with one leadership proposition.',
+    ],
+    body:
+      'Executive visibility depends on whether a profile makes a leader easy to classify and easy to remember. A LinkedIn headline that only repeats a title offers little help to a retained search partner. It should identify the arena of leadership, the scale of responsibility, and the value the executive is known for creating.\n\nThe profile should then move from taxonomy to evidence. Selected achievements must show enterprise scope, commercial outcomes, and the operating context in which the leader succeeded. This gives recruiters a concise basis for comparing the candidate with a mandate.\n\nConsistency is equally important. The executive summary, LinkedIn narrative, resume, and outreach message should reinforce the same leadership proposition. When they diverge, the market receives a fragmented picture and the candidate becomes harder to position.\n\nThe goal is not to maximize keywords or create a louder profile. It is to make a credible record searchable, understandable, and memorable to the people who shape executive shortlists.',
+    featured: false,
+    coverImage: 'https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1400&q=85',
+  },
+  {
+    id: 'bonus-architecture-enterprise-outcomes',
+    title: 'Bonus Architecture: Designing Incentives Around Enterprise Outcomes',
+    category: 'Board & Compensation',
+    readTime: '8 min read',
+    publishedDate: '2026-12-14',
+    summary:
+      'A credible annual incentive plan connects controllable decisions, transparent measures, and meaningful outcomes without rewarding activity alone.',
+    takeaways: [
+      'Select measures the executive can influence.',
+      'Balance financial, strategic, and risk outcomes.',
+      'Define thresholds and discretion before the year begins.',
+    ],
+    body:
+      'Annual incentive plans are often built from a list of measures rather than a clear theory of performance. The board should ask whether the plan directs executive attention toward the outcomes that matter and whether the leader has sufficient influence over those outcomes.\n\nA strong architecture balances financial performance, strategic execution, risk, and leadership capability. It avoids so many measures that accountability disappears, yet it also resists a single metric that can encourage narrow behavior.\n\nThresholds, targets, and maximum outcomes should be defined before the cycle begins. The plan must explain how performance is assessed, where discretion may apply, and how risk adjustments protect long-term value from short-term optimization.\n\nThe executive’s role is to understand the economics of the plan and to negotiate terms that are both ambitious and credible. A well-designed bonus does not merely reward effort; it aligns decisions with the enterprise’s most important value-creation priorities.',
+    featured: false,
+    coverImage: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=85',
+  },
+  {
+    id: 'executive-career-portfolio',
+    title: 'The Executive Career Portfolio: Building a Coherent Arc Across Mandates',
+    category: 'C-Suite Positioning',
+    readTime: '8 min read',
+    publishedDate: '2026-12-15',
+    summary:
+      'A powerful executive portfolio shows increasing scope, complexity, authority, and impact rather than a sequence of unrelated titles.',
+    takeaways: [
+      'Define the progression arc behind the chronology.',
+      'Show how each mandate increased enterprise scope.',
+      'Connect leadership growth to measurable commercial outcomes.',
+    ],
+    body:
+      'Executives are often asked to describe a career chronology when the market is actually evaluating a portfolio. The distinction matters. A portfolio reveals how scope, complexity, authority, and impact have developed across mandates.\n\nEach role should therefore be understood as a step in a deliberate arc. One mandate may establish functional mastery; the next may add P&L authority; another may extend leadership across markets or through a major transformation. The narrative should make that progression visible.\n\nThe evidence must also remain comparable. Revenue, margin, capital, workforce scale, risk, and transformation outcomes allow a committee to understand how each role increased the leader’s enterprise contribution.\n\nA coherent career portfolio does not erase setbacks or complexity. It explains how the executive learned, adapted, and carried accountability into the next mandate. That continuity is what turns a sequence of roles into a credible leadership trajectory.',
+    featured: false,
+    coverImage: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=85',
+  },
+  {
+    id: 'board-biography-governance-credibility',
+    title: 'The Board Biography: Turning a Leadership Record into Governance Credibility',
+    category: 'Board & Compensation',
+    readTime: '7 min read',
+    publishedDate: '2026-12-16',
+    summary:
+      'A board biography should establish fiduciary relevance, governance maturity, and the specific value a leader can bring to a board agenda.',
+    takeaways: [
+      'Lead with governance relevance, not career chronology.',
+      'Connect experience to board priorities and oversight.',
+      'Use concise evidence to establish independent judgment.',
+    ],
+    body:
+      'A board biography is not a shortened executive resume. It is a focused statement of governance relevance: how the leader’s experience, judgment, and enterprise perspective can strengthen a board’s oversight and decision-making.\n\nThe opening should identify the most relevant capabilities—capital allocation, risk, technology, international growth, transformation, talent, or regulated complexity—and connect them to the priorities of the board. The reader should understand the value of the appointment before encountering a detailed chronology.\n\nEvidence must remain concise. Board appointments are strengthened by clear examples of consequential decisions, fiduciary exposure, stakeholder accountability, and the ability to challenge constructively. Generic claims about leadership are not sufficient.\n\nThe strongest biographies are specific, restrained, and credible. They make the candidate easier to assess while preserving the authority of the wider executive record.',
+    featured: false,
+    coverImage: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1400&q=85',
+  },
 ]
+
+const mergeArticleLibrary = (stored: ExecutiveArticle[]): ExecutiveArticle[] => {
+  const storedById = new Map(stored.map((article) => [article.id, article]))
+  const merged = DEFAULT_ARTICLES.map((article) => storedById.get(article.id) ?? article)
+  const defaults = new Set(DEFAULT_ARTICLES.map((article) => article.id))
+  return [...merged, ...stored.filter((article) => !defaults.has(article.id))]
+}
 
 function readLocalArticles(): ExecutiveArticle[] {
   try {
     const raw = localStorage.getItem(ARTICLES_STORAGE_KEY)
     if (!raw) return DEFAULT_ARTICLES
     const parsed = JSON.parse(raw) as ExecutiveArticle[]
-    return Array.isArray(parsed) ? normalizeArticleCovers(parsed) : DEFAULT_ARTICLES
+    return Array.isArray(parsed) ? normalizeArticleCovers(mergeArticleLibrary(parsed)) : DEFAULT_ARTICLES
   } catch {
     return DEFAULT_ARTICLES
   }
@@ -231,7 +352,7 @@ export async function loadArticles(): Promise<ExecutiveArticle[]> {
     const articles = data?.value as ExecutiveArticle[] | undefined
     if (Array.isArray(articles)) {
       localStorage.setItem(ARTICLES_STORAGE_KEY, JSON.stringify(articles))
-      return normalizeArticleCovers(articles)
+      return normalizeArticleCovers(mergeArticleLibrary(articles))
     }
   } catch (error) {
     console.error('Unable to load published articles from Supabase.', error)

@@ -226,30 +226,44 @@ export default function FocusSectionPage() {
               <>
                 {customDeliverables.length > 0 ? (
                   <div className="rounded-2xl border border-hairline bg-white p-6 md:p-8 shadow-sm">
-                    <div className="text-xs font-semibold uppercase tracking-widest text-emerald-900">
-                      Key Mandate Deliverables
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-xs font-semibold uppercase tracking-widest text-emerald-900">
+                        Key Mandate Deliverables
+                      </div>
+                      <span className="rounded-full bg-alabaster px-3 py-0.5 text-[11px] font-medium text-charcoal/70">
+                        {customDeliverables.length} Deliverable{customDeliverables.length === 1 ? '' : 's'}
+                      </span>
                     </div>
-                    <div
-                      className={
-                        layout === 'deliverables-grid'
-                          ? 'mt-5 grid gap-4 sm:grid-cols-2'
-                          : 'mt-5 space-y-3.5'
-                      }
-                    >
-                      {customDeliverables.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className={
-                            layout === 'deliverables-grid'
-                              ? 'flex items-start gap-3 rounded-xl border border-hairline bg-alabaster/50 p-4'
-                              : 'flex items-start gap-3 border-b border-hairline/60 pb-3 last:border-b-0 last:pb-0'
-                          }
-                        >
-                          <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-700" />
-                          <span className="text-sm leading-relaxed text-charcoal/85">{item}</span>
-                        </div>
-                      ))}
-                    </div>
+                    {layout === 'deliverables-grid' ? (
+                      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {customDeliverables.map((item, idx) => (
+                          <div
+                            key={idx}
+                            className="flex flex-col justify-between rounded-xl border border-hairline bg-alabaster/60 p-4 shadow-2xs"
+                          >
+                            <div className="flex items-start gap-2.5">
+                              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-700" />
+                              <span className="text-sm font-medium leading-relaxed text-ink">{item}</span>
+                            </div>
+                            <span className="mt-3 inline-flex w-fit rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-charcoal/60 border border-hairline">
+                              Deliverable 0{idx + 1}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="mt-5 flex flex-wrap gap-2.5">
+                        {customDeliverables.map((item, idx) => (
+                          <div
+                            key={idx}
+                            className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/50 px-4 py-2 text-sm text-ink"
+                          >
+                            <CheckCircle2 size={15} className="shrink-0 text-emerald-700" />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <div className="grid gap-6 md:grid-cols-3">

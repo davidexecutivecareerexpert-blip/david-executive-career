@@ -1084,6 +1084,54 @@ export default function SiteBuilderTab() {
             </p>
           )}
         </div>
+
+        {/* Interactive Copilot Live Layout & Deliverables Preview */}
+        {(() => {
+          const rawPrompt = designPromptText.trim()
+          if (!rawPrompt) return null
+          const layoutMatch = rawPrompt.match(/(?:focus\s*(?:page\s*)?(?:layout|template|preset)|layout)\s*(?::|to|as|into)?\s*([a-z0-9\s_-]+)/i)
+          const rawLayout = (layoutMatch?.[1] || '').toLowerCase()
+          const previewLayout = rawLayout.includes('split') || rawLayout.includes('dossier')
+            ? 'split-dossier'
+            : rawLayout.includes('grid') || rawLayout.includes('card') || rawLayout.includes('deliverables')
+            ? 'deliverables-grid'
+            : 'executive-brief'
+          const bulletsMatch = rawPrompt.match(/(?:focus\s*(?:page\s*)?(?:bullets?|deliverables?|items?)|deliverables?|bullets?)\s*(?::|to|as)?\s*([\s\S]+?)(?=\n\s*(?:heading|title|subheading|eyebrow|body|cta|button|layout|template|style)\s*:|$)/i)
+          const previewBullets = bulletsMatch
+            ? bulletsMatch[1]
+                .split(/\r?\n|\s*\|\s*|\s*;\s*/)
+                .map((s) => s.replace(/^(?:[-*•]+|\d+[.)])\s*/, '').trim())
+                .filter(Boolean)
+            : []
+
+          if (!layoutMatch && previewBullets.length === 0) return null
+
+          return (
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/35 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-900">
+                  Live Copilot Preview · Layout: <code className="rounded bg-white px-1.5 py-0.5 text-ink">{previewLayout}</code>
+                </span>
+                <span className="text-[11px] text-charcoal/65">
+                  {previewBullets.length} parsed bullet{previewBullets.length === 1 ? '' : 's'}
+                </span>
+              </div>
+              {previewBullets.length > 0 && (
+                <div className={previewLayout === 'deliverables-grid' ? 'grid gap-2 sm:grid-cols-2' : 'space-y-1.5'}>
+                  {previewBullets.map((b, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-2 rounded-lg border border-hairline bg-white px-3 py-2 text-xs text-ink"
+                    >
+                      <span className="font-semibold text-emerald-800">0{i + 1}.</span>
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })()}
       </div>
 
       {/* Page Selector Tabs */}
@@ -1216,6 +1264,21 @@ export default function SiteBuilderTab() {
                   >
                     <span>Create Focus Page</span>
                   </button>
+                  {!sectionData?.ctaTarget?.startsWith('/focus/') && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const slugPart = (sectionData.label || def.label || def.id)
+                          .toLowerCase()
+                          .replace(/[^a-z0-9]+/g, '-')
+                          .replace(/^-|-$/g, '') || 'executive-brief'
+                        updateSection(def.id, { ctaTarget: `/focus/${slugPart}` as any })
+                      }}
+                      className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-3 py-1 text-[11px] font-medium text-charcoal/80 hover:border-ink hover:text-ink"
+                    >
+                      Link /focus/{(sectionData.label || def.label || def.id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'executive-brief'}
+                    </button>
+                  )}
                   {sectionData?.ctaTarget?.startsWith('/focus/') && (
                     <a
                       href={sectionData?.ctaTarget}
@@ -1405,6 +1468,31 @@ export default function SiteBuilderTab() {
                                 placeholder={"Board-ready executive narrative\nCompensation & equity benchmarking\n90-day leadership onboarding roadmap"}
                                 className={`mt-1.5 ${inputStyle}`}
                               />
+                            </div>
+                          </div>
+                          {/* Live Focus Preview */}
+                          <div className="rounded-lg border border-hairline bg-white p-3.5 space-y-2">
+                            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-charcoal/60">
+                              <span>Live Focus Preview ({sectionData.focusLayout ?? 'executive-brief'})</span>
+                              <a href={sectionData.ctaTarget} target="_blank" rel="noreferrer" className="text-emerald-800 hover:underline">
+                                Open Full Route ↗
+                              </a>
+                            </div>
+                            <p className="font-serif text-sm font-semibold text-ink">
+                              {sectionData.heading || sectionData.label || def.label}
+                            </p>
+                            <div className={(sectionData.focusLayout ?? 'executive-brief') === 'deliverables-grid' ? 'grid gap-2 sm:grid-cols-2' : 'space-y-1.5'}>
+                              {(sectionData.focusDeliverables ?? []).filter(Boolean).length > 0 ? (
+                                (sectionData.focusDeliverables ?? []).filter(Boolean).map((bullet, idx) => (
+                                  <div key={idx} className="rounded border border-hairline/80 bg-alabaster/50 px-2.5 py-1.5 text-xs text-charcoal/85">
+                                    • {bullet}
+                                  </div>
+                                ))
+                              ) : (
+                                <p className="text-xs italic text-charcoal/55">
+                                  No custom bullets added yet—default 3-step mandate pillars will render.
+                                </p>
+                              )}
                             </div>
                           </div>
                         </div>

@@ -5,7 +5,7 @@ import {
   DEFAULT_ARTICLES,
   handleArticleImageError,
   saveArticles,
-  useArticles,
+  useArticlesState,
   type ExecutiveArticle,
 } from '../../lib/articlesStore'
 import { useSiteSettings } from '../../lib/siteSettings'
@@ -32,12 +32,23 @@ const EMPTY_ARTICLE: ExecutiveArticle = {
 const inputClass = 'mt-1.5 w-full rounded-xl border border-hairline bg-white px-4 py-3 text-sm outline-none transition focus:border-ink'
 
 export default function ArticlesTab() {
-  const articles = useArticles()
+  const { articles, loading: articlesLoading, error: loadError, reload } = useArticlesState()
   const { settings } = useSiteSettings()
   const [selectedId, setSelectedId] = useState<string | null>(DEFAULT_ARTICLES[0].id)
   const [draft, setDraft] = useState<ExecutiveArticle>(DEFAULT_ARTICLES[0])
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
+  const [messageIsError, setMessageIsError] = useState(false)
+
+  const clearMessage = () => {
+    setMessage('')
+    setMessageIsError(false)
+  }
+
+  const showError = (text: string) => {
+    setMessage(text)
+    setMessageIsError(true)
+  }
 
   useEffect(() => {
     if (selectedId && !articles.some((article) => article.id === selectedId)) {
@@ -49,13 +60,13 @@ export default function ArticlesTab() {
   const selectArticle = (article: ExecutiveArticle) => {
     setSelectedId(article.id)
     setDraft(article)
-    setMessage('')
+    clearMessage()
   }
 
   const startNew = () => {
     setSelectedId(null)
     setDraft({ ...EMPTY_ARTICLE, id: crypto.randomUUID(), takeaways: [''] })
-    setMessage('')
+    clearMessage()
   }
 
   const updateDraft = <K extends keyof ExecutiveArticle>(key: K, value: ExecutiveArticle[K]) =>
@@ -65,13 +76,17 @@ export default function ArticlesTab() {
     updateDraft('takeaways', draft.takeaways.map((takeaway, current) => current === index ? value : takeaway))
 
   const publish = async () => {
+    if (articlesLoading || loadError) {
+      showError('Wait for the published library to load successfully before saving changes.')
+      return
+    }
     if (!draft.title.trim() || !draft.summary.trim() || !draft.body.trim()) {
-      setMessage('Title, executive summary, and full body are required.')
+      showError('Title, executive summary, and full body are required.')
       return
     }
 
     setBusy(true)
-    setMessage('')
+    clearMessage()
     try {
       const cleanDraft = {
         ...draft,
@@ -90,7 +105,7 @@ export default function ArticlesTab() {
       setSelectedId(cleanDraft.id)
       setMessage(exists ? 'Article updated and published live.' : 'Article published live.')
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Unable to publish this article.')
+      showError(error instanceof Error ? error.message : 'Unable to publish this article.')
     } finally {
       setBusy(false)
     }
@@ -98,8 +113,12 @@ export default function ArticlesTab() {
 
   const remove = async () => {
     if (!selectedId) return
+    if (articlesLoading || loadError) {
+      showError('Wait for the published library to load successfully before deleting an article.')
+      return
+    }
     setBusy(true)
-    setMessage('')
+    clearMessage()
     try {
       const next = articles.filter((article) => article.id !== selectedId)
       await saveArticles(next)
@@ -107,7 +126,7 @@ export default function ArticlesTab() {
       setDraft(next[0] ?? EMPTY_ARTICLE)
       setMessage('Article deleted from the live publication.')
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Unable to delete this article.')
+      showError(error instanceof Error ? error.message : 'Unable to delete this article.')
     } finally {
       setBusy(false)
     }
@@ -127,6 +146,23 @@ export default function ArticlesTab() {
           <Plus size={15} /> New Article
         </button>
       </div>
+
+      {loadError && (
+        <div role="alert" className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
+          <div>
+            <p className="font-semibold">Unable to load the published article library.</p>
+            <p className="mt-1">{loadError} The locally cached library is shown, and publishing is paused to protect saved articles.</p>
+          </div>
+          <button type="button" onClick={reload} className="rounded-full border border-red-300 px-4 py-2 text-xs font-semibold hover:bg-red-100">
+            Retry load
+          </button>
+        </div>
+      )}
+      {articlesLoading && (
+        <p role="status" className="mb-7 rounded-2xl border border-hairline bg-white px-5 py-4 text-sm text-charcoal/65">
+          Loading the published article library...
+        </p>
+      )}
 
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-white px-5 py-4 text-sm shadow-sm">
         <div>
@@ -286,14 +322,21 @@ export default function ArticlesTab() {
                 <span className="mt-1 block text-[11px] font-normal text-charcoal/50">Separate paragraphs with a blank line.</span>
               </label>
 
-              {message && <p role="status" className="rounded-xl bg-alabaster px-4 py-3 text-sm text-charcoal/75">{message}</p>}
+              {message && (
+                <p
+                  role={messageIsError ? 'alert' : 'status'}
+                  className={`rounded-xl px-4 py-3 text-sm ${messageIsError ? 'border border-red-200 bg-red-50 text-red-800' : 'bg-alabaster text-charcoal/75'}`}
+                >
+                  {message}
+                </p>
+              )}
 
               <div className="flex flex-wrap gap-3 border-t border-hairline pt-5">
-                <button type="button" disabled={busy} onClick={() => void publish()} className="btn-primary disabled:opacity-60">
-                  <Save size={15} /> {selectedId ? 'Update & Publish' : 'Publish Article'}
+                <button type="button" disabled={busy || articlesLoading || Boolean(loadError)} onClick={() => void publish()} className="btn-primary disabled:opacity-60">
+                  <Save size={15} /> {articlesLoading ? 'Loading library' : selectedId ? 'Update & Publish' : 'Publish Article'}
                 </button>
                 {selectedId && (
-                  <button type="button" disabled={busy} onClick={() => void remove()} className="inline-flex items-center gap-2 rounded-full border border-red-200 px-5 py-3 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-60">
+                  <button type="button" disabled={busy || articlesLoading || Boolean(loadError)} onClick={() => void remove()} className="inline-flex items-center gap-2 rounded-full border border-red-200 px-5 py-3 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-60">
                     <Trash2 size={15} /> Delete
                   </button>
                 )}

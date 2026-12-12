@@ -1,4 +1,4 @@
-import { useEffect, useState, type SyntheticEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import { getSupabase } from './store'
 
 export interface ExecutiveArticle {
@@ -319,18 +319,39 @@ export const DEFAULT_ARTICLES: ExecutiveArticle[] = [
 ]
 
 const mergeArticleLibrary = (stored: ExecutiveArticle[]): ExecutiveArticle[] => {
-  const storedById = new Map(stored.map((article) => [article.id, article]))
-  const merged = DEFAULT_ARTICLES.map((article) => storedById.get(article.id) ?? article)
-  const defaults = new Set(DEFAULT_ARTICLES.map((article) => article.id))
-  return [...merged, ...stored.filter((article) => !defaults.has(article.id))]
+  const defaultsById = new Map(DEFAULT_ARTICLES.map((article) => [article.id, article]))
+  const storedIds = new Set(stored.map((article) => article.id))
+  const orderedStored = stored.map((article) => ({
+    ...defaultsById.get(article.id),
+    ...article,
+  }))
+  return [...orderedStored, ...DEFAULT_ARTICLES.filter((article) => !storedIds.has(article.id))]
+}
+
+function isExecutiveArticle(value: unknown): value is ExecutiveArticle {
+  if (!value || typeof value !== 'object') return false
+  const article = value as Partial<ExecutiveArticle>
+  return typeof article.id === 'string'
+    && typeof article.title === 'string'
+    && ['C-Suite Positioning', 'Executive Search', 'Board & Compensation'].includes(article.category ?? '')
+    && typeof article.readTime === 'string'
+    && typeof article.publishedDate === 'string'
+    && typeof article.summary === 'string'
+    && Array.isArray(article.takeaways)
+    && article.takeaways.every((takeaway) => typeof takeaway === 'string')
+    && typeof article.body === 'string'
+    && (article.coverImage === undefined || typeof article.coverImage === 'string')
+    && (article.featured === undefined || typeof article.featured === 'boolean')
 }
 
 function readLocalArticles(): ExecutiveArticle[] {
   try {
     const raw = localStorage.getItem(ARTICLES_STORAGE_KEY)
     if (!raw) return DEFAULT_ARTICLES
-    const parsed = JSON.parse(raw) as ExecutiveArticle[]
-    return Array.isArray(parsed) ? normalizeArticleCovers(mergeArticleLibrary(parsed)) : DEFAULT_ARTICLES
+    const parsed: unknown = JSON.parse(raw)
+    return Array.isArray(parsed) && parsed.every(isExecutiveArticle)
+      ? normalizeArticleCovers(mergeArticleLibrary(parsed))
+      : DEFAULT_ARTICLES
   } catch {
     return DEFAULT_ARTICLES
   }
@@ -345,45 +366,60 @@ export async function loadArticles(): Promise<ExecutiveArticle[]> {
   const supabase = getSupabase()
   if (!supabase) return readLocalArticles()
 
-  try {
-    const client = await supabase
-    const { data, error } = await client.from('site_content').select('value').eq('key', 'articles').maybeSingle()
-    if (error) throw error
-    const articles = data?.value as ExecutiveArticle[] | undefined
-    if (Array.isArray(articles)) {
-      localStorage.setItem(ARTICLES_STORAGE_KEY, JSON.stringify(articles))
-      return normalizeArticleCovers(mergeArticleLibrary(articles))
-    }
-  } catch (error) {
-    console.error('Unable to load published articles from Supabase.', error)
+  const client = await supabase
+  const { data, error } = await client.from('site_content').select('value').eq('key', 'articles').maybeSingle()
+  if (error) throw new Error(`Unable to load published articles from Supabase: ${error.message}`)
+  if (data?.value === null || data?.value === undefined) return DEFAULT_ARTICLES
+  if (!Array.isArray(data.value) || !data.value.every(isExecutiveArticle)) {
+    throw new Error('The public.site_content row for key "articles" does not contain a valid article list.')
   }
-  return readLocalArticles()
+  return normalizeArticleCovers(mergeArticleLibrary(data.value))
 }
 
 export async function saveArticles(articles: ExecutiveArticle[]): Promise<void> {
   const normalized = normalizeArticleCovers(articles)
-  writeLocalArticles(normalized)
   const supabase = getSupabase()
-  if (!supabase) return
-
-  const client = await supabase
-  const { error } = await client.from('site_content').upsert({
-    key: 'articles',
-    value: normalized,
-    updated_at: new Date().toISOString(),
-  })
-  if (error) throw new Error(error.message)
+  if (supabase) {
+    const client = await supabase
+    const { error } = await client.from('site_content').upsert(
+      { key: 'articles', value: normalized, updated_at: new Date().toISOString() },
+      { onConflict: 'key' },
+    )
+    if (error) throw new Error(`Unable to save published articles to Supabase: ${error.message}`)
+  }
+  writeLocalArticles(normalized)
 }
 
-export function useArticles(): ExecutiveArticle[] {
+export function useArticlesState() {
   const [articles, setArticles] = useState<ExecutiveArticle[]>(readLocalArticles)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [reloadVersion, setReloadVersion] = useState(0)
+  const changeVersion = useRef(0)
+  const reload = useCallback(() => setReloadVersion((version) => version + 1), [])
 
   useEffect(() => {
     let active = true
-    const sync = () => setArticles(readLocalArticles())
+    const versionAtStart = changeVersion.current
+    const sync = () => {
+      changeVersion.current += 1
+      setArticles(readLocalArticles())
+      setError('')
+      setLoading(false)
+    }
     const load = async () => {
-      const loaded = await loadArticles()
-      if (active) setArticles(loaded)
+      setLoading(true)
+      setError('')
+      try {
+        const loaded = await loadArticles()
+        if (active && changeVersion.current === versionAtStart) setArticles(loaded)
+      } catch (loadError) {
+        if (active && changeVersion.current === versionAtStart) {
+          setError(loadError instanceof Error ? loadError.message : 'Unable to load published articles.')
+        }
+      } finally {
+        if (active && changeVersion.current === versionAtStart) setLoading(false)
+      }
     }
 
     window.addEventListener(ARTICLES_EVENT, sync)
@@ -394,7 +430,11 @@ export function useArticles(): ExecutiveArticle[] {
       window.removeEventListener(ARTICLES_EVENT, sync)
       window.removeEventListener('storage', sync)
     }
-  }, [])
+  }, [reloadVersion])
 
-  return articles
+  return { articles, loading, error, reload }
+}
+
+export function useArticles(): ExecutiveArticle[] {
+  return useArticlesState().articles
 }

@@ -105,6 +105,13 @@ export default function Footer() {
           <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.2 }}>
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">Direct Executive Desk</h3>
             <ul className="mt-5 space-y-4 text-sm">
+              <li className="flex items-start gap-2 text-white/65">
+                <LinkAccent />
+                <div>
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">Operating base</span>
+                  <span className="mt-1 block font-medium text-white/80">{settings.operatingBase}</span>
+                </div>
+              </li>
               {settings.contactEmail && (
                 <li>
                   <a href={`mailto:${settings.contactEmail}`} className={linkClass}>

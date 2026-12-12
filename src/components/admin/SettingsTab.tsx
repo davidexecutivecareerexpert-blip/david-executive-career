@@ -132,7 +132,19 @@ export default function SettingsTab() {
           Contact &amp; Social Links
         </h3>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
+              Operating Base / Headquarters
+            </label>
+            <input
+              type="text"
+              value={form.operatingBase}
+              onChange={(e) => setForm({ ...form, operatingBase: e.target.value })}
+              placeholder="Global Remote Advisory"
+              className="mt-1.5 w-full rounded-xl border border-hairline bg-alabaster/50 px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
+            />
+          </div>
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
               Official Email

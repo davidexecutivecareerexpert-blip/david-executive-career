@@ -7,6 +7,7 @@ import { useBooking } from '../BookingContext'
 import { handleArticleImageError } from '../lib/articlesStore'
 import { AuraCard, AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
 import SeoHead from '../components/SeoHead'
+import { useSiteSettings } from '../lib/siteSettings'
 
 const PILLARS = [
   {
@@ -28,6 +29,7 @@ const PILLARS = [
 
 function AboutContent() {
   const { openBooking } = useBooking()
+  const { settings } = useSiteSettings()
 
   return (
     <div className="pt-24 pb-12 md:pt-28 md:pb-16">
@@ -91,6 +93,10 @@ function AboutContent() {
             <h2 className="mt-2 font-serif text-2xl font-semibold text-ink">
               Why Senior Leaders Trust Our Practice
             </h2>
+            <div className="mt-5 rounded-xl border border-emerald-verify/20 bg-emerald-verify/[0.045] px-4 py-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-verify">Operating base</p>
+              <p className="mt-1 text-sm font-semibold text-ink">{settings.operatingBase}</p>
+            </div>
             <AuraStaggerGroup className="mt-6 space-y-6">
               {PILLARS.map((p) => {
                 const Icon = p.icon

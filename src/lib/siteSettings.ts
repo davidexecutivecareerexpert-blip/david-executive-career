@@ -7,6 +7,7 @@ export interface SiteSettings {
   contactEmail: string
   whatsappNumber: string
   linkedinUrl: string
+  operatingBase: string
   heroHeadline: string
   heroSubheadline: string
   adminPasscode: string
@@ -28,6 +29,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   contactEmail: 'advisory@davidexecutivecareer.com',
   whatsappNumber: '',
   linkedinUrl: 'https://linkedin.com',
+  operatingBase: 'Global Remote Advisory',
   heroHeadline: 'Executive Resumes Built for Senior Leadership & Board Appointments.',
   heroSubheadline:
     'We transform career histories for Directors, VPs, and C-Suite leaders into high-impact, ATS-proof executive narratives that land interviews at top global firms.',

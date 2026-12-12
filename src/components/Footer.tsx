@@ -142,15 +142,19 @@ export default function Footer() {
           className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40"
         >
           <p>© {new Date().getFullYear()} David Executive Career. All rights reserved. Strict NDA Protected.</p>
-          <Link
-            to="/admin"
-            className="group inline-flex items-center gap-1.5 text-white/35 transition duration-300 hover:text-white"
-            title="Executive Admin Portal"
-          >
-            <LinkAccent />
-            <Lock size={12} className="text-emerald-verify" />
-            <span>Admin</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/privacy" className="transition hover:text-white">Privacy</Link>
+            <Link to="/terms" className="transition hover:text-white">Terms</Link>
+            <Link
+              to="/admin"
+              className="group inline-flex items-center gap-1.5 text-white/35 transition duration-300 hover:text-white"
+              title="Executive Admin Portal"
+            >
+              <LinkAccent />
+              <Lock size={12} className="text-emerald-verify" />
+              <span>Admin</span>
+            </Link>
+          </div>
         </motion.div>
       </div>
     </footer>

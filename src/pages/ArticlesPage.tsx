@@ -6,6 +6,7 @@ import { useBooking } from '../BookingContext'
 import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
 import ArticleReviews from '../components/ArticleReviews'
 import { AuraCard, AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
+import SeoHead from '../components/SeoHead'
 
 const FILTERS = ['All Articles', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
@@ -241,5 +242,5 @@ function ArticlesContent() {
 }
 
 export default function ArticlesPage() {
-  return <PageShell><ArticlesContent /></PageShell>
+  return <PageShell><SeoHead title="Executive Articles & Briefings | David Executive Career" description="Long-form executive career briefings on search, board positioning, P&L, and compensation." path="/articles" /><ArticlesContent /></PageShell>
 }

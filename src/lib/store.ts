@@ -163,6 +163,8 @@ export async function addLead(input: NewLead, file: File | null): Promise<{ resu
   return { resumeStored: true }
 }
 
+export const submitLead = addLead
+
 export async function listLeads(): Promise<Lead[]> {
   const sb = getSupabase()
   if (!sb) return readLocal<Lead[]>(LEADS_KEY, [])

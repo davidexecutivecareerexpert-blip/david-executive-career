@@ -17,6 +17,7 @@ import { useBooking } from '../BookingContext'
 import { handleArticleImageError } from '../lib/articlesStore'
 import { AuraCard, AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
 import { Link } from 'react-router-dom'
+import SeoHead from '../components/SeoHead'
 
 const REGIONS = [
   {
@@ -336,5 +337,5 @@ function InsightsContent() {
 }
 
 export default function InsightsPage() {
-  return <PageShell><InsightsContent /></PageShell>
+  return <PageShell><SeoHead title="Executive Market Intelligence | David Executive Career" description="Global executive search benchmarks and actionable career playbooks." path="/insights" /><InsightsContent /></PageShell>
 }

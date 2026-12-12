@@ -1,15 +1,21 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import TransformationsPage from './pages/TransformationsPage'
 import ServicesPage from './pages/ServicesPage'
 import AboutPage from './pages/AboutPage'
-import InsightsPage from './pages/InsightsPage'
-import ArticlesPage from './pages/ArticlesPage'
 import BookPage from './pages/BookPage'
 import { checkAndRunAutoPublish } from './lib/autoArticleEngine'
+import ErrorBoundary from './components/ErrorBoundary'
 
 const Admin = lazy(() => import('./pages/Admin'))
+const ArticlesPage = lazy(() => import('./pages/ArticlesPage'))
+const InsightsPage = lazy(() => import('./pages/InsightsPage'))
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
+const TermsPage = lazy(() => import('./pages/TermsPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+
+const routeFallback = <div className="min-h-[40vh] p-10 text-sm text-charcoal/60">Loading executive content…</div>
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -25,26 +31,23 @@ export default function App() {
   }, [])
 
   return (
-    <>
+    <ErrorBoundary>
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/transformations" element={<TransformationsPage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/insights" element={<InsightsPage />} />
-        <Route path="/articles" element={<ArticlesPage />} />
-        <Route path="/book" element={<BookPage />} />
-        <Route
-          path="/admin"
-          element={
-            <Suspense fallback={<div className="p-10 text-sm text-charcoal/60">Loading</div>}>
-              <Admin />
-            </Suspense>
-          }
-        />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </>
+      <Suspense fallback={routeFallback}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/transformations" element={<TransformationsPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/insights" element={<InsightsPage />} />
+          <Route path="/articles" element={<ArticlesPage />} />
+          <Route path="/book" element={<BookPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   )
 }

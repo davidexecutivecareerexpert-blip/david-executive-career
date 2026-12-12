@@ -5,10 +5,12 @@ import DeliverablesBlueprint from '../components/DeliverablesBlueprint'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import FAQ from '../components/FAQ'
 import { AuraCard, AuraReveal } from '../components/AuraReveal'
+import SeoHead from '../components/SeoHead'
 
 export default function ServicesPage() {
   return (
     <PageShell>
+      <SeoHead title="Executive Advisory & Process | David Executive Career" description="Bespoke executive career architecture, positioning, and advisory methodology." path="/services" />
       <div className="pt-28">
         <AuraReveal beat={1} variant="glide-left">
         <section className="container-x pb-6">

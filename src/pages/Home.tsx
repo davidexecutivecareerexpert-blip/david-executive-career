@@ -17,15 +17,23 @@ import FAQ from '../components/FAQ'
 import ArticlesPreview from '../components/ArticlesPreview'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { AuraReveal } from '../components/AuraReveal'
+import SeoHead from '../components/SeoHead'
+import DossierLeadMagnet from '../components/DossierLeadMagnet'
 
 export default function Home() {
   return (
     <PageShell>
+      <SeoHead title="David Executive Career | Executive Resume & Career Advisory" description="Executive resume architecture, boardroom positioning, and confidential career advisory for senior leaders." path="/" />
       <Hero />
       <AuraReveal beat={1} variant="glide-left"><Ticker /></AuraReveal>
       <AuraReveal beat={2} variant="glide-right"><Metrics /></AuraReveal>
       <AuraReveal beat={3} variant="glide-left"><ExecutiveEdgeSection /></AuraReveal>
       <AuraReveal beat={0} variant="glide-right"><BeforeAfterViewer /></AuraReveal>
+      <AuraReveal beat={1} variant="glide-left">
+        <section className="container-x pb-24">
+          <DossierLeadMagnet />
+        </section>
+      </AuraReveal>
       <AuraReveal beat={1} variant="glide-left"><SearchIntelligenceSection /></AuraReveal>
       <AuraReveal beat={2} variant="glide-right"><ExecutiveSuiteShowcase /></AuraReveal>
       <AuraReveal beat={3} variant="glide-left"><ReadinessDiagnostic /></AuraReveal>

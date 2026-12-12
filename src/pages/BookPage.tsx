@@ -5,6 +5,7 @@ import ExecutiveIntakeForm from '../components/ExecutiveIntakeForm'
 import { useSiteSettings } from '../lib/siteSettings'
 import { handleArticleImageError } from '../lib/articlesStore'
 import { AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
+import SeoHead from '../components/SeoHead'
 
 const STEPS = [
   'Submit your current resume or LinkedIn profile for confidential review.',
@@ -95,6 +96,7 @@ function BookContent() {
 export default function BookPage() {
   return (
     <PageShell>
+      <SeoHead title="Private Executive Consultation | David Executive Career" description="Request a confidential executive resume and career audit." path="/book" />
       <BookContent />
     </PageShell>
   )

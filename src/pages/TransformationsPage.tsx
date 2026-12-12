@@ -5,6 +5,8 @@ import ReadinessDiagnostic from '../components/ReadinessDiagnostic'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { useBooking } from '../BookingContext'
 import { AuraCard, AuraReveal } from '../components/AuraReveal'
+import SeoHead from '../components/SeoHead'
+import DossierLeadMagnet from '../components/DossierLeadMagnet'
 
 function TransformationsContent() {
   const { openBooking } = useBooking()
@@ -25,6 +27,12 @@ function TransformationsContent() {
 
       <AuraReveal beat={2} variant="glide-right"><BeforeAfterViewer /></AuraReveal>
       <AuraReveal beat={3} variant="glide-left"><ReadinessDiagnostic /></AuraReveal>
+
+      <AuraReveal beat={0} variant="glide-right">
+        <section className="container-x pb-24">
+          <DossierLeadMagnet />
+        </section>
+      </AuraReveal>
 
       <AuraReveal beat={0} variant="glide-right">
       <section className="container-x pb-24">
@@ -53,6 +61,7 @@ function TransformationsContent() {
 export default function TransformationsPage() {
   return (
     <PageShell>
+      <SeoHead title="Executive Resume Transformations | David Executive Career" description="Inspect board-ready executive resume transformations and request a private career audit." path="/transformations" />
       <TransformationsContent />
     </PageShell>
   )

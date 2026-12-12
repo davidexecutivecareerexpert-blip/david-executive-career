@@ -6,6 +6,7 @@ import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { useBooking } from '../BookingContext'
 import { handleArticleImageError } from '../lib/articlesStore'
 import { AuraCard, AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
+import SeoHead from '../components/SeoHead'
 
 const PILLARS = [
   {
@@ -125,6 +126,7 @@ function AboutContent() {
 export default function AboutPage() {
   return (
     <PageShell>
+      <SeoHead title="About David Executive Career | Executive Career Advisory" description="Learn about David Executive Career's global executive positioning standards." path="/about" />
       <AboutContent />
     </PageShell>
   )

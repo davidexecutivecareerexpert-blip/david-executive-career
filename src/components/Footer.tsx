@@ -57,7 +57,13 @@ export default function Footer() {
       <div className="container-x relative py-16 sm:py-20">
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
           <motion.div {...reveal}>
-            <Logo className="h-12 brightness-0 invert" />
+            <motion.div
+              animate={{ scale: [1, 1.025, 1], opacity: [0.88, 1, 0.88], filter: ['drop-shadow(0 0 0 rgba(16,185,129,0))', 'drop-shadow(0 0 14px rgba(16,185,129,0.32))', 'drop-shadow(0 0 0 rgba(16,185,129,0))'] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-block origin-left"
+            >
+              <Logo className="h-12 brightness-0 invert" />
+            </motion.div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
               Global executive resume architecture and career positioning for Directors, Vice Presidents, and C-Suite leaders.
             </p>

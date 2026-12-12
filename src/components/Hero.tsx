@@ -17,11 +17,11 @@ const cardPose = (index: number, activeIndex: number, isHovered: boolean) => {
   if (offset === 0) return { x: 0, y: 0, rotate: 0, scale: 1, zIndex: 30, opacity: 1 }
   if (offset === 1) {
     return isHovered
-      ? { x: 46, y: 8, rotate: 7, scale: 0.96, zIndex: 20, opacity: 1 }
+      ? { x: 58, y: 8, rotate: 7, scale: 0.96, zIndex: 20, opacity: 1 }
       : { x: 14, y: 12, rotate: 3, scale: 0.96, zIndex: 20, opacity: 1 }
   }
   return isHovered
-    ? { x: -46, y: 14, rotate: -7, scale: 0.92, zIndex: 10, opacity: 1 }
+    ? { x: -58, y: 14, rotate: -7, scale: 0.92, zIndex: 10, opacity: 1 }
     : { x: -14, y: 22, rotate: -3, scale: 0.92, zIndex: 10, opacity: 1 }
 }
 

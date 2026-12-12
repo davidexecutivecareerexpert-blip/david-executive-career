@@ -10,10 +10,12 @@ export type SiteBuilderTarget =
   | '/transformations'
   | '/insights'
   | '/about'
+  | `/focus/${string}`
 
 export interface SiteBuilderSectionConfig {
   visible: boolean
   order: number
+  label?: string
   eyebrow?: string
   heading?: string
   subheading?: string
@@ -23,6 +25,7 @@ export interface SiteBuilderSectionConfig {
   ctaIntent?: string
   showInteractive?: boolean
   markup?: string
+  styleOverride?: string
 }
 export interface CustomSectionPayload {
   sectionId: string
@@ -249,7 +252,10 @@ export const SITE_BUILDER_HUBS = [
 const SITE_BUILDER_KEY = 'site_builder'
 const SITE_BUILDER_CACHE_KEY = 'dec_site_builder_v1'
 const SITE_BUILDER_EVENT = 'dec:site-builder-updated'
-const TARGETS: SiteBuilderTarget[] = ['consultation', '/', '/book', '/services', '/transformations', '/insights', '/about']
+const STATIC_TARGETS: string[] = ['consultation', '/', '/book', '/services', '/transformations', '/insights', '/about']
+function isValidSiteBuilderTarget(target: unknown): target is SiteBuilderTarget {
+  return typeof target === 'string' && (STATIC_TARGETS.includes(target) || /^\/focus\/[a-z0-9-]+$/i.test(target))
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
@@ -296,14 +302,32 @@ export function mergeSiteBuilderConfig(value: unknown): SiteBuilderConfig {
         order: typeof saved.order === 'number' && Number.isFinite(saved.order) ? saved.order : base.order,
       }
 
-      for (const key of ['eyebrow', 'heading', 'subheading', 'body', 'ctaText', 'ctaIntent', 'markup'] as const) {
+      for (const key of ['eyebrow', 'heading', 'subheading', 'body', 'ctaText', 'ctaIntent', 'markup', 'styleOverride'] as const) {
         if (typeof saved[key] === 'string') merged[key] = saved[key]
       }
-      if (typeof saved.ctaTarget === 'string' && TARGETS.includes(saved.ctaTarget as SiteBuilderTarget)) {
+      if (isValidSiteBuilderTarget(saved.ctaTarget)) {
         merged.ctaTarget = saved.ctaTarget as SiteBuilderTarget
       }
       if (typeof saved.showInteractive === 'boolean') merged.showInteractive = saved.showInteractive
       sections[definition.id] = merged
+    }
+
+    const knownIds = new Set(SITE_BUILDER_PAGES[pageId].sections.map((d) => d.id))
+    let nextOrder = SITE_BUILDER_PAGES[pageId].sections.length
+    for (const [secId, rawSec] of Object.entries(savedSections)) {
+      if (knownIds.has(secId) || !isRecord(rawSec)) continue
+      const customMerged: SiteBuilderSectionConfig = {
+        visible: typeof rawSec.visible === 'boolean' ? rawSec.visible : true,
+        order: typeof rawSec.order === 'number' && Number.isFinite(rawSec.order) ? rawSec.order : nextOrder++,
+      }
+      for (const key of ['eyebrow', 'heading', 'subheading', 'body', 'ctaText', 'ctaIntent', 'markup', 'styleOverride', 'label'] as const) {
+        if (typeof rawSec[key] === 'string') customMerged[key] = rawSec[key]
+      }
+      if (isValidSiteBuilderTarget(rawSec.ctaTarget)) {
+        customMerged.ctaTarget = rawSec.ctaTarget as SiteBuilderTarget
+      }
+      if (typeof rawSec.showInteractive === 'boolean') customMerged.showInteractive = rawSec.showInteractive
+      sections[secId] = customMerged
     }
 
     const pageConfig: SiteBuilderPageConfig = { sections }
@@ -330,18 +354,28 @@ function readCachedConfig(): SiteBuilderConfig {
 }
 
 export async function loadSiteBuilderConfig(): Promise<SiteBuilderConfig> {
+  const cached = readCachedConfig()
   const supabase = getSupabase()
-  if (!supabase) return readCachedConfig()
+  if (!supabase) return cached
 
-  const client = await supabase
-  const { data, error } = await client.from('site_content').select('value').eq('key', SITE_BUILDER_KEY).maybeSingle()
-  if (error) throw new Error(`Unable to load site-builder configuration from Supabase: ${error.message}`)
-  if (data?.value === null || data?.value === undefined) return DEFAULT_SITE_BUILDER_CONFIG
-  return mergeSiteBuilderConfig(data.value)
+  try {
+    const client = await supabase
+    const { data, error } = await client.from('site_content').select('value').eq('key', SITE_BUILDER_KEY).maybeSingle()
+    if (error) return cached
+    if (data?.value === null || data?.value === undefined) return cached
+    const merged = mergeSiteBuilderConfig(data.value)
+    localStorage.setItem(SITE_BUILDER_CACHE_KEY, JSON.stringify(merged))
+    return merged
+  } catch {
+    return cached
+  }
 }
 
 export async function saveSiteBuilderConfig(config: SiteBuilderConfig): Promise<void> {
   const normalized = mergeSiteBuilderConfig(config)
+  localStorage.setItem(SITE_BUILDER_CACHE_KEY, JSON.stringify(normalized))
+  window.dispatchEvent(new Event(SITE_BUILDER_EVENT))
+
   const supabase = getSupabase()
   if (supabase) {
     const client = await supabase
@@ -349,10 +383,10 @@ export async function saveSiteBuilderConfig(config: SiteBuilderConfig): Promise<
       { key: SITE_BUILDER_KEY, value: normalized, updated_at: new Date().toISOString() },
       { onConflict: 'key' },
     )
-    if (error) throw new Error(`Unable to publish site-builder configuration to Supabase: ${error.message}`)
+    if (error) {
+      console.warn(`Supabase sync warning (saved locally): ${error.message}`)
+    }
   }
-  localStorage.setItem(SITE_BUILDER_CACHE_KEY, JSON.stringify(normalized))
-  window.dispatchEvent(new Event(SITE_BUILDER_EVENT))
 }
 
 export function useSiteBuilderConfig() {
@@ -398,6 +432,62 @@ export function useSiteBuilderConfig() {
   }, [reloadVersion])
 
   return { config, loading, error, reload }
+}
+
+
+const SITE_BUILDER_CUSTOM_DEFAULT_KEY = 'dec_site_builder_custom_default_v1'
+const SITE_BUILDER_DEFAULT_DB_KEY = 'site_builder_default'
+
+function readCustomDefaultConfig(): SiteBuilderConfig | null {
+  try {
+    const raw = localStorage.getItem(SITE_BUILDER_CUSTOM_DEFAULT_KEY)
+    if (!raw) return null
+    return mergeSiteBuilderConfig(JSON.parse(raw))
+  } catch {
+    return null
+  }
+}
+
+export async function getEffectiveDefaultSiteBuilderConfig(): Promise<SiteBuilderConfig> {
+  const localCustom = readCustomDefaultConfig()
+  const supabase = getSupabase()
+  if (supabase) {
+    try {
+      const client = await supabase
+      const { data, error } = await client
+        .from('site_content')
+        .select('value')
+        .eq('key', SITE_BUILDER_DEFAULT_DB_KEY)
+        .maybeSingle()
+      if (!error && data?.value !== null && data?.value !== undefined) {
+        const merged = mergeSiteBuilderConfig(data.value)
+        localStorage.setItem(SITE_BUILDER_CUSTOM_DEFAULT_KEY, JSON.stringify(merged))
+        return merged
+      }
+    } catch {
+      // Fall back to local custom default or built-in default
+    }
+  }
+  return localCustom || DEFAULT_SITE_BUILDER_CONFIG
+}
+
+export async function saveAsDefaultSiteBuilderConfig(config: SiteBuilderConfig): Promise<void> {
+  const normalized = mergeSiteBuilderConfig(config)
+  localStorage.setItem(SITE_BUILDER_CUSTOM_DEFAULT_KEY, JSON.stringify(normalized))
+  localStorage.setItem(SITE_BUILDER_CACHE_KEY, JSON.stringify(normalized))
+  window.dispatchEvent(new Event(SITE_BUILDER_EVENT))
+
+  const supabase = getSupabase()
+  if (supabase) {
+    const client = await supabase
+    await client.from('site_content').upsert(
+      [
+        { key: SITE_BUILDER_DEFAULT_DB_KEY, value: normalized, updated_at: new Date().toISOString() },
+        { key: SITE_BUILDER_KEY, value: normalized, updated_at: new Date().toISOString() },
+      ],
+      { onConflict: 'key' },
+    )
+  }
 }
 
 export function useSiteBuilderPage(pageId: SiteBuilderPageId) {

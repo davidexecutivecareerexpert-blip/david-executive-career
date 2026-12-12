@@ -111,6 +111,34 @@ export function SafeCustomSectionSnippet({ markup }: { markup?: string }) {
   )
 }
 
+function parseStyleOverride(styleStr?: string): { className?: string; style?: React.CSSProperties } {
+  if (!styleStr || typeof styleStr !== 'string') return {}
+  const trimmed = styleStr.trim()
+  if (!trimmed) return {}
+
+  // If it looks like CSS declarations (contains : and ;)
+  if (trimmed.includes(':') && (trimmed.includes(';') || trimmed.includes('{'))) {
+    try {
+      const clean = trimmed.replace(/^\{|\}$/g, '')
+      const declarations = clean.split(';')
+      const styleObj: Record<string, string> = {}
+      for (const decl of declarations) {
+        const colonIdx = decl.indexOf(':')
+        if (colonIdx > 0) {
+          const prop = decl.slice(0, colonIdx).trim().replace(/-([a-z])/g, (_, g) => g.toUpperCase())
+          const val = decl.slice(colonIdx + 1).trim()
+          if (prop && val) styleObj[prop] = val
+        }
+      }
+      return { style: styleObj as React.CSSProperties }
+    } catch {
+      return { className: trimmed }
+    }
+  }
+
+  return { className: trimmed }
+}
+
 export function SiteBuilderPageBlocks({
   page,
   config,
@@ -124,16 +152,72 @@ export function SiteBuilderPageBlocks({
     <>
       {getOrderedSiteBuilderBlocks(page, config, blocks).map((block) => {
         const section = config?.pages?.[page]?.sections?.[block.id]
+        if (!section || section.visible === false) return null
+        const styleProps = parseStyleOverride(section.styleOverride)
+
+        const hasCustomTextOverride = !block.ctaInline && block.id !== "case-highlights" && Boolean(
+          section.eyebrow || section.heading || section.subheading || section.body
+        );
+
         return (
           <Fragment key={block.id}>
-            {block.content}
-            {section?.markup && <SafeCustomSectionSnippet markup={section.markup} />}
-            {!block.ctaInline && section && (
-              <SiteBuilderCTA page={page} section={section} />
-            )}
+            <div {...(section.styleOverride ? styleProps : {})}>
+              {hasCustomTextOverride && (
+                <div className="container-x pt-10 pb-2">
+                  {section.eyebrow && (
+                    <div className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+                      {section.eyebrow}
+                    </div>
+                  )}
+                  {section.heading && (
+                    <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+                      {section.heading}
+                    </h2>
+                  )}
+                  {section.subheading && (
+                    <p className="mt-2 text-lg font-medium text-charcoal/85">
+                      {section.subheading}
+                    </p>
+                  )}
+                  {section.body && (
+                    <p className="mt-3 max-w-3xl text-base leading-relaxed text-charcoal/75">
+                      {section.body}
+                    </p>
+                  )}
+                </div>
+              )}
+              {block.content}
+              {section?.markup && <SafeCustomSectionSnippet markup={section.markup} />}
+              {!block.ctaInline && (
+                <SiteBuilderCTA page={page} section={section} />
+              )}
+            </div>
           </Fragment>
         )
       })}
-    </>
+            {Object.entries(config?.pages?.[page]?.sections || {})
+          .filter(([secId]) => !blocks.some((b) => b.id === secId))
+          .sort(([, a], [, b]) => (a?.order ?? 999) - (b?.order ?? 999))
+          .map(([secId, secCfg]) => {
+            if (!secCfg || secCfg.visible === false) return null;
+            const styleProps = parseStyleOverride(secCfg.styleOverride);
+            return (
+              <Fragment key={secId}>
+                <div {...(secCfg.styleOverride ? styleProps : {})}>
+                  {(secCfg.eyebrow || secCfg.heading || secCfg.subheading || secCfg.body) && (
+                    <div className="container-x pt-10 pb-2">
+                      {secCfg.eyebrow && <div className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">{secCfg.eyebrow}</div>}
+                      {secCfg.heading && <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink md:text-4xl">{secCfg.heading}</h2>}
+                      {secCfg.subheading && <p className="mt-2 text-lg font-medium text-charcoal/85">{secCfg.subheading}</p>}
+                      {secCfg.body && <p className="mt-3 max-w-3xl text-base leading-relaxed text-charcoal/75">{secCfg.body}</p>}
+                    </div>
+                  )}
+                  {secCfg.markup && <SafeCustomSectionSnippet markup={secCfg.markup} />}
+                  <SiteBuilderCTA page={page} section={secCfg} />
+                </div>
+              </Fragment>
+            );
+          })}
+      </>
   )
 }

@@ -1,0 +1,186 @@
+import { useMemo } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
+import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
+import { useBooking, type ConsultationSource } from '../BookingContext'
+import {
+  SITE_BUILDER_PAGES,
+  useSiteBuilderConfig,
+  type SiteBuilderPageId,
+  type SiteBuilderSectionConfig,
+} from '../lib/siteBuilder'
+
+interface MatchedSection {
+  pageId: SiteBuilderPageId
+  pageLabel: string
+  sectionId: string
+  label: string
+  config: SiteBuilderSectionConfig
+}
+
+function slugifySection(label: string, sectionId: string): string {
+  const base = (label || sectionId.replace(/^custom-/, '').replace(/-[a-z0-9]+$/i, ''))
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  return base || 'executive-brief'
+}
+
+export default function FocusSectionPage() {
+  const { slug } = useParams<{ slug: string }>()
+  const navigate = useNavigate()
+  const { openConsultationRouter } = useBooking()
+  const { config, loading } = useSiteBuilderConfig()
+
+  const matched = useMemo<MatchedSection | null>(() => {
+    const cleanSlug = (slug || '').trim().toLowerCase()
+    const pageIds = Object.keys(SITE_BUILDER_PAGES) as SiteBuilderPageId[]
+
+    for (const pageId of pageIds) {
+      const pageSections = config?.pages?.[pageId]?.sections || {}
+      for (const [sectionId, secCfg] of Object.entries(pageSections)) {
+        if (!secCfg || secCfg.visible === false) continue
+        const targetSlug = (secCfg.ctaTarget || '').replace(/^\/focus\//, '').toLowerCase()
+        const derivedSlug = slugifySection(secCfg.label || secCfg.heading || sectionId, sectionId)
+        if (cleanSlug && (targetSlug === cleanSlug || derivedSlug === cleanSlug || sectionId.toLowerCase() === cleanSlug)) {
+          return {
+            pageId,
+            pageLabel: SITE_BUILDER_PAGES[pageId].label,
+            sectionId,
+            label: secCfg.label || secCfg.heading || sectionId,
+            config: secCfg,
+          }
+        }
+      }
+    }
+
+    for (const pageId of pageIds) {
+      const pageSections = config?.pages?.[pageId]?.sections || {}
+      for (const [sectionId, secCfg] of Object.entries(pageSections)) {
+        if (secCfg && secCfg.visible !== false && sectionId.startsWith('custom-')) {
+          return {
+            pageId,
+            pageLabel: SITE_BUILDER_PAGES[pageId].label,
+            sectionId,
+            label: secCfg.label || secCfg.heading || sectionId,
+            config: secCfg,
+          }
+        }
+      }
+    }
+    return null
+  }, [config, slug])
+
+  const title = matched?.config.heading || matched?.label || 'Executive Mandate Brief'
+  const eyebrow = matched?.config.eyebrow || `${matched?.pageLabel || 'Executive'} Focus Brief`
+  const subheading =
+    matched?.config.subheading ||
+    'Focused advisory scope, strategic positioning, and action steps built from your Site Builder section.'
+  const body =
+    matched?.config.body ||
+    'This dedicated focus page expands on your selected section so visitors clicking the section action button land on a clear, structured page aligned with that exact mandate.'
+  const ctaLabel = matched?.config.ctaText || 'Book Private Executive Consultation'
+
+  const handlePrimaryAction = () => {
+    const source: ConsultationSource = matched?.pageId || 'home'
+    openConsultationRouter({
+      source,
+      focus: title,
+      context: body,
+    })
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-alabaster text-ink">
+      <Navbar />
+      <main className="flex-1">
+        <section className="border-b border-hairline bg-white py-14 md:py-20">
+          <div className="container-x max-w-4xl">
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal/70 hover:text-ink"
+            >
+              <ArrowLeft size={14} /> Back to Previous View
+            </button>
+
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-900">
+              <Sparkles size={13} /> {eyebrow}
+            </div>
+
+            <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
+              {loading ? 'Loading focus brief…' : title}
+            </h1>
+
+            <p className="mt-4 text-lg font-medium leading-relaxed text-charcoal/85">{subheading}</p>
+            <p className="mt-4 text-base leading-relaxed text-charcoal/75">{body}</p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={handlePrimaryAction}
+                className="btn-primary inline-flex items-center gap-2"
+              >
+                <span>{ctaLabel}</span>
+                <ArrowRight size={16} />
+              </button>
+              <Link
+                to="/book"
+                className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3 text-sm font-medium text-ink hover:border-ink"
+              >
+                <span>Open Consultation Intake</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-12 md:py-16">
+          <div className="container-x max-w-4xl space-y-8">
+            <div className="grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  step: '01 · Mandate Clarity',
+                  detail: 'Align executive positioning, boardroom proof, and leadership scope around this exact focus area.',
+                },
+                {
+                  step: '02 · Evidence & Narrative',
+                  detail: 'Translate commercial outcomes, P&L impact, and cross-functional wins into decision-grade assets.',
+                },
+                {
+                  step: '03 · Execution Path',
+                  detail: 'Move directly into a tailored 1-on-1 strategy session or targeted advisory track.',
+                },
+              ].map((item) => (
+                <div key={item.step} className="rounded-2xl border border-hairline bg-white p-6 shadow-sm">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-800">
+                    <CheckCircle2 size={14} /> {item.step}
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-charcoal/80">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            {matched?.config.markup && (
+              <div className="rounded-2xl border border-hairline bg-white p-6 shadow-sm">
+                <div className="mb-3 text-xs font-semibold uppercase tracking-widest text-charcoal/60">
+                  Section Architectural Detail
+                </div>
+                <div
+                  className="prose max-w-none text-ink overflow-hidden"
+                  dangerouslySetInnerHTML={{
+                    __html: matched.config.markup
+                      .replace(/\bclassName=/g, 'class=')
+                      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, ''),
+                  }}
+                />
+              </div>
+            )}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+

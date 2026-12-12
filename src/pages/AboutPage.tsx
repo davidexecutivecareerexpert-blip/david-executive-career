@@ -130,8 +130,20 @@ function AboutContent() {
                 Every engagement begins with your career, your ambitions, and the leadership opportunities that genuinely fit.
               </p>
             </div>
-            <div className="flex items-center border-t border-white/10 p-8 lg:border-l lg:border-t-0">
-              <button type="button" onClick={() => openBooking()} className="btn-primary bg-white !text-ink hover:bg-white/90">
+            <div className="border-t border-white/10 p-8 lg:border-l lg:border-t-0">
+              <div className="relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-hairline shadow-sm">
+                <img
+                  src="/david.jpg"
+                  alt="David Eniola, Founder and Principal Executive Career Strategist"
+                  onError={handleArticleImageError}
+                  className="aspect-[4/5] w-full object-cover object-top"
+                />
+                <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/20 bg-ink/80 p-3 backdrop-blur-sm">
+                  <p className="text-xs font-semibold text-white">David Eniola, Founder & Principal Executive Career Strategist</p>
+                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-verify">Global Remote Advisory</p>
+                </div>
+              </div>
+              <button type="button" onClick={() => openBooking()} className="btn-primary mt-6 w-full bg-white !text-ink hover:bg-white/90">
                 Schedule a Private Consultation <ArrowRight size={15} />
               </button>
             </div>

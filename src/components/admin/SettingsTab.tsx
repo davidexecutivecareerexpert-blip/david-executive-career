@@ -185,24 +185,31 @@ export default function SettingsTab() {
             <h3 className="font-serif text-xl font-semibold text-ink">Executive Briefing Engine</h3>
             <p className="mt-1 text-sm text-charcoal/70">Publishes authoritative executive career briefings every 2–3 days.</p>
           </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={form.autoPublishConfig.enabled}
-            onClick={() =>
-              setForm({
-                ...form,
-                autoPublishConfig: {
-                  ...form.autoPublishConfig,
-                  enabled: !form.autoPublishConfig.enabled,
-                },
-              })
-            }
-            className={`relative h-7 w-12 rounded-full transition ${form.autoPublishConfig.enabled ? 'bg-emerald-verify' : 'bg-charcoal/25'}`}
-          >
-            <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition ${form.autoPublishConfig.enabled ? 'left-6' : 'left-1'}`} />
-            <span className="sr-only">{form.autoPublishConfig.enabled ? 'Pause automated publishing' : 'Enable automated publishing'}</span>
-          </button>
+          <div className="flex items-center gap-3">
+            <span className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
+              form.autoPublishConfig.enabled ? 'bg-emerald-verify/10 text-emerald-verify' : 'bg-charcoal/10 text-charcoal/60'
+            }`}>
+              {form.autoPublishConfig.enabled ? 'Active' : 'Paused'}
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={form.autoPublishConfig.enabled}
+              onClick={() =>
+                setForm({
+                  ...form,
+                  autoPublishConfig: {
+                    ...form.autoPublishConfig,
+                    enabled: !form.autoPublishConfig.enabled,
+                  },
+                })
+              }
+              className={`relative h-7 w-12 rounded-full transition ${form.autoPublishConfig.enabled ? 'bg-emerald-verify' : 'bg-charcoal/25'}`}
+            >
+              <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition ${form.autoPublishConfig.enabled ? 'left-6' : 'left-1'}`} />
+              <span className="sr-only">{form.autoPublishConfig.enabled ? 'Pause automated publishing' : 'Enable automated publishing'}</span>
+            </button>
+          </div>
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">

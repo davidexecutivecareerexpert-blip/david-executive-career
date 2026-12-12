@@ -49,7 +49,12 @@ function ArticlesContent() {
 
         {featured && (
           <article className="mt-14 overflow-hidden rounded-3xl border border-hairline bg-obsidian text-white shadow-[0_35px_90px_-55px_rgba(10,10,10,0.65)]">
-            <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="grid lg:grid-cols-[0.72fr_1.15fr_0.78fr]">
+              <div className="relative min-h-[280px] overflow-hidden border-b border-white/10 lg:border-b-0 lg:border-r">
+                <img src={featured.coverImage} alt="" className="absolute inset-0 h-full w-full object-cover grayscale-[25%] sepia-[12%]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-transparent" />
+                <span className="absolute bottom-5 left-5 font-serif text-xs uppercase tracking-[0.22em] text-white/70">Executive Journal</span>
+              </div>
               <div className="p-8 sm:p-12">
                 <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em]">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-verify/15 px-3 py-1.5 text-emerald-verify">
@@ -106,27 +111,34 @@ function ArticlesContent() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
-              className="group flex min-h-[390px] flex-col rounded-2xl border border-hairline bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-ink"
+              className="group flex min-h-[440px] flex-col overflow-hidden rounded-2xl border border-hairline bg-white shadow-sm transition hover:-translate-y-1 hover:border-ink"
             >
-              <div className="flex items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.14em]">
-                <span className="text-emerald-verify">{article.category}</span>
-                <span className="inline-flex items-center gap-1 whitespace-nowrap text-charcoal/45"><Clock3 size={12} /> {article.readTime}</span>
+              <div className="relative h-52 overflow-hidden border-b border-hairline">
+                <img src={article.coverImage} alt="" loading="lazy" className="h-full w-full object-cover grayscale-[20%] sepia-[10%] transition duration-700 group-hover:scale-[1.03]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
+                <span className="absolute bottom-4 left-5 font-serif text-[11px] uppercase tracking-[0.2em] text-white/75">Executive Journal</span>
               </div>
-              <h2 className="mt-5 text-xl font-semibold leading-snug group-hover:underline">{article.title}</h2>
-              <p className="mt-4 text-sm leading-relaxed text-charcoal/70">{article.summary}</p>
-              <div className="mt-6 border-t border-hairline pt-5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-charcoal/45">Key takeaways</p>
-                <ul className="mt-3 space-y-2">
-                  {article.takeaways.slice(0, 2).map((takeaway, takeawayIndex) => (
-                    <li key={takeawayIndex} className="flex gap-2 text-xs leading-relaxed text-charcoal/65">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-verify" /> {takeaway}
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex flex-1 flex-col p-7">
+                <div className="flex items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.14em]">
+                  <span className="text-emerald-verify">{article.category}</span>
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap text-charcoal/45"><Clock3 size={12} /> {article.readTime}</span>
+                </div>
+                <h2 className="mt-5 text-xl font-semibold leading-snug group-hover:underline">{article.title}</h2>
+                <p className="mt-4 text-sm leading-relaxed text-charcoal/70">{article.summary}</p>
+                <div className="mt-6 border-t border-hairline pt-5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-charcoal/45">Key takeaways</p>
+                  <ul className="mt-3 space-y-2">
+                    {article.takeaways.slice(0, 2).map((takeaway, takeawayIndex) => (
+                      <li key={takeawayIndex} className="flex gap-2 text-xs leading-relaxed text-charcoal/65">
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-verify" /> {takeaway}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <button type="button" onClick={() => setSelected(article)} className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
+                  Read full article <ArrowRight size={15} />
+                </button>
               </div>
-              <button type="button" onClick={() => setSelected(article)} className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-semibold uppercase tracking-[0.14em] text-ink">
-                Read full article <ArrowRight size={15} />
-              </button>
             </motion.article>
           ))}
         </div>
@@ -168,34 +180,41 @@ function ArticlesContent() {
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: 16, opacity: 0 }}
               onClick={(event) => event.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-7 shadow-2xl sm:p-10"
+              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
             >
-              <button type="button" onClick={() => setSelected(null)} aria-label="Close article" className="absolute right-5 top-5 rounded-full border border-hairline p-2">
+              <button type="button" onClick={() => setSelected(null)} aria-label="Close article" className="absolute right-5 top-5 z-10 rounded-full border border-white/30 bg-ink/40 p-2 text-white backdrop-blur-sm">
                 <X size={17} />
               </button>
-              <p className="pr-12 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">
-                {selected.category} · {selected.readTime}
-              </p>
-              <h2 id="article-reading-title" className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{selected.title}</h2>
-              <div className="mt-5 flex flex-wrap gap-4 text-xs text-charcoal/45">
-                <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} /> {formatDate(selected.publishedDate)}</span>
-                <span className="inline-flex items-center gap-1.5"><Clock3 size={13} /> {selected.readTime}</span>
+              <div className="relative h-64 overflow-hidden rounded-t-2xl">
+                <img src={selected.coverImage} alt="" className="h-full w-full object-cover grayscale-[20%] sepia-[10%]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
+                <p className="absolute bottom-5 left-7 font-serif text-xs uppercase tracking-[0.22em] text-white/70">Executive Journal</p>
               </div>
-              <p className="mt-6 text-base leading-relaxed text-charcoal/70">{selected.summary}</p>
-              <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-charcoal/80">
-                {selected.body.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              <div className="p-7 sm:p-10">
+                <p className="pr-12 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">
+                  {selected.category} · {selected.readTime}
+                </p>
+                <h2 id="article-reading-title" className="mt-4 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{selected.title}</h2>
+                <div className="mt-5 flex flex-wrap gap-4 text-xs text-charcoal/45">
+                  <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} /> {formatDate(selected.publishedDate)}</span>
+                  <span className="inline-flex items-center gap-1.5"><Clock3 size={13} /> {selected.readTime}</span>
+                </div>
+                <p className="mt-6 text-base leading-relaxed text-charcoal/70">{selected.summary}</p>
+                <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-charcoal/80">
+                  {selected.body.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                </div>
+                <div className="mt-8 rounded-xl border border-emerald-verify/20 bg-emerald-verify/[0.045] p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-verify">Key takeaways</p>
+                  <ul className="mt-4 space-y-3">
+                    {selected.takeaways.map((takeaway, index) => (
+                      <li key={index} className="flex gap-3 text-sm leading-relaxed"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-verify" />{takeaway}</li>
+                    ))}
+                  </ul>
+                </div>
+                <button type="button" onClick={() => { setSelected(null); openBooking() }} className="btn-primary mt-8">
+                  Discuss Your Positioning <ArrowRight size={15} />
+                </button>
               </div>
-              <div className="mt-8 rounded-xl border border-emerald-verify/20 bg-emerald-verify/[0.045] p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-verify">Key takeaways</p>
-                <ul className="mt-4 space-y-3">
-                  {selected.takeaways.map((takeaway, index) => (
-                    <li key={index} className="flex gap-3 text-sm leading-relaxed"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-verify" />{takeaway}</li>
-                  ))}
-                </ul>
-              </div>
-              <button type="button" onClick={() => { setSelected(null); openBooking() }} className="btn-primary mt-8">
-                Discuss Your Positioning <ArrowRight size={15} />
-              </button>
             </motion.article>
           </motion.div>
         )}

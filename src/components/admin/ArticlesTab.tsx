@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Check, Clock3, FileText, Plus, Save, Trash2 } from 'lucide-react'
 import {
+  COVER_PRESETS,
   DEFAULT_ARTICLES,
   saveArticles,
   useArticles,
@@ -24,6 +25,7 @@ const EMPTY_ARTICLE: ExecutiveArticle = {
   takeaways: [''],
   body: '',
   featured: false,
+  coverImage: COVER_PRESETS[0].url,
 }
 
 const inputClass = 'mt-1.5 w-full rounded-xl border border-hairline bg-white px-4 py-3 text-sm outline-none transition focus:border-ink'
@@ -220,6 +222,34 @@ export default function ArticlesTab() {
               </label>
 
               <div>
+                <label className="block text-xs font-semibold">
+                  Cover image URL
+                  <input
+                    type="url"
+                    value={draft.coverImage ?? ''}
+                    onChange={(event) => updateDraft('coverImage', event.target.value)}
+                    placeholder="https://images.unsplash.com/..."
+                    className={inputClass}
+                  />
+                </label>
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {COVER_PRESETS.map((preset) => (
+                    <button
+                      key={preset.label}
+                      type="button"
+                      onClick={() => updateDraft('coverImage', preset.url)}
+                      className={`overflow-hidden rounded-xl border text-left transition ${
+                        draft.coverImage === preset.url ? 'border-emerald-verify ring-2 ring-emerald-verify/15' : 'border-hairline hover:border-ink'
+                      }`}
+                    >
+                      <img src={preset.url} alt="" className="h-16 w-full object-cover grayscale-[20%] sepia-[10%]" />
+                      <span className="block px-2 py-2 text-[10px] font-semibold leading-tight text-charcoal">{preset.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold">Key takeaways</span>
                   <button
@@ -277,6 +307,11 @@ export default function ArticlesTab() {
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-verify"><span className="h-1.5 w-1.5 rounded-full bg-emerald-verify" /> Live</span>
           </div>
           <article className="overflow-hidden rounded-2xl border border-hairline bg-white shadow-[0_30px_80px_-45px_rgba(10,10,10,0.5)]">
+            <div className="relative h-52 overflow-hidden bg-obsidian">
+              {draft.coverImage && <img src={draft.coverImage} alt="" className="h-full w-full object-cover grayscale-[20%] sepia-[10%]" />}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
+              <span className="absolute bottom-4 left-7 font-serif text-[11px] uppercase tracking-[0.22em] text-white/70">Executive Journal</span>
+            </div>
             <div className="border-b border-hairline bg-obsidian px-7 py-6 text-white">
               <div className="flex items-center justify-between gap-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
                 <span className="text-emerald-verify">{draft.category || 'Category'}</span>

@@ -15,6 +15,13 @@ export interface SiteSettings {
 
 const STORAGE_KEY = 'dec_site_settings_v1'
 
+export const DEFAULT_AUTO_PUBLISH_CONFIG: AutoPublishConfig = {
+  enabled: false,
+  intervalDays: 3,
+  focusCategory: 'All',
+  lastAutoPublishedAt: '',
+}
+
 export const DEFAULT_SETTINGS: SiteSettings = {
   availabilityStatus: 'accepting',
   availabilityText: 'Accepting New Executive Clients',
@@ -25,12 +32,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   heroSubheadline:
     'We transform career histories for Directors, VPs, and C-Suite leaders into high-impact, ATS-proof executive narratives that land interviews at top global firms.',
   adminPasscode: 'david-admin-preview',
-  autoPublishConfig: {
-    enabled: false,
-    intervalDays: 3,
-    focusCategory: 'All',
-    lastAutoPublishedAt: '',
-  },
+  autoPublishConfig: DEFAULT_AUTO_PUBLISH_CONFIG,
 }
 
 export function getSiteSettings(): SiteSettings {

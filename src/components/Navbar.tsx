@@ -8,6 +8,7 @@ const links = [
   { label: 'Home', to: '/' },
   { label: 'Transformations', to: '/transformations' },
   { label: 'Advisory & Process', to: '/services' },
+  { label: 'Articles', to: '/articles' },
   { label: 'About David', to: '/about' },
   { label: 'Insights', to: '/insights' },
 ]

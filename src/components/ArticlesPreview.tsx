@@ -40,8 +40,8 @@ export default function ArticlesPreview({
             <p className="eyebrow text-white/55">{eyebrow}</p>
             <h2 className="mt-4 text-4xl font-semibold leading-[1.08] sm:text-5xl">{title}</h2>
           </div>
-          <Link to="/insights" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white/80 hover:text-white">
-            Explore all insights <ArrowRight size={16} />
+          <Link to="/articles" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white/80 hover:text-white">
+            Explore all articles <ArrowRight size={16} />
           </Link>
         </Reveal>
 

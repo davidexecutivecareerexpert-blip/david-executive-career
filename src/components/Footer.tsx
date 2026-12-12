@@ -37,6 +37,7 @@ export default function Footer() {
               <li><Link to="/" className="hover:text-ink">Home</Link></li>
               <li><Link to="/transformations" className="hover:text-ink">Transformations</Link></li>
               <li><Link to="/services" className="hover:text-ink">Advisory &amp; Process</Link></li>
+              <li><Link to="/articles" className="hover:text-ink">Articles</Link></li>
               <li><Link to="/about" className="hover:text-ink">About David</Link></li>
               <li><Link to="/insights" className="hover:text-ink">Executive Insights</Link></li>
               <li><Link to="/book" className="hover:text-ink">Private Consultation</Link></li>

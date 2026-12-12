@@ -5,6 +5,7 @@ import TransformationsPage from './pages/TransformationsPage'
 import ServicesPage from './pages/ServicesPage'
 import AboutPage from './pages/AboutPage'
 import InsightsPage from './pages/InsightsPage'
+import ArticlesPage from './pages/ArticlesPage'
 import BookPage from './pages/BookPage'
 
 const Admin = lazy(() => import('./pages/Admin'))
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/insights" element={<InsightsPage />} />
+        <Route path="/articles" element={<ArticlesPage />} />
         <Route path="/book" element={<BookPage />} />
         <Route
           path="/admin"

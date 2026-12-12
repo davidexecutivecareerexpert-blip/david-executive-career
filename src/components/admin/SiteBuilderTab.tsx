@@ -575,6 +575,21 @@ export default function SiteBuilderTab() {
     const updates: Partial<SiteBuilderSectionConfig> = {}
     const changeLogs: string[] = []
 
+    const normalizeFocusLayoutPreset = (raw: string): 'executive-brief' | 'deliverables-grid' | 'split-dossier' | null => {
+      const cleaned = raw.trim().toLowerCase().replace(/[_\s]+/g, '-')
+      if (cleaned.includes('split') || cleaned.includes('dossier')) return 'split-dossier'
+      if (cleaned.includes('deliverables') || cleaned.includes('grid') || cleaned.includes('cards') || cleaned.includes('2-col') || cleaned.includes('two-col')) return 'deliverables-grid'
+      if (cleaned.includes('executive') || cleaned.includes('brief') || cleaned.includes('list') || cleaned.includes('vertical')) return 'executive-brief'
+      return null
+    }
+
+    const parseDeliverablesList = (raw: string): string[] =>
+      raw
+        .split(/\r?\n|\s*\|\s*|\s*;\s*/)
+        .map((item) => item.replace(/^(?:[-*•]+|\d+[.)])\s*/, '').trim())
+        .filter(Boolean)
+
+
     const workingPrompt = explicitTargetMatch ? explicitTargetMatch[4].trim() : trimmed
 
     // 1. JSON structure
@@ -619,6 +634,22 @@ export default function SiteBuilderTab() {
           if (typeof parsed.markup === 'string') {
             updates.markup = parsed.markup.trim()
             changeLogs.push('Custom HTML markup applied')
+          }
+          if (typeof parsed.focusLayout === 'string') {
+            const preset = normalizeFocusLayoutPreset(parsed.focusLayout)
+            if (preset) {
+              updates.focusLayout = preset
+              changeLogs.push(`Focus layout set to "${preset}"`)
+            }
+          }
+          if (Array.isArray(parsed.focusDeliverables)) {
+            const items = parsed.focusDeliverables.map((x: unknown) => String(x || '').trim()).filter(Boolean)
+            updates.focusDeliverables = items
+            changeLogs.push(`Focus deliverables set (${items.length} item${items.length === 1 ? '' : 's'})`)
+          } else if (typeof parsed.focusDeliverables === 'string') {
+            const items = parseDeliverablesList(parsed.focusDeliverables)
+            updates.focusDeliverables = items
+            changeLogs.push(`Focus deliverables set (${items.length} item${items.length === 1 ? '' : 's'})`)
           }
         }
       } catch {
@@ -674,6 +705,22 @@ export default function SiteBuilderTab() {
         if (styleMatch) {
           updates.styleOverride = styleMatch[1].trim()
           changeLogs.push('Style override updated')
+          continue
+        }
+        const focusLayoutMatch = line.match(/^(?:focus\s*layout|focus\s*template|page\s*layout|layout)\s*:\s*(.+)$/i)
+        if (focusLayoutMatch) {
+          const preset = normalizeFocusLayoutPreset(focusLayoutMatch[1])
+          if (preset) {
+            updates.focusLayout = preset
+            changeLogs.push(`Focus layout set to "${preset}"`)
+          }
+          continue
+        }
+        const deliverablesMatch = line.match(/^(?:focus\s*(?:bullets?|deliverables?|items?)|deliverables?|bullets?)\s*:\s*(.+)$/i)
+        if (deliverablesMatch) {
+          const items = parseDeliverablesList(deliverablesMatch[1])
+          updates.focusDeliverables = items
+          changeLogs.push(`Focus deliverables set (${items.length} item${items.length === 1 ? '' : 's'})`)
         }
       }
     }
@@ -735,6 +782,30 @@ export default function SiteBuilderTab() {
       if (ctaNLP) {
         updates.ctaText = ctaNLP[1].trim()
         changeLogs.push(`CTA label updated to "${updates.ctaText}"`)
+      }
+
+      const focusLayoutNLP = workingPrompt.match(/(?:switch|change|set|update|use|make)\s+(?:the\s+)?(?:focus(?:\s+page)?\s+)?(?:layout|template|preset)(?:\s+(?:to|as|into))?\s+["']?([a-z0-9\s_-]+)["']?/i)
+      if (focusLayoutNLP) {
+        const preset = normalizeFocusLayoutPreset(focusLayoutNLP[1])
+        if (preset) {
+          updates.focusLayout = preset
+          changeLogs.push(`Focus layout set to "${preset}"`)
+        }
+      }
+
+      const focusBulletsNLP = workingPrompt.match(/(?:add|set|update|replace|with)\s+(?:focus(?:\s+page)?\s+)?(?:bullets?|deliverables?|points?)\s*(?::|to|as)?\s+([\s\S]+?)(?=\n\s*(?:heading|title|subheading|eyebrow|body|cta|button|layout|template|style)\s*:|$)/i)
+      if (focusBulletsNLP && !/^(?:a|the|this|my)\s+(?:focus\s+page|section)\b/i.test(focusBulletsNLP[1].trim())) {
+        const rawList = focusBulletsNLP[1].trim()
+        const splitItems = rawList.includes('\n') || rawList.includes('|') || rawList.includes(';')
+          ? parseDeliverablesList(rawList)
+          : rawList.split(/,\s+(?=[A-Z0-9])/g).map((s) => s.trim()).filter(Boolean)
+        if (splitItems.length > 0) {
+          const existing = Array.isArray(currentSection.focusDeliverables) ? currentSection.focusDeliverables : []
+          const shouldAppend = /^add\b/i.test(focusBulletsNLP[0].trim()) && existing.length > 0
+          const merged = shouldAppend ? [...existing, ...splitItems] : splitItems
+          updates.focusDeliverables = merged
+          changeLogs.push(`Focus deliverables ${shouldAppend ? 'appended' : 'set'} (${merged.length} item${merged.length === 1 ? '' : 's'})`)
+        }
       }
     }
 
@@ -924,6 +995,63 @@ export default function SiteBuilderTab() {
         <p className="text-xs text-charcoal/70">
           Type any words describing the section, styling, metrics, or layout you want to build. Target page and section are inferred automatically (defaulting to {SITE_BUILDER_PAGES[activePage].label}).
         </p>
+
+        {/* Focus Layout & Deliverable Chips */}
+        <div className="space-y-2 rounded-xl border border-hairline bg-alabaster/60 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-charcoal/60">
+              Quick Focus Page Chips (Click to insert directive)
+            </span>
+            {designPromptText.trim() && (
+              <button
+                type="button"
+                onClick={() => setDesignPromptText('')}
+                className="text-[11px] font-medium text-charcoal/65 underline hover:text-ink"
+              >
+                Clear prompt
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              {
+                label: 'Layout: Executive Brief',
+                prompt: 'focus layout: executive-brief',
+              },
+              {
+                label: 'Layout: Deliverables Grid',
+                prompt: 'focus layout: deliverables-grid',
+              },
+              {
+                label: 'Layout: Split Dossier',
+                prompt: 'focus layout: split-dossier',
+              },
+              {
+                label: 'Bullets: Board & C-Suite Mandate',
+                prompt:
+                  'focus bullets: Boardroom positioning & governance narrative | Total compensation & equity benchmarking | First-90-day executive transition roadmap',
+              },
+              {
+                label: 'Bullets: Turnaround & Growth Scope',
+                prompt:
+                  'focus bullets: P&L diagnostic & margin acceleration levers | Operating cadence & leadership alignment | Investor & stakeholder alignment brief',
+              },
+            ].map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={() =>
+                  setDesignPromptText((prev) =>
+                    prev.trim() ? `${prev.trim()}\n${chip.prompt}` : chip.prompt
+                  )
+                }
+                className="rounded-full border border-hairline bg-white px-3 py-1 text-xs font-medium text-ink transition hover:border-emerald-700 hover:bg-emerald-50/70"
+              >
+                + {chip.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
@@ -1216,6 +1344,9 @@ export default function SiteBuilderTab() {
                             <option value="/insights">Insights Page (/insights)</option>
                             <option value="/about">About Page (/about)</option>
                             <option value="/">Home Page (/)</option>
+                            {sectionData.ctaTarget?.startsWith('/focus/') && (
+                              <option value={sectionData.ctaTarget}>Focus Page ({sectionData.ctaTarget})</option>
+                            )}
                           </select>
                         </div>
                         <div>
@@ -1231,6 +1362,53 @@ export default function SiteBuilderTab() {
                           />
                         </div>
                       </div>
+                      {sectionData.ctaTarget?.startsWith('/focus/') && (
+                        <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-4 space-y-4">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-900">
+                              Focus Page Template & Deliverables ({sectionData.ctaTarget})
+                            </span>
+                          </div>
+                          <div className="grid gap-4 sm:grid-cols-2">
+                            <div>
+                              <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
+                                Focus Page Layout Preset
+                              </label>
+                              <select
+                                value={sectionData.focusLayout ?? 'executive-brief'}
+                                onChange={(e) =>
+                                  updateSection(def.id, {
+                                    focusLayout: e.target.value as 'executive-brief' | 'deliverables-grid' | 'split-dossier',
+                                  })
+                                }
+                                className={`mt-1.5 ${inputStyle}`}
+                              >
+                                <option value="executive-brief">Executive Brief (Vertical List)</option>
+                                <option value="deliverables-grid">Deliverables Grid (2-Column Cards)</option>
+                                <option value="split-dossier">Split Dossier (Hero + Side Deliverables)</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal/65">
+                                Focus Page Bullet Points (1 per line)
+                              </label>
+                              <textarea
+                                rows={3}
+                                value={(sectionData.focusDeliverables ?? []).join('\n')}
+                                onChange={(e) =>
+                                  updateSection(def.id, {
+                                    focusDeliverables: e.target.value
+                                      .split(/\r?\n/)
+                                      .map((line) => line.replace(/^[-*•]\s*/, '')),
+                                  })
+                                }
+                                placeholder={"Board-ready executive narrative\nCompensation & equity benchmarking\n90-day leadership onboarding roadmap"}
+                                className={`mt-1.5 ${inputStyle}`}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      )}
                       {def.interactiveLabel && (
                         <div className="flex items-center gap-3 pt-2">
                           <input

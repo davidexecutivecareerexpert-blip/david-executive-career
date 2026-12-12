@@ -12,6 +12,8 @@ export type SiteBuilderTarget =
   | '/about'
   | `/focus/${string}`
 
+export type FocusPageLayoutPreset = 'executive-brief' | 'deliverables-grid' | 'split-dossier'
+
 export interface SiteBuilderSectionConfig {
   visible: boolean
   order: number
@@ -26,6 +28,8 @@ export interface SiteBuilderSectionConfig {
   showInteractive?: boolean
   markup?: string
   styleOverride?: string
+  focusLayout?: FocusPageLayoutPreset
+  focusDeliverables?: string[]
 }
 export interface CustomSectionPayload {
   sectionId: string

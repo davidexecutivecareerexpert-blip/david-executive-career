@@ -7,6 +7,7 @@ import { useBooking, type ConsultationSource } from '../BookingContext'
 import {
   SITE_BUILDER_PAGES,
   useSiteBuilderConfig,
+  type FocusPageLayoutPreset,
   type SiteBuilderPageId,
   type SiteBuilderSectionConfig,
 } from '../lib/siteBuilder'
@@ -26,6 +27,21 @@ function slugifySection(label: string, sectionId: string): string {
     .replace(/^-|-$/g, '')
   return base || 'executive-brief'
 }
+
+const DEFAULT_BRIEF_PILLARS = [
+  {
+    step: '01 · Mandate Clarity',
+    detail: 'Align executive positioning, boardroom proof, and leadership scope around this exact focus area.',
+  },
+  {
+    step: '02 · Evidence & Narrative',
+    detail: 'Translate commercial outcomes, P&L impact, and cross-functional wins into decision-grade assets.',
+  },
+  {
+    step: '03 · Execution Path',
+    detail: 'Move directly into a tailored 1-on-1 strategy session or targeted advisory track.',
+  },
+]
 
 export default function FocusSectionPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -81,6 +97,15 @@ export default function FocusSectionPage() {
     matched?.config.body ||
     'This dedicated focus page expands on your selected section so visitors clicking the section action button land on a clear, structured page aligned with that exact mandate.'
   const ctaLabel = matched?.config.ctaText || 'Book Private Executive Consultation'
+  const layout: FocusPageLayoutPreset = matched?.config.focusLayout || 'executive-brief'
+
+  const customDeliverables = useMemo(
+    () =>
+      (matched?.config.focusDeliverables || [])
+        .map((item) => item.trim())
+        .filter(Boolean),
+    [matched?.config.focusDeliverables]
+  )
 
   const handlePrimaryAction = () => {
     const source: ConsultationSource = matched?.pageId || 'home'
@@ -95,71 +120,151 @@ export default function FocusSectionPage() {
     <div className="min-h-screen flex flex-col bg-alabaster text-ink">
       <Navbar />
       <main className="flex-1">
-        <section className="border-b border-hairline bg-white py-14 md:py-20">
-          <div className="container-x max-w-4xl">
-            <button
-              type="button"
-              onClick={() => navigate(-1)}
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal/70 hover:text-ink"
-            >
-              <ArrowLeft size={14} /> Back to Previous View
-            </button>
-
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-900">
-              <Sparkles size={13} /> {eyebrow}
-            </div>
-
-            <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
-              {loading ? 'Loading focus brief…' : title}
-            </h1>
-
-            <p className="mt-4 text-lg font-medium leading-relaxed text-charcoal/85">{subheading}</p>
-            <p className="mt-4 text-base leading-relaxed text-charcoal/75">{body}</p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+        {layout === 'split-dossier' ? (
+          <section className="border-b border-hairline bg-white py-14 md:py-20">
+            <div className="container-x max-w-5xl">
               <button
                 type="button"
-                onClick={handlePrimaryAction}
-                className="btn-primary inline-flex items-center gap-2"
+                onClick={() => navigate(-1)}
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal/70 hover:text-ink"
               >
-                <span>{ctaLabel}</span>
-                <ArrowRight size={16} />
+                <ArrowLeft size={14} /> Back to Previous View
               </button>
-              <Link
-                to="/book"
-                className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3 text-sm font-medium text-ink hover:border-ink"
-              >
-                <span>Open Consultation Intake</span>
-              </Link>
+
+              <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-start">
+                <div className="lg:col-span-7">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-900">
+                    <Sparkles size={13} /> {eyebrow}
+                  </div>
+                  <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
+                    {loading ? 'Loading focus brief…' : title}
+                  </h1>
+                  <p className="mt-4 text-lg font-medium leading-relaxed text-charcoal/85">{subheading}</p>
+                  <p className="mt-4 text-base leading-relaxed text-charcoal/75">{body}</p>
+                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={handlePrimaryAction}
+                      className="btn-primary inline-flex items-center gap-2"
+                    >
+                      <span>{ctaLabel}</span>
+                      <ArrowRight size={16} />
+                    </button>
+                    <Link
+                      to="/book"
+                      className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3 text-sm font-medium text-ink hover:border-ink"
+                    >
+                      <span>Open Consultation Intake</span>
+                    </Link>
+                  </div>
+                </div>
+
+                <aside className="rounded-2xl border border-hairline bg-alabaster/70 p-6 shadow-sm lg:col-span-5">
+                  <div className="text-xs font-semibold uppercase tracking-widest text-emerald-900">
+                    Engagement Deliverables
+                  </div>
+                  <ul className="mt-4 space-y-3.5">
+                    {(customDeliverables.length > 0
+                      ? customDeliverables
+                      : DEFAULT_BRIEF_PILLARS.map((p) => `${p.step.replace(/^\d+\s*·\s*/, '')}: ${p.detail}`)
+                    ).map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-charcoal/85">
+                        <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-700" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ) : (
+          <section className="border-b border-hairline bg-white py-14 md:py-20">
+            <div className="container-x max-w-4xl">
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal/70 hover:text-ink"
+              >
+                <ArrowLeft size={14} /> Back to Previous View
+              </button>
+
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-900">
+                <Sparkles size={13} /> {eyebrow}
+              </div>
+
+              <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
+                {loading ? 'Loading focus brief…' : title}
+              </h1>
+
+              <p className="mt-4 text-lg font-medium leading-relaxed text-charcoal/85">{subheading}</p>
+              <p className="mt-4 text-base leading-relaxed text-charcoal/75">{body}</p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={handlePrimaryAction}
+                  className="btn-primary inline-flex items-center gap-2"
+                >
+                  <span>{ctaLabel}</span>
+                  <ArrowRight size={16} />
+                </button>
+                <Link
+                  to="/book"
+                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3 text-sm font-medium text-ink hover:border-ink"
+                >
+                  <span>Open Consultation Intake</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="py-12 md:py-16">
           <div className="container-x max-w-4xl space-y-8">
-            <div className="grid gap-6 md:grid-cols-3">
-              {[
-                {
-                  step: '01 · Mandate Clarity',
-                  detail: 'Align executive positioning, boardroom proof, and leadership scope around this exact focus area.',
-                },
-                {
-                  step: '02 · Evidence & Narrative',
-                  detail: 'Translate commercial outcomes, P&L impact, and cross-functional wins into decision-grade assets.',
-                },
-                {
-                  step: '03 · Execution Path',
-                  detail: 'Move directly into a tailored 1-on-1 strategy session or targeted advisory track.',
-                },
-              ].map((item) => (
-                <div key={item.step} className="rounded-2xl border border-hairline bg-white p-6 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-800">
-                    <CheckCircle2 size={14} /> {item.step}
+            {layout !== 'split-dossier' && (
+              <>
+                {customDeliverables.length > 0 ? (
+                  <div className="rounded-2xl border border-hairline bg-white p-6 md:p-8 shadow-sm">
+                    <div className="text-xs font-semibold uppercase tracking-widest text-emerald-900">
+                      Key Mandate Deliverables
+                    </div>
+                    <div
+                      className={
+                        layout === 'deliverables-grid'
+                          ? 'mt-5 grid gap-4 sm:grid-cols-2'
+                          : 'mt-5 space-y-3.5'
+                      }
+                    >
+                      {customDeliverables.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className={
+                            layout === 'deliverables-grid'
+                              ? 'flex items-start gap-3 rounded-xl border border-hairline bg-alabaster/50 p-4'
+                              : 'flex items-start gap-3 border-b border-hairline/60 pb-3 last:border-b-0 last:pb-0'
+                          }
+                        >
+                          <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-700" />
+                          <span className="text-sm leading-relaxed text-charcoal/85">{item}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-charcoal/80">{item.detail}</p>
-                </div>
-              ))}
-            </div>
+                ) : (
+                  <div className="grid gap-6 md:grid-cols-3">
+                    {DEFAULT_BRIEF_PILLARS.map((item) => (
+                      <div key={item.step} className="rounded-2xl border border-hairline bg-white p-6 shadow-sm">
+                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-800">
+                          <CheckCircle2 size={14} /> {item.step}
+                        </div>
+                        <p className="mt-3 text-sm leading-relaxed text-charcoal/80">{item.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
 
             {matched?.config.markup && (
               <div className="rounded-2xl border border-hairline bg-white p-6 shadow-sm">
@@ -183,4 +288,3 @@ export default function FocusSectionPage() {
     </div>
   )
 }
-

@@ -4,6 +4,7 @@ import PageShell from '../components/PageShell'
 import IndustriesGrid from '../components/IndustriesGrid'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import { useBooking } from '../BookingContext'
+import { handleArticleImageError } from '../lib/articlesStore'
 
 const PILLARS = [
   {
@@ -47,6 +48,20 @@ function AboutContent() {
             <p className="mt-4 text-base leading-relaxed text-charcoal/75">
               <strong>David Executive Career</strong> was founded to bridge the gap between high-performing Directors, Vice Presidents, and C-Suite executives and the global opportunities they deserve. By combining modern ATS precision with classic boardroom positioning, we ensure your credentials command immediate respect before you ever enter the interview room.
             </p>
+            <div className="mt-8 overflow-hidden rounded-2xl border border-hairline bg-obsidian shadow-[0_30px_70px_-50px_rgba(10,10,10,0.55)]">
+              <div className="relative h-72 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=1400&q=85"
+                  alt="Classic neoclassical executive architecture"
+                  onError={handleArticleImageError}
+                  className="h-full w-full object-cover grayscale-[35%] sepia-[18%] transition duration-700 hover:grayscale-0 hover:sepia-0"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
+                <p className="absolute bottom-5 left-6 max-w-sm font-serif text-lg leading-snug text-white">
+                  The standard is not volume. It is clarity, authority, and evidence.
+                </p>
+              </div>
+            </div>
             <div className="mt-8">
               <button
                 type="button"

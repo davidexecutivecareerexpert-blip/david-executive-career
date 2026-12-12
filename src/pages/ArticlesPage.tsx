@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, CalendarDays, Clock3, Sparkles, X } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
-import { useArticles, type ExecutiveArticle } from '../lib/articlesStore'
+import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
 
 const FILTERS = ['All Articles', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
@@ -51,7 +51,7 @@ function ArticlesContent() {
           <article className="mt-14 overflow-hidden rounded-3xl border border-hairline bg-obsidian text-white shadow-[0_35px_90px_-55px_rgba(10,10,10,0.65)]">
             <div className="grid lg:grid-cols-[0.72fr_1.15fr_0.78fr]">
               <div className="relative min-h-[280px] overflow-hidden border-b border-white/10 lg:border-b-0 lg:border-r">
-                <img src={featured.coverImage} alt="" className="absolute inset-0 h-full w-full object-cover grayscale-[25%] sepia-[12%]" />
+                <img src={featured.coverImage} alt="" onError={handleArticleImageError} className="absolute inset-0 h-full w-full object-cover grayscale-[25%] sepia-[12%]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-transparent" />
                 <span className="absolute bottom-5 left-5 font-serif text-xs uppercase tracking-[0.22em] text-white/70">Executive Journal</span>
               </div>
@@ -114,7 +114,7 @@ function ArticlesContent() {
               className="group flex min-h-[440px] flex-col overflow-hidden rounded-2xl border border-hairline bg-white shadow-sm transition hover:-translate-y-1 hover:border-ink"
             >
               <div className="relative h-52 overflow-hidden border-b border-hairline">
-                <img src={article.coverImage} alt="" loading="lazy" className="h-full w-full object-cover grayscale-[20%] sepia-[10%] transition duration-700 group-hover:scale-[1.03]" />
+                <img src={article.coverImage} alt="" loading="lazy" onError={handleArticleImageError} className="h-full w-full object-cover grayscale-[20%] sepia-[10%] transition duration-700 group-hover:scale-[1.03]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
                 <span className="absolute bottom-4 left-5 font-serif text-[11px] uppercase tracking-[0.2em] text-white/75">Executive Journal</span>
               </div>
@@ -186,7 +186,7 @@ function ArticlesContent() {
                 <X size={17} />
               </button>
               <div className="relative h-64 overflow-hidden rounded-t-2xl">
-                <img src={selected.coverImage} alt="" className="h-full w-full object-cover grayscale-[20%] sepia-[10%]" />
+                <img src={selected.coverImage} alt="" onError={handleArticleImageError} className="h-full w-full object-cover grayscale-[20%] sepia-[10%]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
                 <p className="absolute bottom-5 left-7 font-serif text-xs uppercase tracking-[0.22em] text-white/70">Executive Journal</p>
               </div>

@@ -3,6 +3,7 @@ import { Check, Clock3, FileText, Plus, Save, Trash2 } from 'lucide-react'
 import {
   COVER_PRESETS,
   DEFAULT_ARTICLES,
+  handleArticleImageError,
   saveArticles,
   useArticles,
   type ExecutiveArticle,
@@ -242,7 +243,7 @@ export default function ArticlesTab() {
                         draft.coverImage === preset.url ? 'border-emerald-verify ring-2 ring-emerald-verify/15' : 'border-hairline hover:border-ink'
                       }`}
                     >
-                      <img src={preset.url} alt="" className="h-16 w-full object-cover grayscale-[20%] sepia-[10%]" />
+                      <img src={preset.url} alt="" onError={handleArticleImageError} className="h-16 w-full object-cover grayscale-[20%] sepia-[10%]" />
                       <span className="block px-2 py-2 text-[10px] font-semibold leading-tight text-charcoal">{preset.label}</span>
                     </button>
                   ))}
@@ -308,7 +309,7 @@ export default function ArticlesTab() {
           </div>
           <article className="overflow-hidden rounded-2xl border border-hairline bg-white shadow-[0_30px_80px_-45px_rgba(10,10,10,0.5)]">
             <div className="relative h-52 overflow-hidden bg-obsidian">
-              {draft.coverImage && <img src={draft.coverImage} alt="" className="h-full w-full object-cover grayscale-[20%] sepia-[10%]" />}
+              {draft.coverImage && <img src={draft.coverImage} alt="" onError={handleArticleImageError} className="h-full w-full object-cover grayscale-[20%] sepia-[10%]" />}
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
               <span className="absolute bottom-4 left-7 font-serif text-[11px] uppercase tracking-[0.22em] text-white/70">Executive Journal</span>
             </div>

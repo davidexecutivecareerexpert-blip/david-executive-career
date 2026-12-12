@@ -1,5 +1,6 @@
 import { BadgeDollarSign, Compass, Landmark, Network } from 'lucide-react'
 import Reveal from './Reveal'
+import { handleArticleImageError } from '../lib/articlesStore'
 
 const PILLARS = [
   {
@@ -42,7 +43,27 @@ export default function ExecutiveEdgeSection() {
           </p>
         </Reveal>
 
-        <div className="mt-14 overflow-hidden rounded-2xl border border-hairline bg-hairline shadow-[0_30px_80px_-50px_rgba(10,10,10,0.45)]">
+        <Reveal className="mt-14">
+          <div className="grid overflow-hidden rounded-2xl border border-hairline bg-obsidian text-white lg:grid-cols-[0.72fr_1.28fr]">
+            <div className="relative min-h-[240px] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85"
+                alt="Executive stationery and advisory dossier"
+                onError={handleArticleImageError}
+                className="absolute inset-0 h-full w-full object-cover grayscale-[35%] sepia-[18%] transition duration-700 hover:grayscale-0 hover:sepia-0"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-obsidian/80" />
+            </div>
+            <div className="flex flex-col justify-center p-8 sm:p-10">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-verify">The advisory standard</p>
+              <p className="mt-4 max-w-2xl font-serif text-2xl leading-snug sm:text-3xl">
+                Executive positioning is built from evidence, architecture, and a clear account of authority—not decoration.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-8 overflow-hidden rounded-2xl border border-hairline bg-hairline shadow-[0_30px_80px_-50px_rgba(10,10,10,0.45)]">
           <div className="grid bg-ink text-white md:grid-cols-[0.28fr_0.36fr_0.36fr]">
             <div className="p-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">Architecture pillar</div>
             <div className="border-t border-white/10 p-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55 md:border-l md:border-t-0">

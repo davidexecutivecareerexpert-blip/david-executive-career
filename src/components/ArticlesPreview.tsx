@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Clock3, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
-import { useArticles, type ExecutiveArticle } from '../lib/articlesStore'
+import { handleArticleImageError, useArticles, type ExecutiveArticle } from '../lib/articlesStore'
 
 const FILTERS = ['All Briefings', 'C-Suite Positioning', 'Executive Search', 'Board & Compensation'] as const
 type Filter = typeof FILTERS[number]
@@ -67,7 +67,7 @@ export default function ArticlesPreview({
               <article className="flex h-full min-h-[390px] flex-col justify-between bg-obsidian p-7 sm:p-9">
                 <div>
                   <div className="-mx-7 -mt-7 mb-7 h-40 overflow-hidden sm:-mx-9 sm:-mt-9 sm:mb-9">
-                    <img src={article.coverImage} alt="" loading="lazy" className="h-full w-full object-cover grayscale-[25%] sepia-[12%]" />
+                    <img src={article.coverImage} alt="" loading="lazy" onError={handleArticleImageError} className="h-full w-full object-cover grayscale-[25%] sepia-[12%]" />
                   </div>
                   <div className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.16em] text-white/50">
                     <span className="text-emerald-verify">{article.category}</span>
@@ -92,7 +92,7 @@ export default function ArticlesPreview({
             <motion.div initial={{ y: 24, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 16, opacity: 0 }} onClick={(event) => event.stopPropagation()} className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white text-ink shadow-2xl">
               <button type="button" onClick={() => setSelected(null)} aria-label="Close briefing" className="absolute right-5 top-5 z-10 rounded-full border border-white/30 bg-ink/40 p-2 text-white backdrop-blur-sm"><X size={17} /></button>
               <div className="relative h-64 overflow-hidden rounded-t-2xl">
-                <img src={selected.coverImage} alt="" className="h-full w-full object-cover grayscale-[25%] sepia-[12%]" />
+                <img src={selected.coverImage} alt="" onError={handleArticleImageError} className="h-full w-full object-cover grayscale-[25%] sepia-[12%]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
               </div>
               <div className="p-7 sm:p-10">

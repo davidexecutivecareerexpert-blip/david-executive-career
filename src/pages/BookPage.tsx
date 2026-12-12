@@ -3,6 +3,7 @@ import PageShell from '../components/PageShell'
 import ConfidentialityBadge from '../components/ConfidentialityBadge'
 import ExecutiveIntakeForm from '../components/ExecutiveIntakeForm'
 import { useSiteSettings } from '../lib/siteSettings'
+import { handleArticleImageError } from '../lib/articlesStore'
 
 const STEPS = [
   'Submit your current resume or LinkedIn profile for confidential review.',
@@ -19,6 +20,16 @@ function BookContent() {
         <div className="grid items-start gap-10 lg:grid-cols-[0.72fr_1.28fr]">
           <aside className="lg:sticky lg:top-28">
             <div className="rounded-2xl border border-hairline bg-ink p-7 text-white shadow-xl sm:p-9">
+              <div className="relative -mx-7 -mt-7 mb-8 h-44 overflow-hidden rounded-t-2xl sm:-mx-9 sm:-mt-9">
+                <img
+                  src="https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=1400&q=85"
+                  alt="Classic executive architecture"
+                  onError={handleArticleImageError}
+                  className="h-full w-full object-cover grayscale-[35%] sepia-[18%]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/15 to-transparent" />
+                <span className="absolute bottom-4 left-7 font-serif text-[11px] uppercase tracking-[0.22em] text-white/70 sm:left-9">Confidential Advisory Desk</span>
+              </div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/55">Private executive consultation</p>
               <h1 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
                 Your career dossier, reviewed with boardroom precision.

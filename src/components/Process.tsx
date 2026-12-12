@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Reveal from './Reveal'
+import { handleArticleImageError } from '../lib/articlesStore'
 
 type Track = 'Resume & CV Overhaul' | 'Full Executive Branding'
 const tracks: Track[] = ['Resume & CV Overhaul', 'Full Executive Branding']
@@ -54,16 +55,16 @@ function IsoLaunch() {
   )
 }
 
-const steps: Record<Track, { n: string; title: string; body: string; icon: JSX.Element }[]> = {
+const steps: Record<Track, { n: string; title: string; body: string; icon: JSX.Element; image: string }[]> = {
   'Resume & CV Overhaul': [
-    { n: '01', title: 'Discovery & Positioning', body: 'A 45-minute strategy call to map your career, quantify your wins and define the exact roles you are targeting.', icon: <IsoDiscovery /> },
-    { n: '02', title: 'Narrative & ATS Architecture', body: 'We rewrite your resume as a board-level value story, then engineer keywords and structure to clear ATS filters.', icon: <IsoNarrative /> },
-    { n: '03', title: 'Executive Launch', body: 'Final polished resume and cover letter delivered in ATS and print-ready formats, with a revision round included.', icon: <IsoLaunch /> },
+    { n: '01', title: 'Discovery & Positioning', body: 'A 45-minute strategy call to map your career, quantify your wins and define the exact roles you are targeting.', icon: <IsoDiscovery />, image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85' },
+    { n: '02', title: 'Narrative & ATS Architecture', body: 'We rewrite your resume as a board-level value story, then engineer keywords and structure to clear ATS filters.', icon: <IsoNarrative />, image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85' },
+    { n: '03', title: 'Executive Launch', body: 'Final polished resume and cover letter delivered in ATS and print-ready formats, with a revision round included.', icon: <IsoLaunch />, image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85' },
   ],
   'Full Executive Branding': [
-    { n: '01', title: 'Discovery & Positioning', body: 'Deep-dive on your leadership brand, target boards and firms, compensation goals and stakeholder perception.', icon: <IsoDiscovery /> },
-    { n: '02', title: 'Narrative & ATS Architecture', body: 'Resume, LinkedIn authority profile and executive bio built from one consistent narrative that recruiters can verify.', icon: <IsoNarrative /> },
-    { n: '03', title: 'Executive Launch', body: 'Outreach scripts, recruiter targeting plan and interview strategy coaching to convert visibility into offers.', icon: <IsoLaunch /> },
+    { n: '01', title: 'Discovery & Positioning', body: 'Deep-dive on your leadership brand, target boards and firms, compensation goals and stakeholder perception.', icon: <IsoDiscovery />, image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=85' },
+    { n: '02', title: 'Narrative & ATS Architecture', body: 'Resume, LinkedIn authority profile and executive bio built from one consistent narrative that recruiters can verify.', icon: <IsoNarrative />, image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85' },
+    { n: '03', title: 'Executive Launch', body: 'Outreach scripts, recruiter targeting plan and interview strategy coaching to convert visibility into offers.', icon: <IsoLaunch />, image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85' },
   ],
 }
 
@@ -104,7 +105,11 @@ export default function Process() {
           >
             {steps[track].map((s) => (
               <div key={s.n} className="group bg-white p-8 transition hover:bg-alabaster">
-                <div className="transition-transform duration-500 group-hover:-translate-y-1">{s.icon}</div>
+                <div className="relative h-44 overflow-hidden rounded-xl border border-hairline bg-alabaster">
+                  <img src={s.image} alt="" onError={handleArticleImageError} className="h-full w-full object-cover grayscale-[30%] sepia-[14%] transition duration-700 group-hover:grayscale-0 group-hover:sepia-0" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent" />
+                  <div className="absolute bottom-3 left-3 rounded-lg bg-white/90 p-2 text-ink backdrop-blur-sm">{s.icon}</div>
+                </div>
                 <p className="mt-6 font-serif text-sm text-charcoal/50">{s.n}</p>
                 <h3 className="mt-1 text-2xl font-semibold leading-tight">{s.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-charcoal/75">{s.body}</p>

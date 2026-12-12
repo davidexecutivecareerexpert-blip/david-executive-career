@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type SyntheticEvent } from 'react'
 import { getSupabase } from './store'
 
 export interface ExecutiveArticle {
@@ -20,23 +20,30 @@ const ARTICLES_EVENT = 'dec:articles-updated'
 export const COVER_PRESETS = [
   {
     label: 'Boardroom Architecture',
-    url: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85',
+    url: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85',
   },
   {
     label: 'Global Financial Skyline',
-    url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85',
+    url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
   },
   {
     label: 'Executive Desk & Fountain Pen',
-    url: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1600&q=85',
+    url: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85',
   },
   {
     label: 'Private Aviation & Mobility',
-    url: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=85',
+    url: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85',
   },
 ] as const
 
 const DEFAULT_COVER = COVER_PRESETS[0].url
+export const ARTICLE_FALLBACK_IMAGE =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23e9e2d5'/%3E%3Cstop offset='1' stop-color='%23cbbda8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1400' height='900' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23706560' stroke-width='4' opacity='.45'%3E%3Cpath d='M120 760V250l580-120 580 120v510'/%3E%3Cpath d='M220 760V300l480-100 480 100v460M320 760V350l380-80 380 80v410'/%3E%3Cpath d='M490 760V430h340v330M540 430v330M780 430v330'/%3E%3C/g%3E%3C/svg%3E"
+
+export const handleArticleImageError = (event: SyntheticEvent<HTMLImageElement>) => {
+  const image = event.currentTarget
+  if (image.src !== ARTICLE_FALLBACK_IMAGE) image.src = ARTICLE_FALLBACK_IMAGE
+}
 
 export const DEFAULT_ARTICLES: ExecutiveArticle[] = [
   {
@@ -55,7 +62,7 @@ export const DEFAULT_ARTICLES: ExecutiveArticle[] = [
     body:
       'Retained search partners begin with a high-speed relevance test, not a traditional resume review. In roughly twelve seconds, they are asking whether the candidate has operated at the required enterprise level, navigated comparable complexity, and delivered outcomes that map directly to the mandate.\n\nThe strongest executive dossiers foreground scope before chronology. The opening profile should make the reader understand the size of the operation, the capital and P&L authority held, the stakeholder environment, and the nature of the transformation delivered. A generic summary of “strategic leadership” does not answer any of those questions.\n\nSearch consultants also look for evidence that the candidate can move from strategy to execution without losing organizational credibility. A powerful achievement names the commercial constraint, the leadership action, and the measured outcome—then connects that outcome to enterprise value.\n\nFinally, the document must make the candidate easy to classify. Clear sector language, operating-model vocabulary, and precise executive taxonomy help a partner place the leader inside the search architecture. Precision creates confidence; ambiguity creates friction.',
     featured: true,
-    coverImage: COVER_PRESETS[0].url,
+    coverImage: 'https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=1400&q=85',
   },
   {
     id: 'vp-to-cxo-p-and-l-governance',
@@ -73,7 +80,7 @@ export const DEFAULT_ARTICLES: ExecutiveArticle[] = [
     body:
       'A VP resume often succeeds because it proves functional depth. A CXO dossier must prove broader judgment: how the leader allocates capital, manages enterprise risk, aligns stakeholders, and turns a portfolio of choices into durable shareholder or stakeholder value.\n\nP&L framing should therefore move beyond revenue and cost. State the size of the portfolio, the economic model, the margin or cash-flow levers, and the decision rights you held. Then show how you changed the trajectory—not merely how you monitored it.\n\nBoard governance is equally important. Cite the committees, investment decisions, risk conversations, and strategic trade-offs in which you participated. Avoid invented board language; instead, demonstrate the level of transparency, accountability, and foresight expected of an enterprise leader.\n\nThe most credible VP-to-CXO narrative makes the step-up visible. It links operational mastery to enterprise outcomes, establishes a clear leadership philosophy, and shows that the candidate already behaves at the next level before the title arrives.',
     featured: true,
-    coverImage: COVER_PRESETS[1].url,
+    coverImage: 'https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=1400&q=85',
   },
   {
     id: 'executive-compensation-leverage',
@@ -91,7 +98,7 @@ export const DEFAULT_ARTICLES: ExecutiveArticle[] = [
     body:
       'Executive compensation is not a single-number conversation. It is a portfolio of base pay, annual incentive, long-term equity, sign-on value, benefits, and the risk-adjusted economics of the mandate itself. Leaders who negotiate one component in isolation often leave material value unaddressed.\n\nThe foundation of leverage is a credible position statement. A board or hiring committee must understand the scale of the operation, the complexity of the transformation, the scarcity of the required capability, and the financial upside attached to the role. When that case is explicit, the compensation discussion becomes a question of market-aligned value rather than preference.\n\nBase salary establishes continuity. Bonus architecture should reflect the outcomes the executive is expected to influence. Equity aligns the leader with enterprise value creation, while sign-on economics can address forfeited awards or transition risk. Each element requires a distinct rationale and an understanding of its vesting, performance, and retention implications.\n\nA disciplined negotiation preserves relationships while protecting total value. It defines priorities, uses comparable evidence, tests the full package, and keeps the conversation anchored to the mandate—not to personality or past compensation.',
     featured: true,
-    coverImage: COVER_PRESETS[2].url,
+    coverImage: 'https://images.unsplash.com/photo-1529119513315-c7c361862fc7?auto=format&fit=crop&w=1400&q=85',
   },
 ]
 

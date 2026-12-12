@@ -139,7 +139,7 @@ function AboutContent() {
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
                 <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/20 bg-ink/80 p-3 backdrop-blur-sm">
-                  <p className="text-xs font-semibold text-white">David Eniola, Founder & Principal Executive Career Strategist</p>
+                  <p className="text-xs font-semibold text-white">David Eniola | Founder & Principal Executive Career Strategist</p>
                   <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-verify">Global Remote Advisory</p>
                 </div>
               </div>

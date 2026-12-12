@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { BadgeCheck, ArrowRight, ShieldCheck } from 'lucide-react'
 import { useBooking } from '../BookingContext'
@@ -12,38 +12,26 @@ const cards = caseStudies.map((c, index) => ({
   lines: c.heroLines,
 }))
 
-const cardPose = (index: number, activeIndex: number, isHovered: boolean, compact: boolean) => {
-  if (index === activeIndex) {
-    return { x: 0, y: isHovered ? -6 : 0, rotateZ: 0, rotateY: 0, scale: isHovered ? 1.02 : 1, zIndex: 30 }
-  }
+const cardPose = (index: number, activeIndex: number, isHovered: boolean) => {
   const offset = (index - activeIndex + 3) % 3
-  const side = offset === 1 ? 1 : -1
-  return {
-    x: isHovered ? side * (compact ? 34 : 36) : side * (compact ? 8 : 14),
-    y: isHovered ? -10 : -14,
-    rotateZ: isHovered ? side * 9 : side * 2.5,
-    rotateY: isHovered ? side * -4 : 0,
-    scale: isHovered ? 0.965 : 0.955,
-    zIndex: offset === 1 ? 20 : 10,
+  if (offset === 0) return { x: 0, y: 0, rotate: 0, scale: 1, zIndex: 30, opacity: 1 }
+  if (offset === 1) {
+    return isHovered
+      ? { x: 46, y: 8, rotate: 7, scale: 0.96, zIndex: 20, opacity: 1 }
+      : { x: 14, y: 12, rotate: 3, scale: 0.96, zIndex: 20, opacity: 1 }
   }
+  return isHovered
+    ? { x: -46, y: 14, rotate: -7, scale: 0.92, zIndex: 10, opacity: 1 }
+    : { x: -14, y: 22, rotate: -3, scale: 0.92, zIndex: 10, opacity: 1 }
 }
 
-const spring = { type: 'spring' as const, stiffness: 280, damping: 26, mass: 0.9 }
+const spring = { type: 'spring' as const, stiffness: 320, damping: 32 }
 
 export default function Hero() {
   const { openBooking } = useBooking()
   const [activeIndex, setActiveIndex] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
-  const [compact, setCompact] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 639px)')
-    const on = () => setCompact(mq.matches)
-    on()
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
 
   return (
     <section id="top" className="relative overflow-hidden pt-24 pb-12 md:pt-28 md:pb-16">
@@ -100,7 +88,7 @@ export default function Hero() {
         <div className="relative z-30 pointer-events-auto">
           {/* 3D interactive deck */}
           <div
-            className="perspective relative z-30 mx-auto h-[470px] w-full max-w-[460px] pointer-events-auto sm:h-[540px]"
+            className="perspective relative z-30 mx-auto h-[490px] w-full max-w-[440px] overflow-visible pointer-events-auto"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => { setIsHovered(false); setTilt({ x: 0, y: 0 }) }}
             onMouseMove={(e) => {
@@ -117,7 +105,7 @@ export default function Hero() {
               transition={{ type: 'spring', stiffness: 120, damping: 18 }}
             >
               {cards.map((c, idx) => {
-                const pose = cardPose(idx, activeIndex, isHovered, compact)
+                const pose = cardPose(idx, activeIndex, isHovered)
                 return (
                   <motion.div
                     key={c.template}
@@ -137,11 +125,10 @@ export default function Hero() {
                       }
                     }}
                     animate={pose}
-                    whileHover={activeIndex === idx ? { y: -8, scale: 1.025 } : { y: -8 }}
                     transition={spring}
-                    className="absolute left-1/2 top-[46%] h-[390px] w-[250px] -translate-x-1/2 -translate-y-1/2 sm:h-[430px] sm:w-[320px]"
+                    className="absolute left-1/2 top-[48%] h-[410px] w-[270px] -translate-x-1/2 -translate-y-1/2 sm:h-[430px] sm:w-[320px]"
                   >
-                    <div className={`relative z-30 h-full w-full cursor-pointer pointer-events-auto rounded-xl border bg-white p-5 text-left outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:h-[430px] sm:w-[320px] sm:p-6 ${
+                    <div className={`relative z-30 h-full w-full cursor-pointer pointer-events-auto rounded-xl border bg-white p-5 text-left outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:p-6 ${
                       activeIndex === idx
                         ? 'border-emerald-verify/35 shadow-[0_38px_75px_-24px_rgba(10,10,10,0.38)]'
                         : 'border-hairline shadow-[0_26px_55px_-28px_rgba(10,10,10,0.32)]'

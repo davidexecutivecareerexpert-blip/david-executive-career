@@ -16,6 +16,7 @@ import PageShell from '../components/PageShell'
 import { useBooking } from '../BookingContext'
 import { handleArticleImageError } from '../lib/articlesStore'
 import { AuraCard, AuraReveal, AuraStaggerGroup, AuraStaggerItem } from '../components/AuraReveal'
+import ExecutiveDiagnostic from '../components/ExecutiveDiagnostic'
 import { Link } from 'react-router-dom'
 import SeoHead from '../components/SeoHead'
 
@@ -227,6 +228,8 @@ function InsightsContent() {
           </AuraCard>
         </AuraReveal>
       </section>
+
+      <ExecutiveDiagnostic />
 
       <section className="border-t border-hairline bg-alabaster py-12 md:py-16">
         <div className="container-x">

@@ -30,6 +30,7 @@ export default function SiteBuilderTab() {
   const [message, setMessage] = useState('')
   const [expandedSection, setExpandedSection] = useState<string | null>(null)
   const [markupInput, setMarkupInput] = useState<Record<string, string>>({})
+  const [newBulletDrafts, setNewBulletDrafts] = useState<Record<string, string>>({})
   const [markupAppliedStatus, setMarkupAppliedStatus] = useState<Record<string, boolean>>({})
 
   // Design Prompt Studio State
@@ -1496,6 +1497,62 @@ export default function SiteBuilderTab() {
                                 placeholder={"Board-ready executive narrative\nCompensation & equity benchmarking\n90-day leadership onboarding roadmap"}
                                 className={`${inputStyle}`}
                               />
+                              <div className="flex items-center gap-2 pt-0.5">
+                                <input
+                                  type="text"
+                                  value={newBulletDrafts[def.id] ?? ''}
+                                  onChange={(e) =>
+                                    setNewBulletDrafts((prev) => ({
+                                      ...prev,
+                                      [def.id]: e.target.value,
+                                    }))
+                                  }
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      e.preventDefault()
+                                      const cleaned = (newBulletDrafts[def.id] ?? '')
+                                        .replace(/^[-*•]\s*/, '')
+                                        .trim()
+                                      if (!cleaned) return
+                                      const current = (sectionData.focusDeliverables ?? []).filter(
+                                        (b) => b.trim().length > 0,
+                                      )
+                                      updateSection(def.id, {
+                                        focusDeliverables: [...current, cleaned],
+                                      })
+                                      setNewBulletDrafts((prev) => ({
+                                        ...prev,
+                                        [def.id]: '',
+                                      }))
+                                    }
+                                  }}
+                                  placeholder="Add new deliverable bullet..."
+                                  aria-label="New deliverable bullet"
+                                  className="min-w-0 flex-1 rounded border border-hairline bg-white px-2.5 py-1 text-xs text-ink focus:border-ink focus:outline-none"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const cleaned = (newBulletDrafts[def.id] ?? '')
+                                      .replace(/^[-*•]\s*/, '')
+                                      .trim()
+                                    if (!cleaned) return
+                                    const current = (sectionData.focusDeliverables ?? []).filter(
+                                      (b) => b.trim().length > 0,
+                                    )
+                                    updateSection(def.id, {
+                                      focusDeliverables: [...current, cleaned],
+                                    })
+                                    setNewBulletDrafts((prev) => ({
+                                      ...prev,
+                                      [def.id]: '',
+                                    }))
+                                  }}
+                                  className="shrink-0 rounded border border-hairline bg-white px-2.5 py-1 text-[11px] font-medium text-ink hover:border-ink hover:bg-alabaster"
+                                >
+                                  Add Bullet
+                                </button>
+                              </div>
                               {(sectionData.focusDeliverables ?? []).filter((b) => b.trim().length > 0).length > 0 && (
                                 <div className="space-y-1 pt-1">
                                   {(sectionData.focusDeliverables ?? [])

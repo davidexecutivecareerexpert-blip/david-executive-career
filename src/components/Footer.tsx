@@ -1,8 +1,10 @@
+import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Lock, Mail, MessageSquare, ArrowUpRight } from 'lucide-react'
+import { Lock, Mail, MessageSquare, ArrowUpRight, ShieldCheck } from 'lucide-react'
 import Logo from './Logo'
 import { useSiteSettings } from '../lib/siteSettings'
+import { SITE_BUILDER_PAGES, useSiteBuilderConfig, type SiteBuilderPageId } from '../lib/siteBuilder'
 
 const reveal = {
   initial: { opacity: 0, y: 18 },
@@ -22,6 +24,7 @@ function LinkAccent() {
 
 export default function Footer() {
   const { settings } = useSiteSettings()
+  const { config } = useSiteBuilderConfig()
   const isAccepting = settings.availabilityStatus === 'accepting'
   const whatsappClean = settings.whatsappNumber.replace(/[^\d]/g, '')
 
@@ -34,6 +37,47 @@ export default function Footer() {
     ['Executive Insights', '/insights'],
     ['Submit Executive Dossier & Resume', '/book'],
   ] as const
+
+  const focusLinks = useMemo(() => {
+    const seen = new Set<string>()
+    const items: Array<{ label: string; to: string }> = []
+    const pageIds = Object.keys(SITE_BUILDER_PAGES) as SiteBuilderPageId[]
+
+    for (const pageId of pageIds) {
+      const sections = config?.pages?.[pageId]?.sections || {}
+      for (const [sectionId, secCfg] of Object.entries(sections)) {
+        if (!secCfg || secCfg.visible === false) continue
+        const target = String(secCfg.ctaTarget || '').trim()
+        if (!target.startsWith('/focus/')) continue
+        if (seen.has(target)) continue
+        seen.add(target)
+        const label =
+          (secCfg.label && secCfg.label.trim()) ||
+          (secCfg.heading && secCfg.heading.trim()) ||
+          sectionId.replace(/^custom-/, '').replace(/-/g, ' ')
+        items.push({ label, to: target })
+        if (items.length >= 4) break
+      }
+      if (items.length >= 4) break
+    }
+
+    const fallbackTracks: Array<{ label: string; to: string }> = [
+      { label: 'Executive Positioning', to: '/services' },
+      { label: 'Board & C-Suite Proof', to: '/transformations' },
+      { label: 'Leadership Briefings', to: '/insights' },
+      { label: 'Confidential Intake', to: '/book' },
+    ]
+
+    for (const track of fallbackTracks) {
+      if (items.length >= 5) break
+      if (!seen.has(track.to)) {
+        seen.add(track.to)
+        items.push(track)
+      }
+    }
+
+    return items.slice(0, 5)
+  }, [config])
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#0B0D10] text-white">
@@ -55,7 +99,7 @@ export default function Footer() {
       </motion.svg>
 
       <div className="container-x relative py-16 sm:py-20">
-        <div className="grid gap-6 md:gap-8 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="grid gap-8 md:grid-cols-[1.3fr_1fr_1fr_1.15fr]">
           <motion.div {...reveal}>
             <motion.div
               initial={{ opacity: 0, x: -18, scale: 0.94, rotateY: 8 }}
@@ -88,7 +132,7 @@ export default function Footer() {
             </div>
           </motion.div>
 
-          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.1 }}>
+          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.08 }}>
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">Navigation</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {navigation.map(([label, to]) => (
@@ -102,7 +146,21 @@ export default function Footer() {
             </ul>
           </motion.div>
 
-          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.2 }}>
+          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.16 }}>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">Focus &amp; Briefings</h3>
+            <ul className="mt-5 space-y-3 text-sm">
+              {focusLinks.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className={linkClass}>
+                    <LinkAccent />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.24 }}>
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/35">Direct Executive Desk</h3>
             <ul className="mt-5 space-y-4 text-sm">
               <li className="flex items-start gap-2 text-white/65">
@@ -140,6 +198,23 @@ export default function Footer() {
                 </li>
               )}
             </ul>
+
+            <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-white">
+                <ShieldCheck size={14} className="text-emerald-verify" />
+                <span>Confidential Mandate Review</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-white/55">
+                Share your current CV or target executive mandate for a discreet assessment.
+              </p>
+              <Link
+                to="/book"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-verify transition hover:text-white"
+              >
+                <span>Start Dossier Intake</span>
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
           </motion.div>
         </div>
 

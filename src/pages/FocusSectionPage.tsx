@@ -1,5 +1,5 @@
-import { useMemo } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useMemo } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -43,18 +43,37 @@ const DEFAULT_BRIEF_PILLARS = [
   },
 ]
 
+/**
+ * Where "Back" should go when there is no in-app history to return to (direct visit, shared link, new tab).
+ * Order: an explicit `state.from` or `?from=admin`, then an /admin referrer (opened from the Site Builder),
+ * otherwise the public home page. Visitors are never sent to the admin login by default.
+ */
+function fallbackBackTarget(state: unknown, search: string): string {
+  const fromState = state && typeof state === 'object' ? (state as { from?: unknown }).from : undefined
+  if (typeof fromState === 'string' && fromState.startsWith('/') && !fromState.startsWith('//')) return fromState
+  if (new URLSearchParams(search).get('from') === 'admin') return '/admin'
+  try {
+    if (document.referrer) {
+      const ref = new URL(document.referrer)
+      if (ref.origin === window.location.origin && ref.pathname.startsWith('/admin')) return '/admin'
+    }
+  } catch {
+    // malformed referrer: ignore and use the public default
+  }
+  return '/'
+}
+
 export default function FocusSectionPage() {
   const { slug } = useParams<{ slug: string }>()
   const navigate = useNavigate()
+  const location = useLocation()
   const handleBack = () => {
-    const canGoBack =
-      typeof window !== "undefined" &&
-      window.history.length > 1 &&
-      Boolean(window.history.state && typeof window.history.state.idx === "number" && window.history.state.idx > 0)
-    if (canGoBack) {
+    // react-router stores its own entry index; > 0 means there is an earlier in-app page to return to
+    const idx = typeof window !== 'undefined' ? (window.history.state as { idx?: unknown } | null)?.idx : undefined
+    if (typeof idx === 'number' && idx > 0) {
       navigate(-1)
     } else {
-      navigate("/admin")
+      navigate(fallbackBackTarget(location.state, location.search), { replace: true })
     }
   }
   const { openConsultationRouter } = useBooking()
@@ -82,20 +101,6 @@ export default function FocusSectionPage() {
       }
     }
 
-    for (const pageId of pageIds) {
-      const pageSections = config?.pages?.[pageId]?.sections || {}
-      for (const [sectionId, secCfg] of Object.entries(pageSections)) {
-        if (secCfg && secCfg.visible !== false && sectionId.startsWith('custom-')) {
-          return {
-            pageId,
-            pageLabel: SITE_BUILDER_PAGES[pageId].label,
-            sectionId,
-            label: secCfg.label || secCfg.heading || sectionId,
-            config: secCfg,
-          }
-        }
-      }
-    }
     return null
   }, [config, slug])
 
@@ -117,6 +122,51 @@ export default function FocusSectionPage() {
         .filter(Boolean),
     [matched?.config.focusDeliverables]
   )
+
+  const unavailable = !matched && !loading
+
+  // Keep missing or hidden briefs out of search indexes
+  useEffect(() => {
+    if (!unavailable) return
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex'
+    document.head.appendChild(meta)
+    return () => { meta.remove() }
+  }, [unavailable])
+
+  if (!matched) {
+    return (
+      <div className="min-h-screen flex flex-col bg-alabaster text-ink">
+        <Navbar />
+        <main className="flex-1">
+          <section className="container-x max-w-2xl py-28 text-center">
+            {unavailable ? (
+              <>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/60">Brief unavailable</p>
+                <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">This focus brief isn&rsquo;t available.</h1>
+                <p className="mt-4 text-base leading-relaxed text-charcoal/75">
+                  The link may be out of date, or this section is not currently published.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                  <button type="button" onClick={handleBack} className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3 text-sm font-medium text-ink hover:border-ink">
+                    <ArrowLeft size={14} /> Go Back
+                  </button>
+                  <Link to="/" className="btn-primary inline-flex items-center gap-2">Return to Home</Link>
+                  <Link to="/book" className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3 text-sm font-medium text-ink hover:border-ink">
+                    Open Consultation Intake
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <p className="text-sm text-charcoal/60" role="status">Loading focus brief…</p>
+            )}
+          </section>
+        </main>
+        <Footer />
+      </div>
+    )
+  }
 
   const handlePrimaryAction = () => {
     const source: ConsultationSource = matched?.pageId || 'home'

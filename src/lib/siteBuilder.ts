@@ -261,6 +261,19 @@ function isValidSiteBuilderTarget(target: unknown): target is SiteBuilderTarget 
   return typeof target === 'string' && (STATIC_TARGETS.includes(target) || /^\/focus\/[a-z0-9-]+$/i.test(target))
 }
 
+const FOCUS_LAYOUT_PRESETS: FocusPageLayoutPreset[] = ['executive-brief', 'deliverables-grid', 'split-dossier']
+
+function applyFocusFields(target: SiteBuilderSectionConfig, raw: Record<string, unknown>) {
+  if (typeof raw.focusLayout === 'string' && FOCUS_LAYOUT_PRESETS.includes(raw.focusLayout as FocusPageLayoutPreset)) {
+    target.focusLayout = raw.focusLayout as FocusPageLayoutPreset
+  }
+  if (Array.isArray(raw.focusDeliverables)) {
+    target.focusDeliverables = raw.focusDeliverables
+      .map((item) => (typeof item === 'string' ? item.trim() : ''))
+      .filter((item) => item.length > 0)
+  }
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 }
@@ -313,6 +326,7 @@ export function mergeSiteBuilderConfig(value: unknown): SiteBuilderConfig {
         merged.ctaTarget = saved.ctaTarget as SiteBuilderTarget
       }
       if (typeof saved.showInteractive === 'boolean') merged.showInteractive = saved.showInteractive
+      applyFocusFields(merged, saved)
       sections[definition.id] = merged
     }
 
@@ -331,6 +345,7 @@ export function mergeSiteBuilderConfig(value: unknown): SiteBuilderConfig {
         customMerged.ctaTarget = rawSec.ctaTarget as SiteBuilderTarget
       }
       if (typeof rawSec.showInteractive === 'boolean') customMerged.showInteractive = rawSec.showInteractive
+      applyFocusFields(customMerged, rawSec)
       sections[secId] = customMerged
     }
 

@@ -1505,6 +1505,16 @@ export default function SiteBuilderTab() {
                                   const existing = (sectionData.focusDeliverables ?? []).filter(
                                     (b) => b.trim().length > 0,
                                   )
+                                  const isDuplicate = existing.some(
+                                    (b) => b.trim().toLowerCase() === cleanedDraft.toLowerCase(),
+                                  )
+                                  if (isDuplicate) {
+                                    setNewBulletDrafts((prev) => ({
+                                      ...prev,
+                                      [def.id]: '',
+                                    }))
+                                    return
+                                  }
                                   updateSection(def.id, {
                                     focusDeliverables: [...existing, cleanedDraft],
                                   })

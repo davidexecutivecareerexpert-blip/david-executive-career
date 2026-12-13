@@ -46,6 +46,17 @@ const DEFAULT_BRIEF_PILLARS = [
 export default function FocusSectionPage() {
   const { slug } = useParams<{ slug: string }>()
   const navigate = useNavigate()
+  const handleBack = () => {
+    const canGoBack =
+      typeof window !== "undefined" &&
+      window.history.length > 1 &&
+      Boolean(window.history.state && typeof window.history.state.idx === "number" && window.history.state.idx > 0)
+    if (canGoBack) {
+      navigate(-1)
+    } else {
+      navigate("/admin")
+    }
+  }
   const { openConsultationRouter } = useBooking()
   const { config, loading } = useSiteBuilderConfig()
 
@@ -125,7 +136,7 @@ export default function FocusSectionPage() {
             <div className="container-x max-w-5xl">
               <button
                 type="button"
-                onClick={() => navigate(-1)}
+                onClick={handleBack}
                 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal/70 hover:text-ink"
               >
                 <ArrowLeft size={14} /> Back to Previous View
@@ -183,7 +194,7 @@ export default function FocusSectionPage() {
             <div className="container-x max-w-4xl">
               <button
                 type="button"
-                onClick={() => navigate(-1)}
+                onClick={handleBack}
                 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal/70 hover:text-ink"
               >
                 <ArrowLeft size={14} /> Back to Previous View

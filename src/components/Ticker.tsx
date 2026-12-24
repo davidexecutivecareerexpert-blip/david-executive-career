@@ -10,7 +10,7 @@ export default function Ticker() {
       <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <div className="flex w-max animate-marquee items-center gap-14 pr-14">
           {row.map((c, i) => (
-            <span key={i} className="whitespace-nowrap font-serif text-2xl font-semibold tracking-tight text-ink/35 grayscale">
+            <span key={i} className="whitespace-nowrap font-serif text-2xl font-semibold tracking-tight text-ink">
               {c}
             </span>
           ))}

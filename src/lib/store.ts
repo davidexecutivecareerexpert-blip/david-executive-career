@@ -254,13 +254,13 @@ export async function getResumeUrl(lead: Lead): Promise<string | null> {
 }
 
 // ---------- Admin auth ----------
-const PASSCODE = (import.meta.env.VITE_ADMIN_PASSCODE as string | undefined) || 'david-admin-preview'
+const PASSCODE = (import.meta.env.VITE_ADMIN_PASSCODE as string | undefined) || (import.meta.env.PROD ? '' : 'david-admin-preview')
 const SESSION_KEY = 'dec_admin_session'
 
 export const passcodeSession = {
   active: () => { try { return sessionStorage.getItem(SESSION_KEY) === '1' } catch { return false } },
   login: (code: string) => {
-    if (code !== PASSCODE) return false
+    if (!PASSCODE || code !== PASSCODE) return false
     try { sessionStorage.setItem(SESSION_KEY, '1') } catch { /* ignore */ }
     return true
   },

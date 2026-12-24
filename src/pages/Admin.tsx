@@ -51,8 +51,10 @@ export default function Admin() {
       return
     }
 
-    const expected = import.meta.env.VITE_ADMIN_PASSCODE || getSiteSettings().adminPasscode || 'david-admin-preview'
-    if (passcode.trim() === expected) {
+    const expected = import.meta.env.VITE_ADMIN_PASSCODE || (import.meta.env.PROD ? '' : getSiteSettings().adminPasscode || 'david-admin-preview')
+    if (!expected) {
+      setError('Admin sign-in requires Supabase to be configured.')
+    } else if (passcode.trim() === expected) {
       sessionStorage.setItem(SESSION_KEY, 'true')
       setAuthed(true)
     } else {

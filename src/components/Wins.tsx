@@ -1,12 +1,16 @@
 import { ArrowRight, BadgeCheck } from 'lucide-react'
 import Reveal from './Reveal'
 import { useContent } from '../lib/useContent'
+import { DEFAULT_TESTIMONIALS } from '../data/defaults'
 
 // Testimonials come from the Admin dashboard (defaults in src/data/defaults.ts).
 const SHOW_SAMPLE_NOTICE = false
 
 export default function Wins({ limit }: { limit?: number }) {
   const wins = useContent('testimonials')
+  // The built-in testimonials are placeholders. Show this section only once real ones are added in Admin.
+  const onlyPlaceholders = wins.every((w) => DEFAULT_TESTIMONIALS.some((d) => d.id === w.id && d.quote === w.quote))
+  if (wins.length === 0 || onlyPlaceholders) return null
   const visibleWins = limit ? wins.slice(0, limit) : wins
   return (
     <section id="wins" className="border-t border-hairline bg-alabaster py-12 md:py-16">

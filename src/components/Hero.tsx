@@ -79,7 +79,7 @@ export default function Hero({
             className="mt-9 flex flex-col gap-3 sm:flex-row"
           >
             {config && <SiteBuilderCTA page="home" section={config} className="" />}
-            <Link to="/transformations" className="btn-outline">Explore Before &amp; After</Link>
+            <Link to="/transformations#transformations" className="btn-outline">Explore Before &amp; After</Link>
           </motion.div>
 
           <div className="mt-8 flex items-center gap-2 text-xs text-charcoal/70">

@@ -22,10 +22,25 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const routeFallback = <div className="min-h-[40vh] p-10 text-sm text-charcoal/60">Loading executive content…</div>
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [pathname])
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    // Lazy pages render after navigation, so wait briefly for the target section.
+    let tries = 0
+    const timer = window.setInterval(() => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (el) {
+        window.clearInterval(timer)
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' })
+      } else if (++tries > 40) {
+        window.clearInterval(timer)
+      }
+    }, 100)
+    return () => window.clearInterval(timer)
+  }, [pathname, hash])
   return null
 }
 

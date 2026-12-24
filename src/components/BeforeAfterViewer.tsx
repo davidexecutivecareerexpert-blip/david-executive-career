@@ -108,7 +108,7 @@ export default function BeforeAfterViewer() {
                 onClick={() => selectCase(c.id)}
                 className={`relative z-30 pointer-events-auto rounded-full px-5 py-2.5 text-sm font-medium transition ${caseId === c.id ? 'bg-ink text-white' : 'text-charcoal hover:text-ink'}`}
               >
-                {c.tier}
+                {c.name.split(' ')[0]} · {c.roleLabel.split(/ of | & /)[0].replace('Chief Financial Officer','CFO').replace('Chief Product','CPO')}
               </button>
             ))}
           </div>

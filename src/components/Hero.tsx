@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { BadgeCheck, ShieldCheck } from 'lucide-react'
 import { caseStudies } from '../data/sampleResumes'
 import { SiteBuilderCTA } from './SiteBuilderRuntime'
@@ -78,7 +79,7 @@ export default function Hero({
             className="mt-9 flex flex-col gap-3 sm:flex-row"
           >
             {config && <SiteBuilderCTA page="home" section={config} className="" />}
-            <a href="#transformations" className="btn-outline">Explore Before &amp; After</a>
+            <Link to="/transformations" className="btn-outline">Explore Before &amp; After</Link>
           </motion.div>
 
           <div className="mt-8 flex items-center gap-2 text-xs text-charcoal/70">

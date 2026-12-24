@@ -16,6 +16,13 @@ type TabId = 'leads' | 'articles' | 'content' | 'metrics' | 'settings' | 'builde
 const SESSION_KEY = 'dec_admin_authed'
 
 export default function Admin() {
+  useEffect(() => {
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex, nofollow'
+    document.head.appendChild(meta)
+    return () => { meta.remove() }
+  }, [])
   const [authed, setAuthed] = useState(() => sessionStorage.getItem(SESSION_KEY) === 'true')
   const [passcode, setPasscode] = useState('')
   const [email, setEmail] = useState('')

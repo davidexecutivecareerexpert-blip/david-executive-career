@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, X, Lock } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import Logo from './Logo'
 import { useBooking } from '../BookingContext'
 
@@ -69,13 +69,6 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 px-3.5 py-2 text-xs font-semibold text-charcoal transition hover:border-ink hover:text-ink"
-          >
-            <Lock size={12} />
-            <span>Admin</span>
-          </Link>
           <button
             type="button"
             onClick={() => openConsultationRouter({ source: 'navigation' })}
@@ -119,14 +112,6 @@ export default function Navbar() {
               className="rounded-lg px-2 py-3 text-sm font-medium text-charcoal"
             >
               Submit Executive Dossier &amp; Resume
-            </Link>
-            <Link
-              to="/admin"
-              onClick={() => setMenu(false)}
-              className="inline-flex items-center gap-2 rounded-lg px-2 py-3 text-sm font-semibold text-ink"
-            >
-              <Lock size={14} />
-              <span>Admin Command Center</span>
             </Link>
             <button
               onClick={() => {

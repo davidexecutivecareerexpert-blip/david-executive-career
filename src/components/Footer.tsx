@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Lock, Mail, MessageSquare, ArrowUpRight, ShieldCheck } from 'lucide-react'
+import { Mail, MessageSquare, ArrowUpRight, ShieldCheck } from 'lucide-react'
 import Logo from './Logo'
 import { useSiteSettings } from '../lib/siteSettings'
 import { SITE_BUILDER_PAGES, useSiteBuilderConfig, type SiteBuilderPageId } from '../lib/siteBuilder'
@@ -227,15 +227,6 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-4">
             <Link to="/privacy" className="transition hover:text-white">Privacy</Link>
             <Link to="/terms" className="transition hover:text-white">Terms</Link>
-            <Link
-              to="/admin"
-              className="group inline-flex items-center gap-1.5 text-white/35 transition duration-300 hover:text-white"
-              title="Executive Admin Portal"
-            >
-              <LinkAccent />
-              <Lock size={12} className="text-emerald-verify" />
-              <span>Admin</span>
-            </Link>
           </div>
         </motion.div>
       </div>

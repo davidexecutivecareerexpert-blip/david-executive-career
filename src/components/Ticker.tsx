@@ -1,6 +1,8 @@
 // Roles and industries we prepare leaders for. Do NOT add client or employer names unless they are verified and permissioned.
 const companies = ['Chief Executive Officers', 'Chief Financial Officers', 'Managing Directors', 'Board Directors', 'Vice Presidents', 'Technology', 'Financial Services', 'Consulting', 'Energy', 'Healthcare']
 
+const palette = ['#FBBF24', '#34D399', '#38BDF8', '#F472B6', '#A78BFA', '#FB923C', '#2DD4BF', '#F87171', '#A3E635', '#60A5FA']
+
 export default function Ticker() {
   const row = [...companies, ...companies]
   return (
@@ -9,7 +11,7 @@ export default function Ticker() {
       <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <div className="flex w-max animate-marquee items-center gap-14 pr-14">
           {row.map((c, i) => (
-            <span key={i} className="whitespace-nowrap font-serif text-2xl font-semibold tracking-tight text-white">
+            <span key={i} className="whitespace-nowrap font-serif text-2xl font-semibold tracking-tight" style={{ color: palette[i % companies.length % palette.length], textShadow: `0 0 18px ${palette[i % companies.length % palette.length]}55` }}>
               {c}
             </span>
           ))}

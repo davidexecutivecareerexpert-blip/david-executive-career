@@ -29,9 +29,10 @@ export function AuraReveal({
 }: AuraRevealProps) {
   const offset = variants[variant]
   return (
+    <div className="overflow-x-clip">
     <motion.div
       initial={{ opacity: 0, x: offset.x, y: offset.y, scale: 0.965, rotateX: 5 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotateX: 0 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{ ...revealTransition, delay: delay + beat * 0.12 }}
       className={`relative isolate perspective-[1400px] ${className}`}
@@ -54,6 +55,7 @@ export function AuraReveal({
       />
       {children}
     </motion.div>
+    </div>
   )
 }
 

@@ -18,11 +18,11 @@ const cardPose = (index: number, activeIndex: number, isHovered: boolean) => {
   if (offset === 0) return { x: 0, y: 0, rotate: 0, scale: 1, zIndex: 30, opacity: 1 }
   if (offset === 1) {
     return isHovered
-      ? { x: 58, y: 8, rotate: 7, scale: 0.96, zIndex: 20, opacity: 1 }
+      ? { x: 70, y: 8, rotate: 7, scale: 0.96, zIndex: 20, opacity: 1 }
       : { x: 14, y: 12, rotate: 3, scale: 0.96, zIndex: 20, opacity: 1 }
   }
   return isHovered
-    ? { x: -58, y: 14, rotate: -7, scale: 0.92, zIndex: 10, opacity: 1 }
+    ? { x: -70, y: 14, rotate: -7, scale: 0.92, zIndex: 10, opacity: 1 }
     : { x: -14, y: 22, rotate: -3, scale: 0.92, zIndex: 10, opacity: 1 }
 }
 
@@ -91,7 +91,7 @@ export default function Hero({
           <div className="relative z-30 pointer-events-auto">
           {/* 3D interactive deck */}
           <div
-            className="perspective relative z-30 mx-auto h-[490px] w-full max-w-[440px] overflow-visible pointer-events-auto"
+            className="perspective relative z-30 mx-auto h-[570px] w-full max-w-[400px] sm:h-[600px] sm:max-w-[540px] overflow-visible pointer-events-auto"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => { setIsHovered(false); setTilt({ x: 0, y: 0 }) }}
             onMouseMove={(e) => {
@@ -110,9 +110,12 @@ export default function Hero({
               {cards.map((c, idx) => {
                 const pose = cardPose(idx, activeIndex, isHovered)
                 return (
-                  <motion.div
+                  <div
                     key={c.id}
                     style={{ zIndex: pose.zIndex }}
+                    className="absolute left-1/2 top-[48%] h-[490px] w-[300px] -translate-x-1/2 -translate-y-1/2 sm:h-[520px] sm:w-[390px]"
+                  >
+                  <motion.div
                     role="button"
                     tabIndex={0}
                     aria-label={`Bring ${c.person} executive dossier to the front`}
@@ -129,39 +132,39 @@ export default function Hero({
                     }}
                     animate={pose}
                     transition={spring}
-                    className="absolute left-1/2 top-[48%] h-[410px] w-[270px] -translate-x-1/2 -translate-y-1/2 sm:h-[430px] sm:w-[320px]"
+                    className="h-full w-full"
                   >
-                    <div className={`relative z-30 h-full w-full cursor-pointer pointer-events-auto rounded-xl border bg-white px-5 py-5 text-left outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:px-6 sm:py-6 ${
+                    <div className={`relative z-30 h-full w-full cursor-pointer pointer-events-auto rounded-xl border bg-white px-5 py-5 text-left outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 sm:px-7 sm:py-7 ${
                       activeIndex === idx
                         ? 'border-emerald-verify/35 shadow-[0_38px_75px_-24px_rgba(10,10,10,0.38)]'
                         : 'border-hairline shadow-[0_26px_55px_-28px_rgba(10,10,10,0.32)]'
                     }`}>
                       <div className="flex items-start justify-between gap-3 border-b border-ink/15 pb-4">
                         <div className="min-w-0">
-                          <h3 className="font-serif text-[22px] font-semibold leading-tight">{c.person}</h3>
-                          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal/65">{c.name}</p>
-                          <p className="mt-1 text-[9px] text-charcoal/45">{caseStudies[idx].location}</p>
+                          <h3 className="font-serif text-[24px] sm:text-[27px] font-semibold leading-tight">{c.person}</h3>
+                          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-[12px] text-charcoal/65">{c.name}</p>
+                          <p className="mt-1 text-[9px] text-charcoal/45 sm:text-[11px]">{caseStudies[idx].location}</p>
                         </div>
-                        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-emerald-verify/20 bg-emerald-verify/[0.06] px-2 py-1 text-[9px] font-bold text-emerald-verify">
+                        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-emerald-verify/20 bg-emerald-verify/[0.06] px-2 py-1 text-[9px] font-bold sm:text-[11px] text-emerald-verify">
                           <BadgeCheck size={12} /> {c.score}% ATS Match
                         </span>
                       </div>
                       <div className="mt-4">
-                        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/45">Executive Profile</p>
-                        <p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-charcoal/75">
+                        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/45 sm:text-[11px]">Executive Profile</p>
+                        <p className="mt-2 line-clamp-3 text-[11px] sm:text-[13.5px] leading-relaxed text-charcoal/75">
                           {caseStudies[idx].after.summary}
                         </p>
                       </div>
                       <div className="mt-4 border-y border-hairline py-3">
-                        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/45">Board & P&L Scope</p>
-                        <p className="mt-1.5 line-clamp-2 text-[10px] leading-relaxed text-charcoal/70">
+                        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/45 sm:text-[11px]">Board & P&L Scope</p>
+                        <p className="mt-1.5 line-clamp-2 text-[10px] sm:text-[12.5px] leading-relaxed text-charcoal/70">
                           {caseStudies[idx].after.boardSummary}
                         </p>
                       </div>
-                      <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/45">Selected Executive Impact</p>
+                      <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-charcoal/45 sm:text-[11px]">Selected Executive Impact</p>
                       <ul className="mt-2 space-y-2">
                         {c.lines.slice(0, 3).map((line) => (
-                          <li key={line} className="flex gap-2 text-[10px] leading-snug text-charcoal/80">
+                          <li key={line} className="flex gap-2 text-[10px] leading-snug sm:text-[12.5px] text-charcoal/80">
                             <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-emerald-verify" />
                             {line}
                           </li>
@@ -179,6 +182,7 @@ export default function Hero({
                       </div>
                     </div>
                   </motion.div>
+                  </div>
                 )
               })}
             </motion.div>
